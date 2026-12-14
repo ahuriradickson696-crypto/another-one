@@ -50,6 +50,7 @@ import { CareerServices } from '@/pages/studentlife/CareerServices';
 
 import { Leadership } from '@/pages/about/Leadership';
 import { Campus } from '@/pages/about/Campus';
+import { Campus3D } from '@/pages/about/Campus3D';
 import { Alumni } from '@/pages/about/Alumni';
 import { Careers } from '@/pages/about/Careers';
 import { OrgChart } from '@/pages/about/OrgChart';
@@ -193,6 +194,8 @@ function Routes() {
         return <GuildCabinet />;
       case '/study/catalogue':
         return <Study />;
+      case '/about/campus/3d':
+        return <Campus3D />;
       case '/about/campus':
         return <Campus />;
       case '/about/alumni':

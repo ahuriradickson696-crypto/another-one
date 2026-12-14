@@ -21,6 +21,7 @@ export const navGroups: NavGroup[] = [
       { label: 'Policy & Legal Framework', path: '/about/policies' },
       { label: 'Annual Reports', path: '/about/annual-reports' },
       { label: 'Campus & Visitor Info', path: '/about/campus' },
+      { label: '3D Campus Tour', path: '/about/campus/3d' },
       { label: 'Alumni & Donors', path: '/about/alumni' },
       { label: 'Careers / Jobs', path: '/about/careers' },
       { label: 'Offices & Directorates', path: '/offices' },

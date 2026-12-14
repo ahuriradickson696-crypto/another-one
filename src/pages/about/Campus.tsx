@@ -35,6 +35,9 @@ export function Campus() {
                 </div>
               </div>
             </div>
+            <a className="btn btn-primary" href="/about/campus/3d" style={{ marginTop: '24px' }}>
+              Take the 3D campus tour <ArrowRight size={16} aria-hidden="true" />
+            </a>
           </div>
           <div className="col-half">
             <div className="library-grid">

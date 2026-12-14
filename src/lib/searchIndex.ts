@@ -24,6 +24,7 @@ const synonyms: Record<string, string> = {
   '/student-life/health': 'clinic medical counselling doctor wellbeing',
   '/contact': 'phone email address location call reach',
   '/about/campus': 'directions map visit nabweru location',
+  '/about/campus/3d': '3d virtual tour model explore buildings campus walk',
   '/academic-calendar': 'term dates semester intake calendar',
   '/admissions/scholarships': 'bursary financial aid funding sponsorship',
   '/student-life/graduation-lists': 'graduation graduate ceremony',
