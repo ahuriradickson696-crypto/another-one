@@ -12,6 +12,7 @@ export function SubPageHero({
   crumbs,
   children,
   images,
+  compact = false,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -19,13 +20,15 @@ export function SubPageHero({
   crumbs: Crumb[];
   children?: ReactNode;
   images?: string[];
+  /** shorter banner, for app-like screens such as AVIU Learn */
+  compact?: boolean;
 }) {
 
   // Standard trail: Home › section › current page (Home is added if a page did not include it)
   const trail = crumbs[0]?.path === '/' ? crumbs : [{ label: 'Home', path: '/' }, ...crumbs];
 
   return (
-    <section className="page-hero">
+    <section className={compact ? 'page-hero page-hero--compact' : 'page-hero'}>
       <BackgroundCarousel images={images} />
       <FloatingParticles count={12} orbs={false} />
       <div className="page-hero-inner">

@@ -27,6 +27,24 @@ npm run preview     # serves dist/ at http://localhost:4173
 
 `npm run preview` serves only the static site; the `api/` functions run on Vercel (or with `npx vercel dev`).
 
+## AVIU Learn (e-learning system, `/learn`)
+
+Students and lecturers sign in at `/learn`. Everything is stored in the same **Upstash Redis** database
+as applications, through one function, `api/learn.js`.
+
+1. Connect Upstash Redis in Vercel (Storage → Marketplace → Upstash Redis) if it is not connected yet.
+2. Set `LMS_ADMIN_EMAILS` to the ICT office email(s), for example `ict@aviu.ac.ug`, then redeploy.
+3. Register at `/learn` with that email: the account becomes an **administrator**.
+4. Lecturers register normally; an administrator gives them the **Lecturer** role under *Users*.
+5. Lecturers create courses (draft → publish), add modules, assignments, quizzes and announcements.
+   An optional enrolment key limits who can join a course.
+
+Without Redis, `/learn` shows a "not set up yet" message instead of losing data.
+Locally, `npm run dev` serves the API with temporary in-memory data (set `LMS_ADMIN_EMAILS` in the shell first).
+Security: scrypt-hashed passwords, HttpOnly session cookies (14 days), same-site request checks, rate-limited
+sign-in, role and enrolment checks on every action. Assignment files are shared as Google Drive / OneDrive links
+(Vercel functions cannot store large uploads); connect Vercel Blob later if direct uploads are needed.
+
 ## Website chat assistant
 
 The chat bubble posts to `/api/chat` (`api/chat.js`), which calls Google Gemini with `GEMINI_API_KEY`.

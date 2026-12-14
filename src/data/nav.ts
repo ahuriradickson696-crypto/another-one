@@ -49,6 +49,7 @@ export const navGroups: NavGroup[] = [
       { label: 'Undergraduate', path: '/study/undergraduate' },
       { label: 'Postgraduate & Doctoral', path: '/study/postgraduate' },
       { label: 'Online & Flexible', path: '/study/online' },
+      { label: 'AVIU Learn (e-learning)', path: '/learn' },
       { label: 'International Study', path: '/study/international' },
       { label: 'Course Finder', path: '/study/course-finder' },
       { label: 'Fees & Payment', path: '/fees' },
@@ -69,6 +70,7 @@ export const navGroups: NavGroup[] = [
     label: 'Student Life',
     items: [
       { label: 'Student Life Overview', path: '/student-life' },
+      { label: 'AVIU Learn (e-learning)', path: '/learn' },
       { label: 'Accommodation & Housing', path: '/student-life/accommodation' },
       { label: 'Student Guild', path: '/student-life/guild' },
       { label: 'Guild Cabinet', path: '/student-life/guild-cabinet' },

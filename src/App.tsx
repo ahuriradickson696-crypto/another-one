@@ -109,6 +109,7 @@ import { CookieConsent } from '@/components/CookieConsent';
 import { BackToTop } from '@/components/BackToTop';
 import { NotFound } from '@/pages/NotFound';
 import { NewsArticle } from '@/pages/NewsArticle';
+import { Learn } from '@/learn/Learn';
 
 function Routes() {
   const { path } = useRouter();
@@ -116,6 +117,8 @@ function Routes() {
   const renderPage = () => {
     const article = path.match(/^\/news\/([a-z0-9-]+)$/);
     if (article) return <NewsArticle id={article[1]} />;
+  // AVIU Learn (e-learning) handles every /learn address itself
+  if (path === '/learn' || path.startsWith('/learn/')) return <Learn />;
     switch (path) {
       case '/programs':
       case '/programs/undergraduate':

@@ -25,10 +25,19 @@ export function SchoolProgrammes({ schoolId }: { schoolId: string }) {
   }, [schoolProgrammes, search, level]);
 
   if (!school) {
-    return (<div style={{ padding: '80px 20px', textAlign: 'center' }}>
-      <h1 style={{ fontSize: '24px', color: '#2b0e46' }}>School not found</h1>
-      <a style={{ marginTop: '16px', padding: '12px 24px', background: '#421669', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '15px', fontWeight: 600 }} href="/programmes">Back to all programmes</a>
-    </div>);
+    return (
+      <>
+        <SubPageHero
+          eyebrow="Programmes"
+          title={<>School <em>not found</em></>}
+          subtitle="We could not find that school. Browse all of our programmes instead."
+          crumbs={[{ label: 'Programmes', path: '/programmes' }, { label: 'School not found', path: '/programmes' }]}
+        />
+        <div style={{ padding: '60px 20px', textAlign: 'center' }}>
+          <a className="button button-primary" href="/programmes">Back to all programmes</a>
+        </div>
+      </>
+    );
   }
 
   return (

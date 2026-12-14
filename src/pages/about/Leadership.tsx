@@ -484,7 +484,7 @@ function ProfileDetail({ person, onBack }: { person: Person; onBack: () => void 
           </div>
           <div style={{ padding: '32px 36px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '1.5px', textTransform: 'uppercase', color: PURPLE, marginBottom: '10px' }}>{person.title}</div>
-            <h1 style={{ fontSize: 'clamp(24px, 3.5vw, 34px)', margin: '0 0 12px 0', fontWeight: 700, color: TEXT, letterSpacing: '-0.025em', lineHeight: 1.2 }}>{person.name}</h1>
+            <h2 style={{ fontSize: 'clamp(24px, 3.5vw, 34px)', margin: '0 0 12px 0', fontWeight: 700, color: TEXT, letterSpacing: '-0.025em', lineHeight: 1.2 }}>{person.name}</h2>
             <p style={{ fontSize: '13px', color: TEXT_MUTED, margin: '0 0 16px 0', fontWeight: 600 }}>{person.credentials}</p>
             <p style={{ fontSize: '15px', lineHeight: 1.7, color: '#3a3a3c', margin: '0 0 20px 0' }}>{person.shortBio}</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
