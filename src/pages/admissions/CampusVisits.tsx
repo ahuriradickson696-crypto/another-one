@@ -1,6 +1,5 @@
 import { ArrowRight, MapPin, Calendar, Users, Monitor } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -12,7 +11,6 @@ const visitOptions = [
 ];
 
 export function CampusVisits() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -37,7 +35,7 @@ export function CampusVisits() {
               <span className="library-icon"><opt.icon size={24} strokeWidth={1.5} /></span>
               <strong>{opt.title}</strong>
               <p>{opt.description}</p>
-              <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/contact'); }}>
+              <a className="text-link" href="/contact">
                 Book now <ArrowRight size={15} />
               </a>
             </article>
@@ -70,7 +68,7 @@ export function CampusVisits() {
           <h2>Book your campus visit.</h2>
           <p>Contact us to schedule a tour or register for the next open day.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Book a visit <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Book a visit <ArrowRight size={17} /></a>
       </section>
     </div>
   );

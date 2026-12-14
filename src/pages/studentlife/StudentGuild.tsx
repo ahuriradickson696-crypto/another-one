@@ -44,12 +44,12 @@ export function StudentGuild() {
     <div
       key={`${member.name}-${member.role}`}
       style={{
-        background: featured ? 'linear-gradient(135deg, #2d1454 0%, #4c1d95 100%)' : '#fff',
-        color: featured ? '#fff' : '#2d1454',
+        background: featured ? 'linear-gradient(135deg, #2b0e46 0%, #4c1d95 100%)' : '#fff',
+        color: featured ? '#fff' : '#2b0e46',
         borderRadius: '16px',
         padding: '24px 20px',
         border: featured ? 'none' : '1px solid #e0d4ee',
-        boxShadow: featured ? '0 12px 32px rgba(45,20,84,0.18)' : '0 4px 15px rgba(0,0,0,0.05)',
+        boxShadow: featured ? '0 12px 32px rgba(43,14,70,0.18)' : '0 4px 15px rgba(0,0,0,0.05)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -61,7 +61,7 @@ export function StudentGuild() {
         height: '72px',
         borderRadius: '50%',
         background: featured ? 'rgba(255,255,255,0.18)' : '#f0e8fa',
-        color: featured ? '#fff' : '#3d1a6b',
+        color: featured ? '#fff' : '#421669',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -71,7 +71,7 @@ export function StudentGuild() {
       }}>
         {member.initials}
       </div>
-      <h3 style={{ fontSize: '16px', margin: '0 0 6px', fontWeight: 700, lineHeight: 1.3, color: featured ? '#fff' : '#2d1454' }}>
+      <h3 style={{ fontSize: '16px', margin: '0 0 6px', fontWeight: 700, lineHeight: 1.3, color: featured ? '#fff' : '#2b0e46' }}>
         {member.name}
       </h3>
       <p style={{ fontSize: '12px', color: featured ? '#c4b5fd' : '#8a7fa0', margin: 0, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', lineHeight: 1.4 }}>
@@ -101,8 +101,8 @@ export function StudentGuild() {
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '60px 20px' }}>
         {/* Executive */}
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <p style={{ color: '#3d1a6b', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1.5px', margin: '0 0 8px' }}>Executive</p>
-          <h2 style={{ fontSize: '32px', color: '#2d1454', margin: '0 0 12px', fontFamily: "'Playfair Display', serif" }}>
+          <p style={{ color: '#421669', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1.5px', margin: '0 0 8px' }}>Executive</p>
+          <h2 style={{ fontSize: '32px', color: '#2b0e46', margin: '0 0 12px', fontFamily: "'Playfair Display', serif" }}>
             Guild <em>Executive</em>
           </h2>
           <p style={{ color: '#5a4b6b', fontSize: '16px', maxWidth: '600px', margin: '0 auto', lineHeight: 1.6 }}>
@@ -115,8 +115,8 @@ export function StudentGuild() {
 
         {/* Cabinet */}
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <p style={{ color: '#3d1a6b', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1.5px', margin: '0 0 8px' }}>Cabinet</p>
-          <h2 style={{ fontSize: '32px', color: '#2d1454', margin: '0 0 12px', fontFamily: "'Playfair Display', serif" }}>
+          <p style={{ color: '#421669', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1.5px', margin: '0 0 8px' }}>Cabinet</p>
+          <h2 style={{ fontSize: '32px', color: '#2b0e46', margin: '0 0 12px', fontFamily: "'Playfair Display', serif" }}>
             Cabinet <em>Ministers</em>
           </h2>
           <p style={{ color: '#5a4b6b', fontSize: '16px', maxWidth: '600px', margin: '0 auto', lineHeight: 1.6 }}>
@@ -129,8 +129,8 @@ export function StudentGuild() {
 
         {/* GRC */}
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <p style={{ color: '#3d1a6b', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1.5px', margin: '0 0 8px' }}>Representatives</p>
-          <h2 style={{ fontSize: '32px', color: '#2d1454', margin: '0 0 12px', fontFamily: "'Playfair Display', serif" }}>
+          <p style={{ color: '#421669', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1.5px', margin: '0 0 8px' }}>Representatives</p>
+          <h2 style={{ fontSize: '32px', color: '#2b0e46', margin: '0 0 12px', fontFamily: "'Playfair Display', serif" }}>
             Government <em>Representative Council</em>
           </h2>
           <p style={{ color: '#5a4b6b', fontSize: '16px', maxWidth: '600px', margin: '0 auto', lineHeight: 1.6 }}>
@@ -144,9 +144,9 @@ export function StudentGuild() {
         {/* Source */}
         <div style={{ background: '#fff', borderRadius: '16px', padding: '32px', border: '1px solid #e0d4ee', textAlign: 'center' }}>
           <p style={{ color: '#5a4b6b', fontSize: '14px', margin: 0, lineHeight: 1.7 }}>
-            <strong style={{ color: '#2d1454' }}>Source:</strong> AVIU 5th Graduation Book 2026, pages 4–5 (Guild Cabinet).{' '}
+            <strong style={{ color: '#2b0e46' }}>Source:</strong> AVIU 5th Graduation Book 2026, pages 4–5 (Guild Cabinet).{' '}
             For updates or corrections, contact the Dean of Students at{' '}
-            <a href="mailto:info@aviu.ac.ug" style={{ color: '#3d1a6b', fontWeight: 600 }}>info@aviu.ac.ug</a>.
+            <a href="mailto:info@aviu.ac.ug" style={{ color: '#421669', fontWeight: 600 }}>info@aviu.ac.ug</a>.
           </p>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { loadAnalytics, trackPageview } from '@/lib/analytics';
 
 type RouterContextType = {
@@ -28,6 +28,16 @@ function readPath(): string {
   return normalise(window.location.pathname);
 }
 
+/**
+ * After a page change, move keyboard and screen-reader focus to the main content (WCAG 2.4.3),
+ * so the next Tab starts on the new page and the new page is announced.
+ */
+function focusMain() {
+  window.requestAnimationFrame(() => {
+    document.getElementById('main-content')?.focus({ preventScroll: true });
+  });
+}
+
 export function RouterProvider({ children }: { children: ReactNode }) {
   const [path, setPath] = useState(readPath);
 
@@ -35,6 +45,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     const onPop = () => {
       setPath(readPath());
       window.scrollTo(0, 0);
+      focusMain();
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -74,12 +85,34 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     return () => timers.forEach(window.clearTimeout);
   }, [path]);
 
-  const navigate = (to: string) => {
+  const navigate = useCallback((to: string) => {
     const next = normalise(to.startsWith('/') ? to : `/${to}`);
     if (next !== window.location.pathname) window.history.pushState(null, '', next);
     setPath(next);
     window.scrollTo(0, 0);
-  };
+    focusMain();
+  }, []);
+
+  // Pages use ordinary <a href="/page"> links (crawlable, keyboard friendly, open-in-new-tab works).
+  // A plain left click on an internal link is handled here without reloading the page.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const anchor = (e.target as Element | null)?.closest?.('a');
+      if (!anchor || !anchor.hasAttribute('href')) return;
+      if ((anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return;
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      // Files and server routes are real requests, not pages of this app
+      if (/^\/(api|assets|images|downloads)\//.test(url.pathname) || /\.[a-z0-9]+$/i.test(url.pathname)) return;
+      // In-page anchors such as #main-content keep the browser's normal behaviour
+      if (url.pathname === window.location.pathname && url.hash) return;
+      e.preventDefault();
+      navigate(url.pathname);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [navigate]);
 
   return (
     <RouterContext.Provider value={{ path, navigate }}>

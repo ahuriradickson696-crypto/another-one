@@ -1,6 +1,5 @@
 import { ArrowRight, CheckCircle2, FileText } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -20,7 +19,6 @@ const transferProcess = [
 ];
 
 export function CreditTransfer() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -74,7 +72,7 @@ export function CreditTransfer() {
           <h2>Apply for credit transfer.</h2>
           <p>Submit your transcripts and application to the academic registrar.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Contact registrar <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Contact registrar <ArrowRight size={17} /></a>
       </section>
     </div>
   );

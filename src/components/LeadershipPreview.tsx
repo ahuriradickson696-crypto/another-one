@@ -1,6 +1,6 @@
 import React from 'react';
 
-const PURPLE = '#3D1A6B';
+const PURPLE = '#421669';
 const PURPLE_SOFT = '#f3eefb';
 const TEXT = '#1d1d1f';
 const TEXT_MUTED = '#6e6e73';
@@ -38,7 +38,7 @@ export function LeadershipPreview() {
     <section style={{ padding: '96px 24px', backgroundColor: '#fafafa', borderTop: '1px solid ' + BORDER, borderBottom: '1px solid ' + BORDER }}>
       <style>{`
         .lp-card { transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s, border-color 0.35s; cursor: pointer; text-decoration: none; display: block; color: inherit; }
-        .lp-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(61,26,107,0.15); border-color: rgba(61,26,107,0.3); }
+        .lp-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(66,22,105,0.15); border-color: rgba(66,22,105,0.3); }
         .lp-card:hover .lp-img { transform: scale(1.06); }
         .lp-img { transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
         .lp-cta { transition: gap 0.2s; }
@@ -47,7 +47,7 @@ export function LeadershipPreview() {
 
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-          <div style={{ display: 'inline-block', padding: '6px 16px', borderRadius: '999px', fontSize: '12px', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', background: PURPLE_SOFT, color: PURPLE, border: '1px solid rgba(61,26,107,0.15)', marginBottom: '16px' }}>
+          <div style={{ display: 'inline-block', padding: '6px 16px', borderRadius: '999px', fontSize: '12px', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', background: PURPLE_SOFT, color: PURPLE, border: '1px solid rgba(66,22,105,0.15)', marginBottom: '16px' }}>
             University Leadership
           </div>
           <h2 style={{ fontSize: 'clamp(32px, 5vw, 48px)', margin: '0 0 16px 0', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.1, color: TEXT }}>

@@ -26,7 +26,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!this.state.error) return this.props.children;
     return (
       <section className="section-pad" role="alert" style={{ textAlign: 'center', padding: '96px 24px' }}>
-        <h1 style={{ color: '#2d1454', marginBottom: 12 }}>Something went wrong on this page</h1>
+        <h1 style={{ color: '#2b0e46', marginBottom: 12 }}>Something went wrong on this page</h1>
         <p style={{ color: '#5a4b6b', maxWidth: 560, margin: '0 auto 28px', lineHeight: 1.6 }}>
           Please try again. If the problem continues, contact us at{' '}
           <a href="mailto:info@aviu.ac.ug">info@aviu.ac.ug</a>.

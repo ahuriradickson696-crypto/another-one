@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { SubPageHero } from '@/components/SubPageHero';
 
-const PURPLE = '#3D1A6B';
+const PURPLE = '#421669';
 const PURPLE_LIGHT = '#5B2A9C';
 const PURPLE_SOFT = '#f3eefb';
 const BG = '#ffffff';
@@ -468,11 +469,11 @@ function ProfileDetail({ person, onBack }: { person: Person; onBack: () => void 
         <div className="detail-grid" style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '0', borderBottom: '1px solid ' + BORDER }}>
           <div style={{ padding: '32px', borderRight: '1px solid ' + BORDER, backgroundColor: '#fafafa', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {person.image ? (
-              <div className="image-large" style={{ width: '100%', maxWidth: '240px', aspectRatio: '4 / 5', borderRadius: '18px', overflow: 'hidden', backgroundColor: PURPLE_SOFT, border: '4px solid #fff', boxShadow: '0 12px 40px rgba(61,26,107,0.15)' }}>
+              <div className="image-large" style={{ width: '100%', maxWidth: '240px', aspectRatio: '4 / 5', borderRadius: '18px', overflow: 'hidden', backgroundColor: PURPLE_SOFT, border: '4px solid #fff', boxShadow: '0 12px 40px rgba(66,22,105,0.15)' }}>
                 <img src={person.image} alt={person.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', display: 'block' }} />
               </div>
             ) : (
-              <div style={{ width: '100%', maxWidth: '240px', aspectRatio: '4 / 5', borderRadius: '18px', border: '4px solid #fff', boxShadow: '0 12px 40px rgba(61,26,107,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', background: `linear-gradient(135deg, ${PURPLE} 0%, ${PURPLE_LIGHT} 100%)`, position: 'relative', overflow: 'hidden' }}>
+              <div style={{ width: '100%', maxWidth: '240px', aspectRatio: '4 / 5', borderRadius: '18px', border: '4px solid #fff', boxShadow: '0 12px 40px rgba(66,22,105,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', background: `linear-gradient(135deg, ${PURPLE} 0%, ${PURPLE_LIGHT} 100%)`, position: 'relative', overflow: 'hidden' }}>
                 <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18) 0%, transparent 60%)', pointerEvents: 'none' }} />
                 <svg width="50%" height="50%" viewBox="0 0 24 24" fill="none" style={{ opacity: 0.92, position: 'relative', zIndex: 1 }}>
                   <circle cx="12" cy="8" r="4" fill="#ffffff" />
@@ -609,8 +610,7 @@ function PersonCard({ person, onClick, index }: { person: Person; onClick: () =>
   return (
     <div
       className="person-card card-enter"
-      style={{ animationDelay: (index * 0.05) + 's', backgroundColor: '#fff', borderRadius: '18px', border: '1px solid ' + BORDER, overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}
-      onClick={onClick}
+      style={{ position: 'relative', animationDelay: (index * 0.05) + 's', backgroundColor: '#fff', borderRadius: '18px', border: '1px solid ' + BORDER, overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}
     >
       {person.image ? (
         <div style={{ width: '100%', aspectRatio: '4 / 5', overflow: 'hidden', backgroundColor: PURPLE_SOFT }}>
@@ -627,9 +627,12 @@ function PersonCard({ person, onClick, index }: { person: Person; onClick: () =>
       )}
       <div style={{ padding: '18px 18px 20px' }}>
         <div style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.9px', textTransform: 'uppercase', color: PURPLE, marginBottom: '6px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{person.title}</div>
-        <h3 style={{ fontSize: '16px', margin: '0 0 6px 0', fontWeight: 700, color: TEXT, lineHeight: 1.3 }}>{person.name}</h3>
+        <h3 style={{ fontSize: '16px', margin: '0 0 6px 0', fontWeight: 700, color: TEXT, lineHeight: 1.3 }}>
+          {/* One real button per card; .card-link stretches it over the whole card */}
+          <button type="button" className="card-link" onClick={onClick} aria-label={`View profile: ${person.name}, ${person.title}`}>{person.name}</button>
+        </h3>
         <p style={{ fontSize: '11px', color: TEXT_MUTED, margin: '0 0 10px 0', fontWeight: 500, lineHeight: 1.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{person.credentials}</p>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 700, color: PURPLE, textTransform: 'uppercase', letterSpacing: '0.4px' }}>
+        <div aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 700, color: PURPLE, textTransform: 'uppercase', letterSpacing: '0.4px' }}>
           View Profile →
         </div>
       </div>
@@ -655,23 +658,23 @@ export function Leadership() {
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         .card-enter { animation: fadeUp 0.5s cubic-bezier(0.16,1,0.3,1) both; }
         .person-card { transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s, border-color 0.3s; cursor: pointer; }
-        .person-card:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(61,26,107,0.15); border-color: rgba(61,26,107,0.3); }
+        .person-card:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(66,22,105,0.15); border-color: rgba(66,22,105,0.3); }
         .person-card:hover .person-img { transform: scale(1.05); }
         .person-card:hover .avatar-placeholder svg { transform: scale(1.08); }
         .avatar-placeholder svg { transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); }
         .person-img { transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); }
         .profile-enter { animation: fadeIn 0.35s ease both; }
-        .badge { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; background: ${PURPLE_SOFT}; color: ${PURPLE}; border: 1px solid rgba(61,26,107,0.15); }
+        .badge { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.9px; text-transform: uppercase; background: ${PURPLE_SOFT}; color: ${PURPLE}; border: 1px solid rgba(66,22,105,0.15); }
         .section-head { font-size: 11px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; color: ${PURPLE}; margin: 0 0 14px 0; padding-bottom: 8px; border-bottom: 2px solid ${PURPLE_SOFT}; }
         .tag { transition: background 0.2s; }
         .tag:hover { background: #ebe3f7; }
         .back-btn { transition: background 0.2s, transform 0.2s; }
         .back-btn:hover { background: ${PURPLE_SOFT}; transform: translateX(-3px); }
         .contact-card { transition: border-color 0.2s, box-shadow 0.2s; }
-        .contact-card:hover { border-color: rgba(61,26,107,0.3); box-shadow: 0 4px 12px rgba(61,26,107,0.08); }
+        .contact-card:hover { border-color: rgba(66,22,105,0.3); box-shadow: 0 4px 12px rgba(66,22,105,0.08); }
         .timeline-dot::before { content: ''; position: absolute; left: 0; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: ${PURPLE}; border: 2px solid #fff; box-shadow: 0 0 0 2px ${PURPLE_SOFT}; }
         .stat-box { transition: transform 0.2s, border-color 0.2s; }
-        .stat-box:hover { transform: translateY(-2px); border-color: rgba(61,26,107,0.25); }
+        .stat-box:hover { transform: translateY(-2px); border-color: rgba(66,22,105,0.25); }
         @media (max-width: 900px) {
           .detail-grid { grid-template-columns: 1fr !important; }
           .detail-grid > div { border-right: none !important; }
@@ -681,19 +684,12 @@ export function Leadership() {
         }
       `}</style>
 
-      {/* HERO */}
-      <div style={{ padding: '80px 24px 60px', textAlign: 'center', borderBottom: '1px solid ' + BORDER, position: 'relative', overflow: 'hidden', backgroundColor: '#fafafa' }}>
-        <div style={{ position: 'absolute', top: '-60%', left: '50%', transform: 'translateX(-50%)', width: '700px', height: '700px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(61,26,107,0.08) 0%, transparent 65%)', pointerEvents: 'none' }} />
-        <div style={{ maxWidth: '800px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <div className="badge" style={{ marginBottom: '20px' }}>AVIU · Leadership &amp; Governance</div>
-          <h1 style={{ fontSize: 'clamp(36px, 6vw, 60px)', margin: '0 0 18px 0', fontWeight: 700, letterSpacing: '-0.035em', lineHeight: 1.05 }}>
-            Leadership &amp; Governance
-          </h1>
-          <p style={{ fontSize: '19px', color: TEXT_MUTED, maxWidth: '620px', margin: '0 auto', lineHeight: 1.6 }}>
-            The distinguished leaders guiding Avance International University. Click any card to view their full profile.
-          </p>
-        </div>
-      </div>
+      <SubPageHero
+        eyebrow="AVIU · Leadership & Governance"
+        title={<>Leadership & <em>Governance</em></>}
+        subtitle="The distinguished leaders guiding Avance International University. Select any card to view their full profile."
+        crumbs={[{ label: 'About', path: '/about' }, { label: 'Leadership & Governance', path: '/about/leadership' }]}
+      />
 
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '60px 24px 100px' }}>
         {selected ? (

@@ -2,12 +2,10 @@ import { useState } from 'react';
 import { ArrowRight, Clock, MapPin, Calendar } from 'lucide-react';
 import { events } from '@/data/university';
 import { PageHero } from '@/components/PageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
 export function Events() {
-  const { navigate } = useRouter();
   const categories = ['All', ...Array.from(new Set(events.map((e) => e.category)))];
   const [filter, setFilter] = useState('All');
 
@@ -148,9 +146,9 @@ export function Events() {
           <h2>Join us on campus.</h2>
           <p>Many of our events are open to the public. Contact us to learn more.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>
+        <a className="button button-light" href="/contact">
           Get in touch <ArrowRight size={17} />
-        </button>
+        </a>
       </section>
     </div>
   );

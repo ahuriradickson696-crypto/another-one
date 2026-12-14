@@ -1,9 +1,7 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function Gdpr() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -32,8 +30,8 @@ export function Gdpr() {
             ICT Services and relevant offices apply technical and organisational measures to protect systems. Users must follow acceptable-use rules and keep credentials confidential. Breaches should be reported promptly to ICT and the University Secretary.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 16 }}>
-            <button type="button" className="btn btn-primary" onClick={() => navigate('/legal/privacy')}>Privacy Policy</button>
-            <button type="button" className="btn btn-outline" onClick={() => navigate('/legal/cookies')}>Cookie settings</button>
+            <a className="btn btn-primary" href="/legal/privacy">Privacy Policy</a>
+            <a className="btn btn-outline" href="/legal/cookies">Cookie settings</a>
           </div>
         </div>
       </section>

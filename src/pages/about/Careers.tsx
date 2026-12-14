@@ -1,6 +1,5 @@
 ﻿import { ArrowRight, BriefcaseBusiness, Users, Heart } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -21,7 +20,6 @@ const benefits = [
 ];
 
 export function Careers() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -51,7 +49,7 @@ export function Careers() {
                 <span>Department: {v.department}</span>
                 <span>Deadline: {v.deadline}</span>
               </div>
-              <a className="text-link" style={{ marginTop: '10px' }} onClick={(e) => { e.preventDefault(); navigate('/contact'); }}>
+              <a className="text-link" style={{ marginTop: '10px' }} href="/contact">
                 Apply for this role <ArrowRight size={15} />
               </a>
             </div>
@@ -84,7 +82,7 @@ export function Careers() {
           <h2>Join our team.</h2>
           <p>Send your CV and cover letter to the HR office to apply for any vacancy.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Contact HR <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Contact HR <ArrowRight size={17} /></a>
       </section>
     </div>
   );

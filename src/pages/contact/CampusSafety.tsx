@@ -1,6 +1,5 @@
 import { ArrowRight, Shield, Phone, AlertTriangle, PackageSearch } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -19,7 +18,6 @@ const emergencyContacts = [
 ];
 
 export function CampusSafety() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -99,7 +97,7 @@ export function CampusSafety() {
           <h2>Need immediate help?</h2>
           <p>Call the campus security hotline at +256 700 670 699, available 24/7.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Contact us <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Contact us <ArrowRight size={17} /></a>
       </section>
     </div>
   );

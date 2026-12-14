@@ -1,6 +1,5 @@
 import { CheckCircle, GraduationCap, Globe2, UserCheck, FileText } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { useApply } from '@/components/ApplyContext';
 
@@ -48,7 +47,6 @@ const levels = [
 ];
 
 export function EntryRequirements() {
-  const { navigate } = useRouter();
   const { openApply } = useApply();
   return (
     <div className="page-content">
@@ -109,10 +107,10 @@ export function EntryRequirements() {
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <button type="button" className="btn btn-primary" onClick={() => openApply()}>Apply online</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/admissions/how-to-apply')}>How to apply</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/admissions/joining-instructions')}>Joining instructions</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/downloads')}>Download checklist</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/study')}>View programmes</button>
+          <a className="btn btn-outline" href="/admissions/how-to-apply">How to apply</a>
+          <a className="btn btn-outline" href="/admissions/joining-instructions">Joining instructions</a>
+          <a className="btn btn-outline" href="/downloads">Download checklist</a>
+          <a className="btn btn-outline" href="/study">View programmes</a>
         </div>
       </section>
     </div>

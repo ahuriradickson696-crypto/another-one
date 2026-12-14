@@ -1,10 +1,8 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { MomentsStrip } from '@/components/MomentsStrip';
 
 export function Museums() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -53,9 +51,9 @@ export function Museums() {
           Physical exhibition schedules are announced under Events. School groups may request guided visits via Contact. Digital visitors should start with the Gallery, which includes autoplay campus videos.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/gallery')}>Open full gallery</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/events')}>Events</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/student-life/community-engagement')}>Community engagement</button>
+          <a className="btn btn-primary" href="/gallery">Open full gallery</a>
+          <a className="btn btn-outline" href="/events">Events</a>
+          <a className="btn btn-outline" href="/student-life/community-engagement">Community engagement</a>
         </div>
       </section>
     </div>

@@ -1,6 +1,5 @@
 import { ArrowRight, Globe2, GraduationCap, FileText, Plane } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 import { useApply } from '@/components/ApplyContext';
@@ -17,7 +16,6 @@ const exchangeInfo = [
 ];
 
 export function InternationalStudy() {
-  const { navigate } = useRouter();
   const { openApply } = useApply();
 
   return (
@@ -43,7 +41,7 @@ export function InternationalStudy() {
               <span className="library-icon"><item.icon size={24} strokeWidth={1.5} /></span>
               <strong>{item.title}</strong>
               <p>{item.description}</p>
-              <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/contact'); }}>
+              <a className="text-link" href="/contact">
                 Learn more <ArrowRight size={15} />
               </a>
             </article>
@@ -76,7 +74,7 @@ export function InternationalStudy() {
             <h2>How to <em>apply.</em></h2>
             <p>International applicants should submit certified academic transcripts, proof of English proficiency (IELTS, TOEFL, or PTE), a copy of their passport, and a completed application form. The international office provides support throughout the process.</p>
             <p>Once admitted, we assist with visa letters, pre-departure briefings, and arrival orientation. Our international student support team is available to help with accommodation, immigration, and settling into life in Uganda.</p>
-            <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/admissions/international'); }}>
+            <a className="text-link" href="/admissions/international">
               International admissions guide <ArrowRight size={16} />
             </a>
           </div>

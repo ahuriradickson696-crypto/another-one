@@ -1,9 +1,7 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function LifelongLearning() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -40,9 +38,9 @@ export function LifelongLearning() {
         </div>
         <img src="/images/guest-lecture.jpg" alt="Professional lecture" className="media-img" style={{ marginBottom: 24 }} width={680} height={509} decoding="async" loading="lazy" />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/admissions')}>Admissions overview</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/admissions/credit-transfer')}>Credit transfer &amp; RPL</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/study')}>Programmes</button>
+          <a className="btn btn-primary" href="/admissions">Admissions overview</a>
+          <a className="btn btn-outline" href="/admissions/credit-transfer">Credit transfer &amp; RPL</a>
+          <a className="btn btn-outline" href="/study">Programmes</a>
         </div>
       </section>
     </div>

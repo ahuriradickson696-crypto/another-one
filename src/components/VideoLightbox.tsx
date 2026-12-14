@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+import { useDialog } from '@/hooks/useDialog';
 
 /** Opens the campus video on demand. YouTube is only contacted once a visitor presses play. */
 export function VideoLightbox({
@@ -11,30 +11,14 @@ export function VideoLightbox({
   title?: string;
   onClose: () => void;
 }) {
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    const previous = document.activeElement as HTMLElement | null;
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-      previous?.focus?.();
-    };
-  }, [onClose]);
-
+  const { overlayRef, panelRef } = useDialog(true, onClose);
   const params = new URLSearchParams({ autoplay: '1', rel: '0', modestbranding: '1', playsinline: '1' });
 
   return (
-    <div className="video-lightbox" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
-      <div className="video-lightbox-inner" onClick={(e) => e.stopPropagation()}>
-        <button ref={closeRef} type="button" className="video-lightbox-close" onClick={onClose} aria-label="Close video">
-          <X size={20} />
+    <div ref={overlayRef} className="video-lightbox">
+      <div ref={panelRef} className="video-lightbox-inner" role="dialog" aria-modal="true" aria-label={title}>
+        <button type="button" className="video-lightbox-close" onClick={onClose} aria-label="Close video">
+          <X size={20} aria-hidden="true" />
         </button>
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`}

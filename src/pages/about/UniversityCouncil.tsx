@@ -1,34 +1,19 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
-import { useRouter } from '@/router/Router';
+import { SubPageHero } from '@/components/SubPageHero';
 
 export function UniversityCouncil() {
-  const { navigate } = useRouter();
   const [activeTab, setActiveTab] = useState<'bio' | 'publications' | 'contact'>('bio');
 
   return (
     <div style={{ backgroundColor: '#ffffff', minHeight: '100vh', fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
       
-      {/* HEADER SECTION */}
-      <div style={{ backgroundColor: '#1a0b2e', color: '#ffffff', padding: '80px 24px', textAlign: 'center' }}>
-        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <span 
-            onClick={() => navigate('/about/leadership')} 
-            style={{ color: '#d4af37', cursor: 'pointer', fontSize: '14px', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '16px', display: 'inline-block' }}
-          >
-            &larr; Back to Leadership
-          </span>
-          <span style={{ display: 'block', color: '#d4af37', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', fontSize: '14px', marginBottom: '16px' }}>
-            Top Governance
-          </span>
-          <h1 style={{ fontSize: 'clamp(36px, 5vw, 56px)', margin: '0 0 24px 0', fontWeight: 800, lineHeight: 1.2 }}>
-            University Council
-          </h1>
-          <p style={{ fontSize: '18px', color: 'rgba(255,255,255,0.8)', maxWidth: '600px', margin: '0 auto', lineHeight: 1.6 }}>
-            The supreme governing body responsible for overseeing the operations and strategic direction of Avance International University.
-          </p>
-        </div>
-      </div>
+      <SubPageHero
+        eyebrow="Top Governance"
+        title={<>University <em>Council</em></>}
+        subtitle="The supreme governing body responsible for overseeing the operations and strategic direction of Avance International University."
+        crumbs={[{ label: 'Leadership & Governance', path: '/about/leadership' }, { label: 'University Council', path: '/about/university-council' }]}
+      />
 
       {/* MAIN CONTENT */}
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '60px 24px' }}>

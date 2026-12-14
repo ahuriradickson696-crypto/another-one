@@ -1,6 +1,5 @@
 import { Clock, Download, AlertCircle } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 const tables = [
@@ -32,7 +31,6 @@ const tables = [
 ];
 
 export function Timetables() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -71,7 +69,7 @@ export function Timetables() {
               <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--purple-600)' }}>{t.period}</span>
               <p style={{ margin: '10px 0 14px', fontSize: 14, lineHeight: 1.65, color: 'var(--ink-soft)' }}>{t.note}</p>
               {t.isPage ? (
-                <button type="button" className="btn btn-outline" onClick={() => navigate(t.href)}>View calendar</button>
+                <a className="btn btn-outline" href={t.href}>View calendar</a>
               ) : (
                 <a href={t.href} download className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <Download size={14} /> Download PDF

@@ -5,23 +5,22 @@
 //   Or a webhook (Zapier / Make / Slack):   FORMS_WEBHOOK_URL
 // If neither is set this returns 503 and the website falls back to the visitor's email app.
 
-const hits = new Map(); // very small per-instance rate limit
+import { clientIp, rateLimit } from './_redis.js';
+
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max);
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
     res.status(405).json({ error: 'Method not allowed' });
     return;
   }
 
-  const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
-  const now = Date.now();
-  const recent = (hits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
-  if (recent.length >= 8) {
+  // 8 submissions per 10 minutes per visitor (shared across instances when Redis is set up)
+  if (!(await rateLimit('forms', clientIp(req), 8, 600))) {
     res.status(429).json({ error: 'Too many submissions. Please try again in a few minutes.' });
     return;
   }
-  hits.set(ip, [...recent, now]);
 
   const body = req.body || {};
   if (body.website) { // hidden spam trap field: real visitors never fill it in

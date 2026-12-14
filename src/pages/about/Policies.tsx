@@ -1,6 +1,5 @@
 import { Download, FileText, Scale, BookOpen, FlaskConical, Users, Briefcase, Wallet, Building2, Monitor, BadgeCheck, Heart, Landmark } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 const policyCategories = [
@@ -83,7 +82,6 @@ const downloadablePolicies = [
 ];
 
 export function Policies() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -165,8 +163,8 @@ export function Policies() {
             <p>Organisation chart, leadership and statute on governance &amp; management.</p>
           </div>
           <div className="cta-actions">
-            <button type="button" className="btn btn-primary" onClick={() => navigate('/about/organisation')}>Organisation chart</button>
-            <button type="button" className="btn btn-outline" onClick={() => navigate('/about/leadership')}>Leadership</button>
+            <a className="btn btn-primary" href="/about/organisation">Organisation chart</a>
+            <a className="btn btn-outline" href="/about/leadership">Leadership</a>
           </div>
         </div>
       </section>

@@ -1,10 +1,8 @@
 import { BookOpen } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function Journals() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -24,9 +22,9 @@ export function Journals() {
           <p style={{ margin: 0, fontSize: 14, lineHeight: 1.65, color: 'var(--ink-soft)' }}>
             Access publications and research outputs via the Research publications page. For submission guidelines contact the Research Office.
           </p>
-          <button type="button" className="btn btn-primary" style={{ marginTop: 16 }} onClick={() => navigate('/research/publications')}>
+          <a className="btn btn-primary" style={{ marginTop: 16 }} href="/research/publications">
             Publications &amp; repository
-          </button>
+          </a>
         </div>
       </section>
     </div>

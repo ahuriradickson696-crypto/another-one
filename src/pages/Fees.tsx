@@ -63,8 +63,8 @@ export function Fees() {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
               <button type="button" className="button button-primary" onClick={requestFees}><FileText size={16} /> Request fee schedule</button>
-              <button type="button" className="button button-outline" onClick={() => navigate('/admissions/scholarships')}>Scholarships &amp; aid <ArrowRight size={16} /></button>
-              <button type="button" className="button button-outline" onClick={() => navigate('/academic-calendar')}>Academic calendar <ArrowRight size={16} /></button>
+              <a className="button button-outline" href="/admissions/scholarships">Scholarships &amp; aid <ArrowRight size={16} /></a>
+              <a className="button button-outline" href="/academic-calendar">Academic calendar <ArrowRight size={16} /></a>
             </div>
           </div>
         </section>
@@ -89,7 +89,7 @@ export function Fees() {
           <div><h2>Ready to apply?</h2><p>Start your application now. Fee details will be shared during the admissions process.</p></div>
           <div className="cta-actions">
             <button type="button" className="btn btn-primary" onClick={() => openApply()}>Apply to AVIU <ArrowRight size={16} /></button>
-            <button type="button" className="btn btn-outline" onClick={() => navigate('/admissions')}>Admissions overview</button>
+            <a className="btn btn-outline" href="/admissions">Admissions overview</a>
           </div>
         </div>
       </section>

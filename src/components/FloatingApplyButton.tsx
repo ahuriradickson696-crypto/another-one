@@ -16,7 +16,7 @@ export function FloatingApplyButton() {
         width: '50px',
         height: '50px',
         borderRadius: '50%',
-        background: '#3d1a6b',
+        background: '#421669',
         color: '#fff',
         border: 'none',
         display: 'flex',

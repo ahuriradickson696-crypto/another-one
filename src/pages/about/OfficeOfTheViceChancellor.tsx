@@ -1,29 +1,17 @@
 import React from 'react';
-import { useRouter } from '@/router/Router';
 import { Mail, Phone, MapPin, BookOpen, GraduationCap, ShieldCheck, Users } from 'lucide-react';
+import { SubPageHero } from '@/components/SubPageHero';
 
 export function OfficeOfTheViceChancellor() {
-  const { navigate } = useRouter();
   return (
     <div style={{ backgroundColor: '#ffffff', minHeight: '100vh', fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
       
-      {/* HEADER SECTION */}
-      <div style={{ backgroundColor: '#1a0b2e', color: '#ffffff', padding: '80px 24px', textAlign: 'center' }}>
-        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <span onClick={() => navigate('/about/leadership')} style={{  color: '#d4af37', textDecoration: 'none', fontSize: '14px', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '16px', display: 'inline-block' , cursor: 'pointer' }}>
-            &larr; Back to Leadership
-          </span>
-          <span style={{ display: 'block', color: '#d4af37', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', fontSize: '14px', marginBottom: '16px' }}>
-            Executive Management
-          </span>
-          <h1 style={{ fontSize: 'clamp(36px, 5vw, 56px)', margin: '0 0 24px 0', fontWeight: 800, lineHeight: 1.2 }}>
-            Office of the Vice Chancellor
-          </h1>
-          <p style={{ fontSize: '18px', color: 'rgba(255,255,255,0.8)', maxWidth: '600px', margin: '0 auto', lineHeight: 1.6 }}>
-            Providing strategic leadership to advance academic excellence, research capacity, and student experience at Avance International University.
-          </p>
-        </div>
-      </div>
+      <SubPageHero
+        eyebrow="Executive Management"
+        title={<>Office of the <em>Vice Chancellor</em></>}
+        subtitle="Providing strategic leadership to advance academic excellence, research capacity, and student experience at Avance International University."
+        crumbs={[{ label: 'Leadership & Governance', path: '/about/leadership' }, { label: 'Office of the Vice-Chancellor', path: '/about/vice-chancellor' }]}
+      />
 
       {/* MAIN CONTENT */}
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '60px 24px' }}>
@@ -93,9 +81,9 @@ export function OfficeOfTheViceChancellor() {
                 </ul>
               </div>
 
-              <div style={{ backgroundColor: '#f8f9fa', padding: '32px', borderRadius: '16px', borderLeft: '4px solid #2d1454' }}>
+              <div style={{ backgroundColor: '#f8f9fa', padding: '32px', borderRadius: '16px', borderLeft: '4px solid #2b0e46' }}>
                 <h3 style={{ fontSize: '20px', color: '#111', margin: '0 0 16px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <ShieldCheck size={24} color="#2d1454" /> Responsibility to the University Council
+                  <ShieldCheck size={24} color="#2b0e46" /> Responsibility to the University Council
                 </h3>
                 <ul style={{ margin: 0, paddingLeft: '24px', color: '#444', lineHeight: 1.8, fontSize: '15px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   <li>Is a Member of the University Council and presents recommendations on issues requiring Council intervention.</li>
@@ -104,9 +92,9 @@ export function OfficeOfTheViceChancellor() {
                 </ul>
               </div>
 
-              <div style={{ backgroundColor: '#f8f9fa', padding: '32px', borderRadius: '16px', borderLeft: '4px solid #3d1a6b' }}>
+              <div style={{ backgroundColor: '#f8f9fa', padding: '32px', borderRadius: '16px', borderLeft: '4px solid #421669' }}>
                 <h3 style={{ fontSize: '20px', color: '#111', margin: '0 0 16px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <Users size={24} color="#3d1a6b" /> Responsibility to the Senate
+                  <Users size={24} color="#421669" /> Responsibility to the Senate
                 </h3>
                 <ul style={{ margin: 0, paddingLeft: '24px', color: '#444', lineHeight: 1.8, fontSize: '15px' }}>
                   <li>As Chairperson of the Senate, directs the implementation of Senate decisions and oversees the academic direction of the University.</li>

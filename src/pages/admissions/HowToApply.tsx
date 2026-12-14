@@ -87,7 +87,7 @@ export function HowToApply() {
             type="button"
             onClick={() => openApply()}
             style={{
-              backgroundColor: '#3d1a6b',
+              backgroundColor: '#421669',
               color: '#fff',
               border: 'none',
               padding: '14px 28px',

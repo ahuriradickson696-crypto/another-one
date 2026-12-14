@@ -1,10 +1,8 @@
 import { Heart, GraduationCap, Building2, Users, FlaskConical, BookOpen } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function Giving() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -50,9 +48,9 @@ export function Giving() {
           </p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/about/alumni')}>Alumni &amp; donors</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/contact')}>Contact</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/strategic-plan')}>Strategic plan</button>
+          <a className="btn btn-primary" href="/about/alumni">Alumni &amp; donors</a>
+          <a className="btn btn-outline" href="/contact">Contact</a>
+          <a className="btn btn-outline" href="/strategic-plan">Strategic plan</a>
         </div>
       </section>
     </div>

@@ -1,9 +1,7 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function Teachers() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -41,10 +39,10 @@ export function Teachers() {
           Request a school visit or bulk prospectus copies via info@aviu.ac.ug with your school name, district and preferred dates.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/downloads')}>Downloads</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/open-days')}>Open days</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/prospective/undergraduates')}>Undergraduate guide</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/admissions/entry-requirements')}>Entry requirements</button>
+          <a className="btn btn-primary" href="/downloads">Downloads</a>
+          <a className="btn btn-outline" href="/open-days">Open days</a>
+          <a className="btn btn-outline" href="/prospective/undergraduates">Undergraduate guide</a>
+          <a className="btn btn-outline" href="/admissions/entry-requirements">Entry requirements</a>
         </div>
       </section>
     </div>

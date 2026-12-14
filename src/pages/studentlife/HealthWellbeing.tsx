@@ -1,6 +1,5 @@
 import { ArrowRight, HeartPulse, Brain, Accessibility, Stethoscope } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -12,7 +11,6 @@ const services = [
 ];
 
 export function HealthWellbeing() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -37,7 +35,7 @@ export function HealthWellbeing() {
               <span className="library-icon"><s.icon size={24} strokeWidth={1.5} /></span>
               <strong>{s.title}</strong>
               <p>{s.description}</p>
-              <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/contact'); }}>
+              <a className="text-link" href="/contact">
                 Book an appointment <ArrowRight size={15} />
               </a>
             </article>
@@ -87,7 +85,7 @@ export function HealthWellbeing() {
           <h2>Reach out for support.</h2>
           <p>Our health and wellbeing team is here to help. All enquiries are treated confidentially.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Contact us <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Contact us <ArrowRight size={17} /></a>
       </section>
     </div>
   );

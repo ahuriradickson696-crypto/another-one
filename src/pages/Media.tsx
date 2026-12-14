@@ -1,11 +1,9 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { universityInfo } from '@/data/university';
 import { MomentsStrip } from '@/components/MomentsStrip';
 
 export function Media() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -70,10 +68,10 @@ export function Media() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/news')}>News room</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/events')}>Events</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/gallery')}>Photo &amp; video gallery</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/about')}>About AVIU</button>
+          <a className="btn btn-primary" href="/news">News room</a>
+          <a className="btn btn-outline" href="/events">Events</a>
+          <a className="btn btn-outline" href="/gallery">Photo &amp; video gallery</a>
+          <a className="btn btn-outline" href="/about">About AVIU</a>
         </div>
       </section>
     </div>

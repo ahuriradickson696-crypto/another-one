@@ -27,7 +27,7 @@ function TimeBox({ value, label }: { value: number; label: string }) {
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
       <div
         style={{
-          background: '#2d1454',
+          background: '#2b0e46',
           color: '#ffffff',
           borderRadius: '8px',
           padding: '10px 4px',
@@ -38,7 +38,7 @@ function TimeBox({ value, label }: { value: number; label: string }) {
           fontVariantNumeric: 'tabular-nums',
           lineHeight: 1,
           letterSpacing: '-0.02em',
-          boxShadow: '0 4px 12px rgba(45, 20, 84, 0.2)',
+          boxShadow: '0 4px 12px rgba(43, 14, 70, 0.2)',
         }}
       >
         {display}
@@ -46,7 +46,7 @@ function TimeBox({ value, label }: { value: number; label: string }) {
       <div
         style={{
           fontSize: '9px',
-          color: '#2d1454',
+          color: '#2b0e46',
           textTransform: 'uppercase',
           letterSpacing: '1px',
           fontWeight: 700,
@@ -74,7 +74,7 @@ export function Countdown() {
       <div
         style={{
           fontSize: '10px',
-          color: '#2d1454',
+          color: '#2b0e46',
           textTransform: 'uppercase',
           letterSpacing: '1.5px',
           fontWeight: 700,

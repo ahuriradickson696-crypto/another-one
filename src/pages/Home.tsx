@@ -38,15 +38,15 @@ function AnimatedStatCard({ target, label, sub }: { target: number; label: strin
         cursor: 'pointer',
         position: 'relative',
       }}
-      onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 24px rgba(61,26,107,0.12)'; }}
+      onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.boxShadow = '0 12px 24px rgba(66,22,105,0.12)'; }}
       onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.04)'; }}
     >
-      <div style={{ fontSize: 'clamp(32px, 5vw, 42px)', fontWeight: 800, color: '#3d1a6b', lineHeight: 1, marginBottom: '8px', fontVariantNumeric: 'tabular-nums' }}>
+      <div style={{ fontSize: 'clamp(32px, 5vw, 42px)', fontWeight: 800, color: '#421669', lineHeight: 1, marginBottom: '8px', fontVariantNumeric: 'tabular-nums' }}>
         {value}
       </div>
-      <div style={{ fontSize: '13px', color: '#2d1454', fontWeight: 700, marginBottom: '2px' }}>{label}</div>
+      <div style={{ fontSize: '13px', color: '#2b0e46', fontWeight: 700, marginBottom: '2px' }}>{label}</div>
       <div style={{ fontSize: '11px', color: '#8a7fa0', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{sub}</div>
-      <div style={{ marginTop: '10px', fontSize: '11px', color: '#3d1a6b', fontWeight: 700, opacity: 0.7 }}>
+      <div style={{ marginTop: '10px', fontSize: '11px', color: '#421669', fontWeight: 700, opacity: 0.7 }}>
         View staff →
       </div>
     </div>
@@ -76,7 +76,7 @@ export function Home() {
           <p style={{ color: 'rgba(255,255,255,0.92)', fontSize: '1.1rem', lineHeight: 1.65, maxWidth: 540, margin: '0 0 12px 0' }}>At Avance International University we identify, analyse and focus on each student's strengths, shaping them to thrive in today's competitive world of work.</p>
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.95rem', lineHeight: 1.6, maxWidth: 520, margin: '0 0 32px 0' }}>Bachelor degrees in Education, Business &amp; ICT, Nursing and Social Sciences.<br />January · May · August intakes.</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-            <button type="button" onClick={() => navigate('/programmes')} style={{ background: '#ffffff', color: '#2d1454', padding: '14px 26px', borderRadius: 8, fontWeight: 600, border: 'none', cursor: 'pointer', fontSize: '0.95rem' }}>Find your programme</button>
+            <a style={{ background: '#ffffff', color: '#2b0e46', padding: '14px 26px', borderRadius: 8, fontWeight: 600, border: 'none', cursor: 'pointer', fontSize: '0.95rem' }} href="/programmes">Find your programme</a>
             <button type="button" onClick={() => openApply()} style={{ background: 'transparent', color: '#ffffff', padding: '14px 26px', borderRadius: 8, fontWeight: 600, border: '2px solid rgba(255,255,255,0.7)', cursor: 'pointer', fontSize: '0.95rem' }}>How to apply</button>
           </div>
         </div>
@@ -102,11 +102,11 @@ export function Home() {
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: '32px' }}>
             <div>
-              <p style={{ color: '#3d1a6b', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1.5px', margin: 0 }}>World-Class Education</p>
-              <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', color: '#2d1454', margin: '8px 0 12px', lineHeight: 1.2, fontFamily: "'Playfair Display', serif" }}>Explore our programmes</h2>
+              <p style={{ color: '#421669', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1.5px', margin: 0 }}>World-Class Education</p>
+              <h2 style={{ fontSize: 'clamp(28px, 4vw, 40px)', color: '#2b0e46', margin: '8px 0 12px', lineHeight: 1.2, fontFamily: "'Playfair Display', serif" }}>Explore our programmes</h2>
               <p style={{ color: '#5a4b6b', fontSize: '16px', maxWidth: '640px', margin: 0, lineHeight: 1.6 }}>{programmesData.length} NCHE-accredited programmes across all levels — from Certificates and Diplomas to Bachelors, Masters and Postgraduate Diplomas.</p>
             </div>
-            <a onClick={(e) => { e.preventDefault(); navigate('/programmes'); }} href="/programmes" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#3d1a6b', fontWeight: 700, fontSize: '15px', textDecoration: 'none', padding: '12px 20px', borderRadius: '8px', border: '2px solid #3d1a6b', cursor: 'pointer', whiteSpace: 'nowrap' }}>Browse all {programmesData.length} <ArrowRight size={18} /></a>
+            <a href="/programmes" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#421669', fontWeight: 700, fontSize: '15px', textDecoration: 'none', padding: '12px 20px', borderRadius: '8px', border: '2px solid #421669', cursor: 'pointer', whiteSpace: 'nowrap' }}>Browse all {programmesData.length} <ArrowRight size={18} /></a>
           </div>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '32px' }}>
             {[{ label: 'Diploma', emoji: '📜' }, { label: 'Bachelor', emoji: '🎓' }, { label: 'Postgraduate Diploma', emoji: '📘' }, { label: 'Masters', emoji: '🎓' }, { label: 'Certificate', emoji: '🏅' }, { label: 'HEC', emoji: '📋' }].map(({ label, emoji }) => {
@@ -117,9 +117,9 @@ export function Home() {
                   key={label}
                   type="button"
                   onClick={() => navigate('/programmes?level=' + encodeURIComponent(label))}
-                  style={{ padding: '10px 16px', borderRadius: '999px', background: '#f0e8fa', color: '#3d1a6b', fontSize: '13px', fontWeight: 700, border: 'none', cursor: 'pointer', transition: 'all 0.2s' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = '#3d1a6b'; e.currentTarget.style.color = '#fff'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = '#f0e8fa'; e.currentTarget.style.color = '#3d1a6b'; }}
+                  style={{ padding: '10px 16px', borderRadius: '999px', background: '#f0e8fa', color: '#421669', fontSize: '13px', fontWeight: 700, border: 'none', cursor: 'pointer', transition: 'all 0.2s' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.background = '#421669'; e.currentTarget.style.color = '#fff'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.background = '#f0e8fa'; e.currentTarget.style.color = '#421669'; }}
                 >
                   {emoji} {label} <span style={{ opacity: 0.7, marginLeft: '4px' }}>({count})</span>
                 </button>
@@ -130,21 +130,21 @@ export function Home() {
             {programmesData.slice(0, 6).map((p) => (
               <article key={p.id} style={{ background: '#f9f6fd', borderRadius: '14px', padding: '22px', border: '1px solid #e0d4ee', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                  <span style={{ background: '#3d1a6b', color: '#fff', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase' }}>{p.level}</span>
-                  <span style={{ background: '#fff', color: '#3d1a6b', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 600 }}>{p.schoolName}</span>
+                  <span style={{ background: '#421669', color: '#fff', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase' }}>{p.level}</span>
+                  <span style={{ background: '#fff', color: '#421669', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 600 }}>{p.schoolName}</span>
                 </div>
-                <h3 style={{ fontSize: '17px', color: '#2d1454', margin: 0, lineHeight: 1.35, fontWeight: 700 }}>{p.name}</h3>
+                <h3 style={{ fontSize: '17px', color: '#2b0e46', margin: 0, lineHeight: 1.35, fontWeight: 700 }}>{p.name}</h3>
                 <p style={{ fontSize: '14px', color: '#5a4b6b', margin: 0, lineHeight: 1.6, flexGrow: 1 }}>{p.description || 'Programme details available on request.'}</p>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '12px', borderTop: '1px solid #e0d4ee' }}>
-                  <span style={{ color: '#3d1a6b', fontSize: '13px', fontWeight: 700 }}>{p.duration}</span>
+                  <span style={{ color: '#421669', fontSize: '13px', fontWeight: 700 }}>{p.duration}</span>
                   <span style={{ color: '#8a7fa0', fontSize: '11px' }}>NCHE Accredited</span>
                 </div>
-                <button type="button" onClick={() => openApply(p.name)} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', background: '#3d1a6b', color: '#fff', border: 'none', borderRadius: '8px', padding: '10px 16px', fontSize: '14px', fontWeight: 600, cursor: 'pointer', width: '100%' }}>Apply for this programme <ArrowRight size={16} /></button>
+                <button type="button" onClick={() => openApply(p.name)} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', background: '#421669', color: '#fff', border: 'none', borderRadius: '8px', padding: '10px 16px', fontSize: '14px', fontWeight: 600, cursor: 'pointer', width: '100%' }}>Apply for this programme <ArrowRight size={16} /></button>
               </article>
             ))}
           </div>
           <div style={{ textAlign: 'center', marginTop: '32px' }}>
-            <a onClick={(e) => { e.preventDefault(); navigate('/programmes'); }} href="/programmes" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#3d1a6b', fontWeight: 700, fontSize: '15px', textDecoration: 'none', cursor: 'pointer' }}>See all {programmesData.length} programmes <ArrowRight size={16} /></a>
+            <a href="/programmes" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#421669', fontWeight: 700, fontSize: '15px', textDecoration: 'none', cursor: 'pointer' }}>See all {programmesData.length} programmes <ArrowRight size={16} /></a>
           </div>
         </div>
       </section>
@@ -156,8 +156,8 @@ export function Home() {
       <section style={{ background: '#f9f6fd', padding: 'clamp(60px, 8vh, 90px) 20px 0' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-            <p style={{ color: '#3d1a6b', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1.5px', margin: '0 0 8px' }}>Our People</p>
-            <h2 style={{ fontSize: 'clamp(28px, 5vw, 40px)', color: '#2d1454', margin: '0 0 12px', fontFamily: "'Playfair Display', serif", lineHeight: 1.2 }}>A University Built by <em>Experts</em></h2>
+            <p style={{ color: '#421669', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1.5px', margin: '0 0 8px' }}>Our People</p>
+            <h2 style={{ fontSize: 'clamp(28px, 5vw, 40px)', color: '#2b0e46', margin: '0 0 12px', fontFamily: "'Playfair Display', serif", lineHeight: 1.2 }}>A University Built by <em>Experts</em></h2>
             <p style={{ color: '#5a4b6b', fontSize: '16px', maxWidth: '680px', margin: '0 auto', lineHeight: 1.7 }}>From the Chancellor's office to every faculty and department, AVIU is powered by {staffDirectory.length} dedicated professionals working together for our students.</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
@@ -208,13 +208,13 @@ export function Home() {
                   <div className="eyebrow"><span className="eyebrow-line" /> Latest news</div>
                   <h2 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 32px)', fontFamily: "'Playfair Display', serif" }}>What's happening at <em>AVIU.</em></h2>
                 </div>
-                <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/news'); }}>All news <ArrowRight size={16} /></a>
+                <a className="text-link" href="/news">All news <ArrowRight size={16} /></a>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 {latestNews.map((item) => (
-                  <article className="news-card news-card-clickable" key={item.id} onClick={() => navigate('/news/' + item.id)} style={{ margin: 0 }}>
-                    <div className="news-meta"><span className="news-category">{item.category}</span><span className="news-date"><Calendar size={12} /> {item.date}</span></div>
-                    <h3>{item.title}</h3>
+                  <article className="news-card news-card-clickable" key={item.id} style={{ margin: 0 }}>
+                    <div className="news-meta"><span className="news-category">{item.category}</span><span className="news-date"><Calendar size={12} aria-hidden="true" /> {item.date}</span></div>
+                    <h3><a className="card-link" href={`/news/${item.id}`}>{item.title}</a></h3>
                     <p>{item.excerpt}</p>
                   </article>
                 ))}
@@ -228,7 +228,7 @@ export function Home() {
                   <div className="eyebrow"><span className="eyebrow-line" /> Upcoming events</div>
                   <h2 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 32px)', fontFamily: "'Playfair Display', serif" }}>Mark your <em>calendar.</em></h2>
                 </div>
-                <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/events'); }}>All events <ArrowRight size={16} /></a>
+                <a className="text-link" href="/events">All events <ArrowRight size={16} /></a>
               </div>
               <div className="events-list" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 {upcomingEvents.map((event) => (

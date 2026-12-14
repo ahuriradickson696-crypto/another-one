@@ -1,9 +1,7 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function AccessGuide() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -32,9 +30,9 @@ export function AccessGuide() {
             Enrolled students who need assessment or learning adjustments should speak early with their Head of Department and Student Affairs so arrangements can be considered under academic policy.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 16 }}>
-            <button type="button" className="btn btn-primary" onClick={() => navigate('/contact')}>Contact us</button>
-            <button type="button" className="btn btn-outline" onClick={() => navigate('/legal/accessibility')}>Accessibility statement</button>
-            <button type="button" className="btn btn-outline" onClick={() => navigate('/map')}>Campus map</button>
+            <a className="btn btn-primary" href="/contact">Contact us</a>
+            <a className="btn btn-outline" href="/legal/accessibility">Accessibility statement</a>
+            <a className="btn btn-outline" href="/map">Campus map</a>
           </div>
         </div>
       </section>

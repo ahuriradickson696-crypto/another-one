@@ -1,12 +1,10 @@
 import { MapPin, Clock, Car, Phone, Calendar, Camera, BookOpen, Shield, Users } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { universityInfo } from '@/data/university';
 import { CatalogImage } from '@/components/CatalogImage';
 
 export function Visitors() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -65,19 +63,19 @@ export function Visitors() {
             { icon: Users, title: 'Partnerships', text: 'MoUs, school outreach and industry meetings via Offices / Business pages.', path: '/business' },
             { icon: MapPin, title: 'Maps & access', text: 'Campus map and access guide for navigation and accessibility planning.', path: '/map' },
           ].map((x) => (
-            <button key={x.title} type="button" className="info-card" style={{ padding: 18, textAlign: 'left', cursor: 'pointer' }} onClick={() => navigate(x.path)}>
+            <a key={x.title} className="info-card" style={{ padding: 18, textAlign: 'left', cursor: 'pointer' }} href={x.path}>
               <x.icon size={22} style={{ color: 'var(--purple-600)', marginBottom: 8 }} />
               <strong style={{ display: 'block', marginBottom: 6 }}>{x.title}</strong>
               <p className="body-small">{x.text}</p>
-            </button>
+            </a>
           ))}
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/open-days')}>Open days</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/map')}>Campus map</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/about/campus')}>Campus information</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/contact')}>Contact us</button>
+          <a className="btn btn-primary" href="/open-days">Open days</a>
+          <a className="btn btn-outline" href="/map">Campus map</a>
+          <a className="btn btn-outline" href="/about/campus">Campus information</a>
+          <a className="btn btn-outline" href="/contact">Contact us</a>
         </div>
       </section>
     </div>

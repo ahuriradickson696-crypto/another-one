@@ -1,6 +1,5 @@
 import { Calendar } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 const events = [
@@ -10,7 +9,6 @@ const events = [
 ];
 
 export function Conferences() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -34,7 +32,7 @@ export function Conferences() {
         <p style={{ marginTop: 28, fontSize: 14, color: 'var(--ink-soft)' }}>
           Call for papers and registration details are announced on the News and Events pages. PhD pathways are coming soon.
         </p>
-        <button type="button" className="btn btn-outline" style={{ marginTop: 12 }} onClick={() => navigate('/events')}>All events</button>
+        <a className="btn btn-outline" style={{ marginTop: 12 }} href="/events">All events</a>
       </section>
     </div>
   );

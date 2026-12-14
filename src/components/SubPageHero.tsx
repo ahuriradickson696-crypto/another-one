@@ -1,6 +1,5 @@
 import { type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { FloatingParticles } from '@/components/FloatingParticles';
 
@@ -21,28 +20,31 @@ export function SubPageHero({
   children?: ReactNode;
   images?: string[];
 }) {
-  const { navigate } = useRouter();
+
+  // Standard trail: Home › section › current page (Home is added if a page did not include it)
+  const trail = crumbs[0]?.path === '/' ? crumbs : [{ label: 'Home', path: '/' }, ...crumbs];
 
   return (
     <section className="page-hero">
       <BackgroundCarousel images={images} />
       <FloatingParticles count={12} orbs={false} />
       <div className="page-hero-inner">
-        <nav className="breadcrumb">
-          {crumbs.filter((crumb, i) => crumb.label !== 'Home' && i !== crumbs.length - 1).map((crumb, i) => (
-            <span key={crumb.path} className="breadcrumb-item">
-              {i > 0 && <ChevronRight size={12} />}
-              <a
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate(crumb.path);
-                }}
-                className={i === crumbs.length - 1 ? 'breadcrumb-current' : ''}
-              >
-                {crumb.label}
-              </a>
-            </span>
-          ))}
+        <nav className="breadcrumb" aria-label="Breadcrumb">
+          <ol className="breadcrumb-list">
+            {trail.map((crumb, i) => {
+              const last = i === trail.length - 1;
+              return (
+                <li key={`${crumb.path}-${i}`} className="breadcrumb-item">
+                  {i > 0 && <ChevronRight size={12} aria-hidden="true" />}
+                  {last ? (
+                    <span className="breadcrumb-current" aria-current="page">{crumb.label}</span>
+                  ) : (
+                    <a href={crumb.path}>{crumb.label}</a>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
         </nav>
         <div className="eyebrow" style={{ marginTop: '12px' }}>
           <span className="eyebrow-line" /> {eyebrow}

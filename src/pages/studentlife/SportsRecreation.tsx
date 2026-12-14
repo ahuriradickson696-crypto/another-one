@@ -1,6 +1,5 @@
 import { ArrowRight, Trophy, Users, Dumbbell } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -20,7 +19,6 @@ const facilities = [
 ];
 
 export function SportsRecreation() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -100,7 +98,7 @@ export function SportsRecreation() {
           <h2>Join a team or club.</h2>
           <p>Contact the student guild to sign up for sports, clubs, or intramural leagues.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Get involved <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Get involved <ArrowRight size={17} /></a>
       </section>
     </div>
   );

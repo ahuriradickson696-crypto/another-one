@@ -1,11 +1,9 @@
 import { Briefcase, FlaskConical, Users, Handshake, Award, Building2 } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { MomentsStrip } from '@/components/MomentsStrip';
 
 export function Business() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -61,10 +59,10 @@ export function Business() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/offices')}>Offices &amp; Consultancy</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/research')}>Research</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/student-life/innovation-hub')}>Innovation Hub</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/contact')}>Contact</button>
+          <a className="btn btn-primary" href="/offices">Offices &amp; Consultancy</a>
+          <a className="btn btn-outline" href="/research">Research</a>
+          <a className="btn btn-outline" href="/student-life/innovation-hub">Innovation Hub</a>
+          <a className="btn btn-outline" href="/contact">Contact</a>
         </div>
       </section>
     </div>

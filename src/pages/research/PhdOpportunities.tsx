@@ -1,10 +1,8 @@
 import { ArrowRight, Clock, Mail, Microscope } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function PhdOpportunities() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -51,9 +49,9 @@ export function PhdOpportunities() {
             >
               <Mail size={16} /> Register interest
             </a>
-            <button type="button" className="btn btn-outline" onClick={() => navigate('/research/centres')}>
+            <a className="btn btn-outline" href="/research/centres">
               Research centres <ArrowRight size={16} />
-            </button>
+            </a>
           </div>
         </div>
       </section>

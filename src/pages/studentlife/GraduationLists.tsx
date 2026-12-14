@@ -1,6 +1,5 @@
 import { GraduationCap, Download, Calendar, CheckCircle } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { MomentsStrip } from '@/components/MomentsStrip';
 
@@ -28,7 +27,6 @@ const steps = [
 ];
 
 export function GraduationLists() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -95,9 +93,9 @@ export function GraduationLists() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/contact')}>Contact Academic Registrar</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/academic-calendar')}>Academic calendar</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/gallery')}>Graduation gallery</button>
+          <a className="btn btn-primary" href="/contact">Contact Academic Registrar</a>
+          <a className="btn btn-outline" href="/academic-calendar">Academic calendar</a>
+          <a className="btn btn-outline" href="/gallery">Graduation gallery</a>
         </div>
       </section>
     </div>

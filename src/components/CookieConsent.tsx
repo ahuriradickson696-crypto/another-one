@@ -1,11 +1,9 @@
 import { useState, useEffect } from 'react';
-import { useRouter } from '@/router/Router';
 
 const KEY = 'aviu-cookie-consent';
 
 export function CookieConsent() {
   const [visible, setVisible] = useState(false);
-  const { navigate } = useRouter();
 
   useEffect(() => {
     try {
@@ -50,13 +48,13 @@ export function CookieConsent() {
     >
       <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5, maxWidth: 640 }}>
         We use essential cookies to run this site and optional cookies to improve it. See our{' '}
-        <button type="button" onClick={() => navigate('/legal/cookies')} style={{ background: 'none', border: 'none', color: '#93c5fd', cursor: 'pointer', textDecoration: 'underline', padding: 0, font: 'inherit' }}>
+        <a style={{ background: 'none', border: 'none', color: '#93c5fd', cursor: 'pointer', textDecoration: 'underline', padding: 0, font: 'inherit' }} href="/legal/cookies">
           Cookie settings
-        </button>{' '}
+        </a>{' '}
         and{' '}
-        <button type="button" onClick={() => navigate('/legal/privacy')} style={{ background: 'none', border: 'none', color: '#93c5fd', cursor: 'pointer', textDecoration: 'underline', padding: 0, font: 'inherit' }}>
+        <a style={{ background: 'none', border: 'none', color: '#93c5fd', cursor: 'pointer', textDecoration: 'underline', padding: 0, font: 'inherit' }} href="/legal/privacy">
           Privacy Policy
-        </button>
+        </a>
         .
       </p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

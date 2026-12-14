@@ -1,7 +1,6 @@
 import { UserCog, Calculator, GraduationCap, Users, BadgeCheck, Library, Shield, Monitor, Briefcase } from 'lucide-react';
 import { PageHero } from '@/components/PageHero';
 import { pageImages } from '@/data/pageImages';
-import { useRouter } from '@/router/Router';
 
 const offices = [
   { name: 'Office of the University Secretary', icon: UserCog, role: 'Governance support, legal affairs, Council secretariat and institutional records.' },
@@ -16,7 +15,6 @@ const offices = [
 ];
 
 export function Offices() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <PageHero
@@ -42,9 +40,9 @@ export function Offices() {
           For contacts, see the Staff Directory. Governance structure is under About → Organisation.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 16 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/staff')}>Staff directory</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/contact/directory')}>Department directory</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/about/organisation')}>Organisation chart</button>
+          <a className="btn btn-primary" href="/staff">Staff directory</a>
+          <a className="btn btn-outline" href="/contact/directory">Department directory</a>
+          <a className="btn btn-outline" href="/about/organisation">Organisation chart</a>
         </div>
       </section>
     </div>

@@ -1,5 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
-import { X } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Play, X } from 'lucide-react';
+import { useDialog } from '@/hooks/useDialog';
+import { VideoLightbox } from '@/components/VideoLightbox';
 import { PageHero } from '@/components/PageHero';
 import { pageImages, allGallery } from '@/data/pageImages';
 import {
@@ -87,13 +89,8 @@ function CatalogGrid({ items, onOpen }: { items: GalleryImage[]; onOpen: (i: Lig
 
 export function Gallery() {
   const [lightbox, setLightbox] = useState<LightboxItem | null>(null);
-
-  useEffect(() => {
-    if (!lightbox) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setLightbox(null);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [lightbox]);
+  const [video, setVideo] = useState<{ id: string; title: string } | null>(null);
+  const { overlayRef } = useDialog(lightbox !== null, () => setLightbox(null));
 
   const seoImages = useMemo<SeoImage[]>(
     () => [
@@ -164,17 +161,26 @@ export function Gallery() {
             { id: '-Z3M-jtCSDU', title: 'Research & innovation' },
             { id: 'AS6sHqFZek4', title: 'Student voices' },
           ].map((v) => (
-            <div key={v.id} className="gallery-item" style={{ paddingBottom: 0, aspectRatio: '16/9' }}>
-              <iframe
-                src={`https://www.youtube.com/embed/${v.id}?rel=0&modestbranding=1`}
-                title={v.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
+            // Thumbnail first: YouTube (and its cookies) only load when a visitor chooses to play
+            <button
+              key={v.id}
+              type="button"
+              className="gallery-item video-thumb"
+              style={{ paddingBottom: 0, aspectRatio: '16/9' }}
+              onClick={() => setVideo(v)}
+              aria-label={`Play video: ${v.title}`}
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
+                alt=""
+                width={480}
+                height={360}
                 loading="lazy"
-                style={{ width: '100%', height: '100%', border: 0, borderRadius: 8 }}
+                decoding="async"
               />
+              <span className="video-thumb-play" aria-hidden="true"><Play size={26} fill="currentColor" /></span>
               <span className="gallery-caption">{v.title}</span>
-            </div>
+            </button>
           ))}
         </div>
       </section>
@@ -247,9 +253,9 @@ export function Gallery() {
       </section>
 
       {lightbox && (
-        <div className="gallery-lightbox" onClick={() => setLightbox(null)} role="dialog" aria-modal="true" aria-label={lightbox.alt}>
-          <button type="button" className="gallery-lightbox-close" onClick={() => setLightbox(null)} aria-label="Close">
-            <X size={24} />
+        <div ref={overlayRef} className="gallery-lightbox" role="dialog" aria-modal="true" aria-label={lightbox.alt}>
+          <button type="button" className="gallery-lightbox-close" onClick={() => setLightbox(null)} aria-label="Close photo">
+            <X size={24} aria-hidden="true" />
           </button>
           <img
             src={lightbox.src}
@@ -258,10 +264,11 @@ export function Gallery() {
             width={lightbox.width}
             height={lightbox.height}
             alt={lightbox.alt}
-            onClick={(e) => e.stopPropagation()}
           />
         </div>
       )}
+
+      {video && <VideoLightbox videoId={video.id} title={video.title} onClose={() => setVideo(null)} />}
     </div>
   );
 }

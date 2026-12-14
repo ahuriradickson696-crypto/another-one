@@ -1,9 +1,7 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function CurrentStaff() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -34,10 +32,10 @@ export function CurrentStaff() {
             { title: 'Research support', path: '/research', text: 'Centres, conferences and publication routes.' },
             { title: 'Organisation chart', path: '/about/organisation', text: 'Governance structure diagram.' },
           ].map((x) => (
-            <button key={x.title} type="button" className="info-card" style={{ padding: 18, textAlign: 'left', cursor: 'pointer' }} onClick={() => navigate(x.path)}>
+            <a key={x.title} className="info-card" style={{ padding: 18, textAlign: 'left', cursor: 'pointer' }} href={x.path}>
               <strong style={{ display: 'block', marginBottom: 6 }}>{x.title}</strong>
               <span style={{ fontSize: 13, color: 'var(--ink-soft)' }}>{x.text}</span>
-            </button>
+            </a>
           ))}
         </div>
         <div className="grid-2" style={{ gap: 16, marginBottom: 24 }}>

@@ -1,7 +1,6 @@
 ﻿import { ArrowRight, Check, Target, Eye } from 'lucide-react';
 import { universityInfo, homeStats, campusFacilities } from '@/data/university';
 import { PageHero } from '@/components/PageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 import { MomentsStrip } from '@/components/MomentsStrip';
@@ -9,7 +8,6 @@ import { CatalogImage } from '@/components/CatalogImage';
 
 
 export function About() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -39,11 +37,7 @@ export function About() {
               innovation centre at the heart of our campus.
             </p>
             <a
-              className="text-link"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/study');
-              }}
+              className="text-link" href="/study"
             >
               Explore our programmes <ArrowRight size={16} />
             </a>
@@ -253,9 +247,9 @@ export function About() {
           <h2>Come and see.</h2>
           <p>Experience the AVIU campus and meet our community in person.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>
+        <a className="button button-light" href="/contact">
           Contact us <ArrowRight size={17} />
-        </button>
+        </a>
       </section>
     </div>
   );

@@ -1,6 +1,5 @@
 import { ArrowRight, Users, GraduationCap, Gift, FileText } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -12,7 +11,6 @@ const alumniServices = [
 ];
 
 export function Alumni() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -58,7 +56,7 @@ export function Alumni() {
               <span className="library-icon"><s.icon size={24} strokeWidth={1.5} /></span>
               <strong>{s.title}</strong>
               <p>{s.description}</p>
-              <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/contact'); }}>
+              <a className="text-link" href="/contact">
                 Learn more <ArrowRight size={15} />
               </a>
             </article>
@@ -108,7 +106,7 @@ export function Alumni() {
           <h2>Join the alumni network.</h2>
           <p>Update your details and get connected with the AVIU alumni community.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Get in touch <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Get in touch <ArrowRight size={17} /></a>
       </section>
     </div>
   );

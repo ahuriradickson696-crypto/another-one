@@ -1,6 +1,5 @@
 import { MapPin, Navigation, Building2, Phone, Clock } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { universityInfo } from '@/data/university';
 
@@ -14,7 +13,6 @@ const zones = [
 ];
 
 export function CampusMap() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -42,9 +40,9 @@ export function CampusMap() {
               <li><Building2 size={14} style={{ display: 'inline' }} /> Report to reception on first arrival</li>
             </ul>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              <button type="button" className="btn btn-primary" onClick={() => navigate('/visitors')}>Visitor guide</button>
-              <button type="button" className="btn btn-outline" onClick={() => navigate('/open-days')}>Open days</button>
-              <button type="button" className="btn btn-outline" onClick={() => navigate('/access-guide')}>Access guide</button>
+              <a className="btn btn-primary" href="/visitors">Visitor guide</a>
+              <a className="btn btn-outline" href="/open-days">Open days</a>
+              <a className="btn btn-outline" href="/access-guide">Access guide</a>
             </div>
           </div>
           <div>

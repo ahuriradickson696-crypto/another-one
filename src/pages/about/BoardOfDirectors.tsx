@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { useRouter } from '@/router/Router';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import { SubPageHero } from '@/components/SubPageHero';
 
 export function BoardOfDirectors() {
-  const { navigate } = useRouter();
   const [activeTab, setActiveTab] = useState<'bio' | 'publications' | 'contact'>('bio');
 
   // Data based on the MIU benchmark for Dr. Ariyo
@@ -19,20 +18,12 @@ export function BoardOfDirectors() {
   return (
     <div style={{ backgroundColor: '#ffffff', minHeight: '100vh', fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
       
-      {/* HEADER SECTION */}
-      <div style={{ backgroundColor: '#1a0b2e', color: '#ffffff', padding: '80px 24px', textAlign: 'center' }}>
-        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-          <span onClick={() => navigate('/about/leadership')} style={{  color: '#d4af37', textDecoration: 'none', fontSize: '14px', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '16px', display: 'inline-block' , cursor: 'pointer' }}>
-            &larr; Back to Leadership
-          </span>
-          <span style={{ display: 'block', color: '#d4af37', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', fontSize: '14px', marginBottom: '16px' }}>
-            Top Governance
-          </span>
-          <h1 style={{ fontSize: 'clamp(36px, 5vw, 56px)', margin: '0 0 24px 0', fontWeight: 800, lineHeight: 1.2 }}>
-            Board of Directors
-          </h1>
-        </div>
-      </div>
+      <SubPageHero
+        eyebrow="Top Governance"
+        title={<>Board of <em>Directors</em></>}
+        subtitle="The Board provides strategic oversight and stewardship of Avance International University."
+        crumbs={[{ label: 'Leadership & Governance', path: '/about/leadership' }, { label: 'Board of Directors', path: '/about/board-of-directors' }]}
+      />
 
       {/* MAIN CONTENT */}
       <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '60px 24px' }}>

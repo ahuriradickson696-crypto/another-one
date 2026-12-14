@@ -1,6 +1,5 @@
 import { ArrowRight, BookOpen, FileText, Microscope } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -16,7 +15,6 @@ const publications = [
 ];
 
 export function Publications() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -46,9 +44,6 @@ export function Publications() {
               <div className="research-project-meta">
                 <span><BookOpen size={13} /> {pub.journal}</span>
               </div>
-              <a className="text-link" style={{ marginTop: '8px' }} onClick={(e) => { e.preventDefault(); }}>
-                View in repository <ArrowRight size={15} />
-              </a>
             </div>
           ))}
         </div>
@@ -92,7 +87,7 @@ export function Publications() {
           <h2>Explore our research.</h2>
           <p>Visit the repository or contact us for collaboration opportunities.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Contact us <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Contact us <ArrowRight size={17} /></a>
       </section>
     </div>
   );

@@ -1,9 +1,7 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function FreedomOfSpeech() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -31,9 +29,9 @@ export function FreedomOfSpeech() {
           <p>
             Student Affairs policies, ICT acceptable-use rules and the Policy &amp; Legal Framework provide further detail. Concerns about academic freedom or event approvals may be raised with the relevant Dean, the Academic Registrar or the University Secretary.
           </p>
-          <button type="button" className="btn btn-outline" style={{ marginTop: 12 }} onClick={() => navigate('/about/policies')}>
+          <a className="btn btn-outline" style={{ marginTop: 12 }} href="/about/policies">
             Policy &amp; Legal Framework
-          </button>
+          </a>
         </div>
       </section>
     </div>

@@ -1,4 +1,4 @@
-﻿import { Quote } from "lucide-react";
+import { Quote } from "lucide-react";
 
 export default function ChancellorMessage() {
   return (
@@ -8,7 +8,7 @@ export default function ChancellorMessage() {
         <div style={{ 
           background: '#ffffff', 
           borderRadius: '24px', 
-          boxShadow: '0 20px 40px rgba(61, 26, 107, 0.08)',
+          boxShadow: '0 20px 40px rgba(66, 22, 105, 0.08)',
           overflow: 'hidden'
         }}>
           {/* CSS Grid: 1 column on mobile, 2 columns on desktop */}
@@ -29,16 +29,16 @@ export default function ChancellorMessage() {
             {/* Content Box */}
             <div style={{ padding: 'clamp(30px, 5vw, 60px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <div style={{ marginBottom: '20px' }}>
-                <h3 style={{ fontWeight: 700, color: '#2d1454', fontSize: 'clamp(24px, 3vw, 32px)', fontFamily: "'Playfair Display', Georgia, serif", margin: 0 }}>
+                <h3 style={{ fontWeight: 700, color: '#2b0e46', fontSize: 'clamp(24px, 3vw, 32px)', fontFamily: "'Playfair Display', Georgia, serif", margin: 0 }}>
                   Rt. Rev. James William Ssebaggala
                 </h3>
-                <div style={{ color: '#a78bfa', fontSize: '15px', fontWeight: 600, marginTop: '6px', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                <div style={{ color: '#57268a', fontSize: '15px', fontWeight: 600, marginTop: '6px', textTransform: 'uppercase', letterSpacing: '1px' }}>
                   Chancellor
                 </div>
               </div>
 
               <div style={{ borderTop: '2px solid #f0e8fa', paddingTop: '24px' }}>
-                <Quote size={32} style={{ color: '#3d1a6b', opacity: 0.2, marginBottom: '16px' }} />
+                <Quote size={32} style={{ color: '#421669', opacity: 0.2, marginBottom: '16px' }} />
                 <p style={{ fontSize: 'clamp(18px, 2vw, 22px)', lineHeight: 1.6, color: '#4a3b5c', fontWeight: 500, fontStyle: 'italic', margin: 0 }}>
                   It is a joy to welcome you to Avance International University. Our calling is to shape men and women of integrity, competence, and compassion — people who will serve their communities and transform society for the better. At AVIU, true education touches the mind, the heart, and the hands.
                 </p>

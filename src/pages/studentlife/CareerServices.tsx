@@ -1,6 +1,5 @@
 import { ArrowRight, BriefcaseBusiness, FileText, Users, GraduationCap } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -14,7 +13,6 @@ const careerServices = [
 ];
 
 export function CareerServices() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -39,7 +37,7 @@ export function CareerServices() {
               <span className="library-icon"><s.icon size={24} strokeWidth={1.5} /></span>
               <strong>{s.title}</strong>
               <p>{s.description}</p>
-              <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/contact'); }}>
+              <a className="text-link" href="/contact">
                 Book a session <ArrowRight size={15} />
               </a>
             </article>
@@ -85,7 +83,7 @@ export function CareerServices() {
           <h2>Plan your future with us.</h2>
           <p>Visit the career services office to start your career journey.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Contact careers <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Contact careers <ArrowRight size={17} /></a>
       </section>
     </div>
   );

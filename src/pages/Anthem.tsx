@@ -18,17 +18,17 @@ export function Anthem() {
 
       <section className="section-pad" style={{ maxWidth: '900px', margin: '0 auto', padding: '60px 20px' }}>
         
-        <div style={{ background: '#fff', padding: 'clamp(30px, 5vw, 60px)', borderRadius: '24px', boxShadow: '0 20px 40px rgba(61,26,107,0.08)', border: '1px solid #e0d4ee' }}>
+        <div style={{ background: '#fff', padding: 'clamp(30px, 5vw, 60px)', borderRadius: '24px', boxShadow: '0 20px 40px rgba(66,22,105,0.08)', border: '1px solid #e0d4ee' }}>
           
           <div style={{ textAlign: 'center', marginBottom: '40px' }}>
             <div style={{ background: '#f0e8fa', width: '80px', height: '80px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
-              <Music size={40} color="#3d1a6b" />
+              <Music size={40} color="#421669" />
             </div>
-            <h2 style={{ fontSize: '28px', color: '#2d1454', fontFamily: "'Playfair Display', serif", margin: 0 }}>Avance International University Anthem</h2>
+            <h2 style={{ fontSize: '28px', color: '#2b0e46', fontFamily: "'Playfair Display', serif", margin: 0 }}>Avance International University Anthem</h2>
             <p style={{ color: '#8a7fa0', marginTop: '8px' }}>Official Lyrics</p>
           </div>
 
-          <div style={{ color: '#2d1454', lineHeight: 2, fontSize: '18px', textAlign: 'center', fontStyle: 'italic', whiteSpace: 'pre-line' }}>
+          <div style={{ color: '#2b0e46', lineHeight: 2, fontSize: '18px', textAlign: 'center', fontStyle: 'italic', whiteSpace: 'pre-line' }}>
             {`Avance, Avance our International University
 Enhancing innovation to make our nation proud
 Advance our education transform the noble cause

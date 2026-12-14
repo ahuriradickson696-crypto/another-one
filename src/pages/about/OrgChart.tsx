@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useDialog } from '@/hooks/useDialog';
 import { ChevronDown, ChevronRight, User, Award, Building2, X } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
 import { pageImages } from '@/data/pageImages';
@@ -37,7 +38,7 @@ const orgTree: Node = {
       role: 'Chairperson, Board of Directors',
       detail:
         'Fiduciary and strategic oversight. Approves annual budgets, major capital projects, senior appointments, and long-term strategy.',
-      color: '#2d1454',
+      color: '#2b0e46',
       icon: '📊',
       children: [
         {
@@ -46,7 +47,7 @@ const orgTree: Node = {
           role: 'Chancellor',
           detail:
             'Ceremonial head of the university. Confers degrees at congregation, represents AVIU at state and diplomatic functions.',
-          color: '#3d1a6b',
+          color: '#421669',
           icon: '🎓',
           children: [
             {
@@ -176,6 +177,7 @@ export function OrgChart() {
   );
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
+const sheet = useDialog(isMobile && selectedId !== null, () => setSelectedId(null));
 
   // Detect mobile via matchMedia
   useEffect(() => {
@@ -214,7 +216,7 @@ export function OrgChart() {
       return (
         <div style={{ textAlign: 'center', padding: '40px 20px' }}>
           <Building2 size={48} color="#c4b5fd" style={{ margin: '0 auto 16px' }} />
-          <h3 style={{ fontSize: '16px', color: '#2d1454', margin: '0 0 8px' }}>
+          <h3 style={{ fontSize: '16px', color: '#2b0e46', margin: '0 0 8px' }}>
             {isMobile ? 'Tap any node' : 'Click any node in the tree'}
           </h3>
           <p
@@ -280,7 +282,7 @@ export function OrgChart() {
             style={{
               margin: 0,
               fontSize: '20px',
-              color: '#2d1454',
+              color: '#2b0e46',
               fontWeight: 700,
               lineHeight: 1.3,
             }}
@@ -324,7 +326,7 @@ export function OrgChart() {
               style={{
                 fontSize: '15px',
                 fontWeight: 700,
-                color: '#2d1454',
+                color: '#2b0e46',
                 marginBottom: '4px',
               }}
             >
@@ -421,7 +423,7 @@ export function OrgChart() {
                     cursor: 'pointer',
                     textAlign: 'left',
                     fontSize: '13px',
-                    color: '#2d1454',
+                    color: '#2b0e46',
                     fontWeight: 600,
                     fontFamily: 'inherit',
                     minHeight: '44px',
@@ -474,7 +476,7 @@ export function OrgChart() {
           <h2
             style={{
               fontSize: 'clamp(24px, 5vw, 32px)',
-              color: '#2d1454',
+              color: '#2b0e46',
               margin: '0 0 12px',
               fontFamily: "'Playfair Display', serif",
             }}
@@ -526,12 +528,12 @@ export function OrgChart() {
                 flexWrap: 'wrap',
               }}
             >
-              <Building2 size={22} color="#3d1a6b" />
+              <Building2 size={22} color="#421669" />
               <h3
                 style={{
                   margin: 0,
                   fontSize: '16px',
-                  color: '#2d1454',
+                  color: '#2b0e46',
                   fontWeight: 700,
                 }}
               >
@@ -590,8 +592,13 @@ export function OrgChart() {
                     )}
 
                     <button
+                      type="button"
                       onClick={() => hasChildren && toggleExpand(node.id)}
                       disabled={!hasChildren}
+                      aria-label={hasChildren ? `${isExpanded ? 'Collapse' : 'Expand'} ${node.title}` : undefined}
+                      aria-expanded={hasChildren ? isExpanded : undefined}
+                      aria-hidden={hasChildren ? undefined : true}
+                      tabIndex={hasChildren ? undefined : -1}
                       style={{
                         width: '32px',
                         height: '32px',
@@ -621,7 +628,16 @@ export function OrgChart() {
                     </button>
 
                     <div
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={isSelected}
                       onClick={() => setSelectedId(node.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedId(node.id);
+                        }
+                      }}
                       style={{
                         flex: 1,
                         background: isSelected ? node.color + '10' : '#f9f6fd',
@@ -649,7 +665,7 @@ export function OrgChart() {
                             style={{
                               fontSize: '14px',
                               fontWeight: 700,
-                              color: '#2d1454',
+                              color: '#2b0e46',
                               marginBottom: '2px',
                               lineHeight: 1.3,
                             }}
@@ -702,7 +718,7 @@ export function OrgChart() {
         {/* On mobile: details shown as a bottom-sheet modal when a node is tapped */}
         {isMobile && selectedNode && (
           <div
-            onClick={() => setSelectedId(null)}
+            ref={sheet.overlayRef}
             style={{
               position: 'fixed',
               inset: 0,
@@ -714,7 +730,10 @@ export function OrgChart() {
             }}
           >
             <div
-              onClick={(e) => e.stopPropagation()}
+              ref={sheet.panelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedNode.title}
               style={{
                 background: '#fff',
                 borderRadius: '20px 20px 0 0',
@@ -745,17 +764,18 @@ export function OrgChart() {
                   }}
                 />
                 <button
+                  type="button"
                   onClick={() => setSelectedId(null)}
                   style={{
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
                     padding: 8,
-                    color: '#8a7fa0',
+                    color: '#6b5f80',
                   }}
-                  aria-label="Close"
+                  aria-label="Close details"
                 >
-                  <X size={20} />
+                  <X size={20} aria-hidden="true" />
                 </button>
               </div>
               {renderDetails()}
@@ -766,7 +786,7 @@ export function OrgChart() {
         {/* NCHE COMPLIANCE */}
         <div
           style={{
-            background: 'linear-gradient(135deg, #2d1454 0%, #4c1d95 100%)',
+            background: 'linear-gradient(135deg, #2b0e46 0%, #4c1d95 100%)',
             borderRadius: '20px',
             padding: isMobile ? '32px 20px' : '40px',
             marginTop: '40px',

@@ -1,11 +1,9 @@
 import { ArrowRight, MapPin, ParkingCircle, Bus } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
 export function Campus() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -72,7 +70,7 @@ export function Campus() {
           <h2>Plan your campus visit.</h2>
           <p>Book a guided tour or attend our next open day.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/admissions/campus-visits')}>Book a visit <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/admissions/campus-visits">Book a visit <ArrowRight size={17} /></a>
       </section>
     </div>
   );

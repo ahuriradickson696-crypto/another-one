@@ -1,6 +1,5 @@
 import { Target, Compass, TrendingUp, Users, FlaskConical, Building2, Award, ArrowRight } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { universityInfo } from '@/data/university';
 import { MomentsStrip } from '@/components/MomentsStrip';
@@ -22,7 +21,6 @@ const timeline = [
 ];
 
 export function StrategicPlan() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -110,10 +108,10 @@ export function StrategicPlan() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 28 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/about/annual-reports')}>Annual reports <ArrowRight size={16} /></button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/about/organisation')}>Governance structure</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/about/policies')}>Policy framework</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/about/leadership')}>Leadership</button>
+          <a className="btn btn-primary" href="/about/annual-reports">Annual reports <ArrowRight size={16} /></a>
+          <a className="btn btn-outline" href="/about/organisation">Governance structure</a>
+          <a className="btn btn-outline" href="/about/policies">Policy framework</a>
+          <a className="btn btn-outline" href="/about/leadership">Leadership</a>
         </div>
       </section>
     </div>

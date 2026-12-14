@@ -1,9 +1,7 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function ProspectiveGraduates() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -34,10 +32,10 @@ export function ProspectiveGraduates() {
             { title: 'Publications', text: 'Browse the repository and recent outputs.', path: '/research/publications' },
             { title: 'Postgraduate study page', text: 'Overview of PG pathways as they expand.', path: '/study/postgraduate' },
           ].map((x) => (
-            <button key={x.title} type="button" className="info-card" style={{ padding: 18, textAlign: 'left', cursor: 'pointer' }} onClick={() => navigate(x.path)}>
+            <a key={x.title} className="info-card" style={{ padding: 18, textAlign: 'left', cursor: 'pointer' }} href={x.path}>
               <strong style={{ display: 'block', marginBottom: 6 }}>{x.title}</strong>
               <span style={{ fontSize: 13, color: 'var(--ink-soft)' }}>{x.text}</span>
-            </button>
+            </a>
           ))}
         </div>
         <div className="grid-2" style={{ gap: 16, marginBottom: 24 }}>
@@ -45,9 +43,9 @@ export function ProspectiveGraduates() {
           <img src="/images/conference-audience.jpg" alt="Research conference" className="media-img" width={680} height={509} decoding="async" loading="lazy" />
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/research')}>Research overview</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/research/phd-opportunities')}>PhD coming soon</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/contact')}>Contact Research Office</button>
+          <a className="btn btn-primary" href="/research">Research overview</a>
+          <a className="btn btn-outline" href="/research/phd-opportunities">PhD coming soon</a>
+          <a className="btn btn-outline" href="/contact">Contact Research Office</a>
         </div>
       </section>
     </div>

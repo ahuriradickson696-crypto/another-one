@@ -86,8 +86,37 @@ export function MotionEffects() {
           window.setTimeout(() => el.classList.remove('rv', 'rv-in', 'rv-left', 'rv-right'), 1100);
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      // threshold 0: reveal as soon as any part shows. A ratio threshold never fires for blocks taller
+      // than the screen divided by that ratio (e.g. a long list on a phone), leaving them invisible.
+      { threshold: 0, rootMargin: '0px 0px -6% 0px' },
     );
+
+    const reveal = (el: HTMLElement) => {
+      io.unobserve(el);
+      el.classList.add('rv-in', 'is-seen');
+      window.setTimeout(() => el.classList.remove('rv', 'rv-in', 'rv-left', 'rv-right'), 1100);
+    };
+    // Safety net. The observer can miss a block that jumps past the screen between two frames
+    // (a fast flick on a phone, the End key, dragging the scrollbar, an in-page link), which left whole
+    // sections invisible for good. So everything from the top of the page down to the bottom of the
+    // screen is revealed, including blocks the visitor has already scrolled past.
+    const revealPassed = (all = false) => {
+      document.querySelectorAll<HTMLElement>('.rv:not(.rv-in)').forEach((el) => {
+        if (all || el.getBoundingClientRect().top < window.innerHeight) reveal(el);
+      });
+    };
+    let scrollTick = 0;
+    const onScroll = () => {
+      if (scrollTick) return;
+      scrollTick = requestAnimationFrame(() => {
+        scrollTick = 0;
+        revealPassed();
+      });
+    };
+    // Printing, "find in page" jumps and screenshots must show the whole page
+    const onPrint = () => revealPassed(true);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('beforeprint', onPrint);
 
     const tag = (root: ParentNode) => {
       const groups: [string, string][] = [[REVEAL_UP, ''], [REVEAL_LEFT, 'rv-left'], [REVEAL_RIGHT, 'rv-right']];
@@ -103,6 +132,8 @@ export function MotionEffects() {
           io.observe(el);
         });
       });
+      // anything already on screen (or above it) is revealed on the next frame even if the observer is late
+      requestAnimationFrame(() => revealPassed());
       // imagery inside pages gets a soft parallax
       root
         .querySelectorAll<HTMLElement>('.hero-video, .quote-image img, .page-hero .bg-carousel, .feature-large img')
@@ -123,6 +154,9 @@ export function MotionEffects() {
       io.disconnect();
       mo.disconnect();
       cancelAnimationFrame(pending);
+      cancelAnimationFrame(scrollTick);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('beforeprint', onPrint);
     };
   }, [path]);
 

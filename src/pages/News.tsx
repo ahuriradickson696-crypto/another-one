@@ -1,18 +1,13 @@
 import { useState } from 'react';
-import { ArrowRight, Calendar, X } from 'lucide-react';
-import { newsItems, type NewsItem } from '@/data/university';
+import { ArrowRight, Calendar } from 'lucide-react';
+import { newsItems } from '@/data/university';
 import { PageHero } from '@/components/PageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
-import { useApply } from '@/components/ApplyContext';
 
 export function News() {
-  const { navigate } = useRouter();
-  const { openApply } = useApply();
   const categories = ['All', ...Array.from(new Set(newsItems.map((n) => n.category)))];
   const [filter, setFilter] = useState('All');
-  const [selected, setSelected] = useState<NewsItem | null>(null);
 
   const filtered =
     filter === 'All' ? newsItems : newsItems.filter((n) => n.category === filter);
@@ -31,7 +26,9 @@ export function News() {
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               className={`filter-chip ${filter === cat ? 'chip-active' : ''}`}
+              aria-pressed={filter === cat}
               onClick={() => setFilter(cat)}
             >
               {cat}
@@ -40,18 +37,21 @@ export function News() {
         </div>
         <div className="news-grid">
           {filtered.map((item) => (
-            <article className="news-card news-card-clickable" key={item.id} onClick={() => setSelected(item)}>
+            <article className="news-card news-card-clickable" key={item.id}>
               <div className="news-meta">
                 <span className="news-category">{item.category}</span>
                 <span className="news-date">
-                  <Calendar size={12} /> {item.date}
+                  <Calendar size={12} aria-hidden="true" /> {item.date}
                 </span>
               </div>
-              <h3>{item.title}</h3>
+              <h3>
+                {/* The whole card is clickable through this one link (see .card-link in index.css) */}
+                <a className="card-link" href={`/news/${item.id}`}>{item.title}</a>
+              </h3>
               <p>{item.excerpt}</p>
-              <a className="text-link" onClick={(e) => { e.stopPropagation(); setSelected(item); }}>
+              <span className="text-link" aria-hidden="true">
                 Read more <ArrowRight size={15} />
-              </a>
+              </span>
             </article>
           ))}
         </div>
@@ -66,29 +66,11 @@ export function News() {
           <h2>Never miss a story.</h2>
           <p>Follow us on social media or check back regularly for the latest updates.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>
+        <a className="button button-light" href="/contact">
           Get in touch <ArrowRight size={17} />
-        </button>
+        </a>
       </section>
 
-      {selected && (
-        <div className="modal-backdrop" onClick={() => setSelected(null)}>
-          <div className="inquiry-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelected(null)} aria-label="Close">
-              <X size={18} />
-            </button>
-            <span className="news-category">{selected.category}</span>
-            <span className="news-date" style={{ marginTop: '8px' }}>
-              <Calendar size={12} /> {selected.date}
-            </span>
-            <h3 style={{ marginTop: '16px' }}>{selected.title}</h3>
-            <p className="modal-desc">{selected.fullContent}</p>
-            <button className="button button-primary" onClick={() => { setSelected(null); openApply(); }}>
-              Apply now <ArrowRight size={16} />
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

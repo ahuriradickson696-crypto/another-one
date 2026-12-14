@@ -1,6 +1,5 @@
 import { ArrowRight, Building2, Home, CheckCircle2 } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -10,7 +9,6 @@ const housingOptions = [
 ];
 
 export function Accommodation() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -54,7 +52,7 @@ export function Accommodation() {
             <h2>Housing <em>application.</em></h2>
             <p>On-campus housing applications open two months before each intake. Spaces are limited and allocated on a first-come, first-served basis with priority for first-year and international students.</p>
             <p>The housing fee is payable per semester and includes utilities, Wi-Fi, and security. Meal plans are available separately.</p>
-            <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/contact'); }}>
+            <a className="text-link" href="/contact">
               Apply for housing <ArrowRight size={16} />
             </a>
           </div>
@@ -76,7 +74,7 @@ export function Accommodation() {
           <h2>Find your home at AVIU.</h2>
           <p>Contact student services for housing advice and applications.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Get in touch <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Get in touch <ArrowRight size={17} /></a>
       </section>
     </div>
   );

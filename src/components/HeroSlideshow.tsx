@@ -8,7 +8,7 @@ export function HeroSlideshow() {
       className="hero-slideshow"
       slideClass="hero-slide"
       overlayClass="hero-overlay"
-      overlay="linear-gradient(135deg, rgba(45,20,84,0.45), rgba(76,37,133,0.45))"
+      overlay="linear-gradient(135deg, rgba(43,14,70,0.45), rgba(66,22,105,0.45))"
     />
   );
 }

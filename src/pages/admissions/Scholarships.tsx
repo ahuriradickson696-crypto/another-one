@@ -1,6 +1,5 @@
 import { ArrowRight, Award, HeartHandshake, BriefcaseBusiness } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -14,7 +13,6 @@ const scholarships = [
 ];
 
 export function Scholarships() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -90,7 +88,7 @@ export function Scholarships() {
           <h2>Explore your funding options.</h2>
           <p>Contact the admissions office to discuss scholarships and financial aid.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Get in touch <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Get in touch <ArrowRight size={17} /></a>
       </section>
     </div>
   );

@@ -34,7 +34,7 @@ export function IntakePopup() {
         borderRadius: '12px',
         maxWidth: '320px',
         width: 'calc(100% - 40px)',
-        boxShadow: '0 10px 40px rgba(45, 20, 84, 0.25)',
+        boxShadow: '0 10px 40px rgba(43, 14, 70, 0.25)',
         border: '1px solid #f3f0fa',
         overflow: 'hidden',
         animation: 'slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -61,7 +61,7 @@ export function IntakePopup() {
               right: '8px',
               background: 'transparent',
               border: 'none',
-              color: '#2d1454',
+              color: '#2b0e46',
               cursor: 'pointer',
               padding: '4px',
               borderRadius: '4px',
@@ -72,8 +72,8 @@ export function IntakePopup() {
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-            <GraduationCap size={16} color="#2d1454" />
-            <span style={{ color: '#2d1454', fontWeight: 700, fontSize: '10px', textTransform: 'uppercase', letterSpacing: '1px' }}>
+            <GraduationCap size={16} color="#2b0e46" />
+            <span style={{ color: '#2b0e46', fontWeight: 700, fontSize: '10px', textTransform: 'uppercase', letterSpacing: '1px' }}>
               Admissions Open
             </span>
           </div>
@@ -83,7 +83,7 @@ export function IntakePopup() {
             margin: 0,
             fontFamily: "'Playfair Display', serif",
             fontWeight: 700,
-            color: '#2d1454',
+            color: '#2b0e46',
             lineHeight: 1.25,
             paddingRight: '20px',
           }}>
@@ -92,12 +92,12 @@ export function IntakePopup() {
         </div>
 
         <div style={{ padding: '10px 16px 14px' }}>
-          <p style={{ fontSize: '12px', color: '#2d1454', lineHeight: 1.5, margin: '0 0 10px' }}>
+          <p style={{ fontSize: '12px', color: '#2b0e46', lineHeight: 1.5, margin: '0 0 10px' }}>
             Applications now open across all schools and faculties.
           </p>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#2d1454', marginBottom: '4px', fontSize: '11px' }}>
-            <Calendar size={13} color="#2d1454" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#2b0e46', marginBottom: '4px', fontSize: '11px' }}>
+            <Calendar size={13} color="#2b0e46" />
             <span><strong>Intake:</strong> January 2027</span>
           </div>
 
@@ -107,7 +107,7 @@ export function IntakePopup() {
             <button
               onClick={handleApply}
               style={{
-                background: '#2d1454',
+                background: '#2b0e46',
                 color: '#ffffff',
                 padding: '8px 12px',
                 borderRadius: '6px',
@@ -128,12 +128,12 @@ export function IntakePopup() {
               onClick={() => { close(); navigate('/programmes'); }}
               style={{
                 background: '#ffffff',
-                color: '#2d1454',
+                color: '#2b0e46',
                 padding: '8px 10px',
                 borderRadius: '6px',
                 fontSize: '12px',
                 fontWeight: 600,
-                border: '1px solid #2d1454',
+                border: '1px solid #2b0e46',
                 cursor: 'pointer',
               }}
             >

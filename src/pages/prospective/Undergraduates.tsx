@@ -1,6 +1,5 @@
 import { Calendar, FileText, Download, ArrowRight } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { useApply } from '@/components/ApplyContext';
 import { faculties } from '@/data/university';
@@ -14,7 +13,6 @@ const steps = [
 ];
 
 export function ProspectiveUndergraduates() {
-  const { navigate } = useRouter();
   const { openApply } = useApply();
   return (
     <div className="page-content">
@@ -52,9 +50,9 @@ export function ProspectiveUndergraduates() {
                 <div>
                   <strong style={{ fontSize: 15, display: 'block', marginBottom: 8 }}>{f.name}</strong>
                   <p style={{ margin: '0 0 12px', fontSize: 14, lineHeight: 1.65, color: 'var(--ink-soft)' }}>{f.longDescription}</p>
-                  <button type="button" className="btn btn-outline" style={{ fontSize: 13}} onClick={() => navigate('/study')}>
+                  <a className="btn btn-outline" style={{ fontSize: 13}} href="/study">
                     View on Study page
-                  </button>
+                  </a>
                 </div>
                 <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.6, color: 'var(--ink-soft)' }}>
                   {f.programs.filter((p) => p.level === 'Bachelor').slice(0, 8).map((p) => (
@@ -107,10 +105,10 @@ export function ProspectiveUndergraduates() {
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <button type="button" className="btn btn-primary" onClick={() => openApply()}>Apply online <ArrowRight size={16} /></button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/admissions/entry-requirements')}>Entry requirements</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/open-days')}>Open days</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/downloads')}>Downloads</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/fees')}>Fees (coming soon)</button>
+          <a className="btn btn-outline" href="/admissions/entry-requirements">Entry requirements</a>
+          <a className="btn btn-outline" href="/open-days">Open days</a>
+          <a className="btn btn-outline" href="/downloads">Downloads</a>
+          <a className="btn btn-outline" href="/fees">Fees (coming soon)</a>
         </div>
       </section>
     </div>

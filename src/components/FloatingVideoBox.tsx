@@ -36,7 +36,7 @@ export function FloatingVideoBox() {
             width: '50px',
             height: '50px',
             borderRadius: '50%',
-            background: '#3d1a6b',
+            background: '#421669',
             color: '#fff',
             border: 'none',
             display: 'flex',
@@ -70,7 +70,7 @@ export function FloatingVideoBox() {
           }}
         >
           {/* Header */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', background: '#3d1a6b', color: '#fff' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', background: '#421669', color: '#fff' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               {activeVideo && (
                 <button onClick={() => setActiveVideo(null)} style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', display: 'flex', padding: 0 }}>
@@ -122,7 +122,7 @@ export function FloatingVideoBox() {
                     alt={vid.title} 
                     style={{ width: '60px', height: '34px', objectFit: 'cover', borderRadius: '4px' }} 
                   />
-                  <span style={{ fontSize: '13px', fontWeight: 600, color: '#2d1454', lineHeight: 1.2 }}>
+                  <span style={{ fontSize: '13px', fontWeight: 600, color: '#2b0e46', lineHeight: 1.2 }}>
                     {vid.title}
                   </span>
                 </button>

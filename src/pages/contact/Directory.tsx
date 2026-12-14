@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Search, ArrowRight, Mail, Phone } from 'lucide-react';
 import { staffMembers } from '@/data/university';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -18,7 +17,6 @@ const departments = [
 ];
 
 export function Directory() {
-  const { navigate } = useRouter();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'All' | 'Academic' | 'Administrative'>('All');
 
@@ -105,7 +103,7 @@ export function Directory() {
           <h2>Can't find who you need?</h2>
           <p>Send a general enquiry and we will route it to the right department.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Contact us <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Contact us <ArrowRight size={17} /></a>
       </section>
     </div>
   );

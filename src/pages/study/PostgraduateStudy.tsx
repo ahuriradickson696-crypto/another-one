@@ -1,13 +1,11 @@
 import { ArrowRight, Clock, Microscope } from 'lucide-react';
 import { faculties } from '@/data/university';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 import { useApply } from '@/components/ApplyContext';
 
 export function PostgraduateStudy() {
-  const { navigate } = useRouter();
   const { openApply } = useApply();
   const pgProgrammes = faculties.flatMap((f) =>
     f.programs
@@ -84,7 +82,7 @@ export function PostgraduateStudy() {
           <div className="col-half">
             <p>AVIU offers PhD programmes by research across all four faculties. Doctoral candidates work under the supervision of experienced faculty members and contribute to the university's growing research output. The PhD typically takes 3-4 years of full-time study or 4-6 years part-time.</p>
             <p>Candidates are expected to produce an original thesis that makes a significant contribution to knowledge in their field. The university also supports professional doctorates (DBA, EdD) for senior practitioners.</p>
-            <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/research'); }}>
+            <a className="text-link" href="/research">
               Explore research centres <ArrowRight size={16} />
             </a>
           </div>

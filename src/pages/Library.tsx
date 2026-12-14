@@ -1,12 +1,10 @@
 import { ArrowRight, Clock } from 'lucide-react';
 import { libraryResources, stats, libraryHours } from '@/data/university';
 import { PageHero } from '@/components/PageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 
 export function Library() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -36,8 +34,9 @@ export function Library() {
               </span>
               <strong>{resource.title}</strong>
               <p>{resource.description}</p>
-              <a className="text-link" onClick={(e) => e.preventDefault()}>
-                Access resource <ArrowRight size={15} />
+              <a className="text-link" href="https://library.aviu.ac.ug/" target="_blank" rel="noopener noreferrer">
+                Access via the e-library <ArrowRight size={15} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </article>
           ))}
@@ -116,9 +115,9 @@ export function Library() {
               techniques, we are here to support your academic journey.
             </p>
           </div>
-          <button className="button button-primary" onClick={() => navigate('/contact')}>
+          <a className="button button-primary" href="/contact">
             Contact library <ArrowRight size={17} />
-          </button>
+          </a>
         </div>
       </section>
     </div>

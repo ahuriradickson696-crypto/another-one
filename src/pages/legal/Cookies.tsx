@@ -1,9 +1,7 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function LegalCookies() {
-  const { navigate } = useRouter();
   const resetConsent = () => {
     try { localStorage.removeItem('aviu-cookie-consent'); } catch { /* storage unavailable */ }
     window.location.reload();
@@ -36,7 +34,7 @@ export function LegalCookies() {
             Clear site data in your browser, or reset the AVIU consent banner:
           </p>
           <button type="button" className="btn btn-primary" onClick={resetConsent}>Reset cookie banner</button>
-          <button type="button" className="btn btn-outline" style={{ marginLeft: 8 }} onClick={() => navigate('/legal/privacy')}>Privacy Policy</button>
+          <a className="btn btn-outline" style={{ marginLeft: 8 }} href="/legal/privacy">Privacy Policy</a>
         </div>
       </section>
     </div>

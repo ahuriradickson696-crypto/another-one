@@ -1,7 +1,6 @@
 import { ArrowRight, Lightbulb, Award, Users } from 'lucide-react';
 import { researchAreas, researchProjects, researchCentres } from '@/data/university';
 import { PageHero } from '@/components/PageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { MomentsStrip } from '@/components/MomentsStrip';
 
@@ -12,7 +11,6 @@ const statusColors: Record<string, string> = {
 };
 
 export function Research() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -143,11 +141,7 @@ export function Research() {
               solvers.
             </p>
             <a
-              className="text-link"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/about');
-              }}
+              className="text-link" href="/about"
             >
               Learn about our facilities <ArrowRight size={16} />
             </a>
@@ -205,9 +199,9 @@ export function Research() {
             ideas into impact and create opportunities that benefit students,
             faculty, and the wider community.
           </p>
-          <button className="button button-primary" onClick={() => navigate('/contact')}>
+          <a className="button button-primary" href="/contact">
             Get in touch <ArrowRight size={17} />
-          </button>
+          </a>
         </div>
       </section>
     </div>

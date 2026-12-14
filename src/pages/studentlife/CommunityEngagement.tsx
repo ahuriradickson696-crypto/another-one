@@ -1,6 +1,5 @@
 import { Users, MapPin, Calendar, HandHeart, Building2, Stethoscope, BookOpen } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 const activities = [
@@ -13,7 +12,6 @@ const activities = [
 ];
 
 export function CommunityEngagement() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -68,10 +66,10 @@ export function CommunityEngagement() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/student-life/guild')}>Student Guild</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/about/policies')}>Engagement policies</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/business')}>Partner with AVIU</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/events')}>Events calendar</button>
+          <a className="btn btn-primary" href="/student-life/guild">Student Guild</a>
+          <a className="btn btn-outline" href="/about/policies">Engagement policies</a>
+          <a className="btn btn-outline" href="/business">Partner with AVIU</a>
+          <a className="btn btn-outline" href="/events">Events calendar</a>
         </div>
       </section>
     </div>

@@ -14,7 +14,7 @@ export function BackgroundCarousel({
       className="bg-carousel"
       slideClass="bg-carousel-slide"
       overlayClass="bg-carousel-overlay"
-      overlay={`linear-gradient(135deg, rgba(45,20,84,${overlay}), rgba(76,37,133,${overlay}))`}
+      overlay={`linear-gradient(135deg, rgba(43,14,70,${overlay}), rgba(66,22,105,${overlay}))`}
     />
   );
 }

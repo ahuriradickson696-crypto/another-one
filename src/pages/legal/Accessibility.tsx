@@ -1,9 +1,7 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function LegalAccessibility() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -27,8 +25,8 @@ export function LegalAccessibility() {
           <p>
             If you find content difficult to use, email <a href="mailto:info@aviu.ac.ug" style={{ color: 'var(--purple-600)' }}>info@aviu.ac.ug</a> with the page address and a short description of the problem. We will acknowledge and prioritise fixes where feasible.
           </p>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/access-guide')}>Campus access guide</button>
-          <button type="button" className="btn btn-outline" style={{ marginLeft: 8 }} onClick={() => navigate('/contact')}>Contact</button>
+          <a className="btn btn-outline" href="/access-guide">Campus access guide</a>
+          <a className="btn btn-outline" style={{ marginLeft: 8 }} href="/contact">Contact</a>
         </div>
       </section>
     </div>

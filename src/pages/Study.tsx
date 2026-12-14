@@ -1,6 +1,7 @@
 ﻿import { useMemo, useState } from 'react';
 import { ArrowRight, Clock, Search, X, BookOpen, GraduationCap } from 'lucide-react';
 import { faculties } from '@/data/university';
+import { SubPageHero } from '@/components/SubPageHero';
 
 const levelFilters = ['All', 'Certificate', 'Diploma', 'Bachelor', 'Postgraduate Diploma', 'Masters', 'PhD'] as const;
 
@@ -42,37 +43,22 @@ export function Study() {
 
   return (
     <div className="page-content">
-      {/* HERO */}
-      <section
-        className="section-pad"
-        style={{ backgroundImage: 'linear-gradient(rgba(61,26,107,0.75), rgba(61,26,107,0.75)), url("/images/programmes-bg.jpg")', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', color: '#fff', paddingTop: 80, paddingBottom: 80 }}
+      <SubPageHero
+        eyebrow="Academics"
+        title={<>Programmes by <em>faculty</em></>}
+        subtitle="Accredited programmes across Education, Business & ICT, Nursing & Health Sciences, and Social Sciences. Research-oriented teaching, practical placements and clear pathways."
+        crumbs={[{ label: 'Programmes', path: '/programmes' }, { label: 'By faculty', path: '/study/catalogue' }]}
       >
-        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <div style={{ fontSize: 12, letterSpacing: 2, textTransform: 'uppercase', opacity: 0.85, marginBottom: 12 }}>
-            Academics
-          </div>
-          <h1 style={{ fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 700, margin: 0, lineHeight: 1.1 }}>
-            Programmes at <em style={{ fontStyle: 'italic' }}>AVIU</em>
-          </h1>
-          <p style={{ fontSize: 17, marginTop: 16, maxWidth: 720, opacity: 0.9, lineHeight: 1.7 }}>
-            Accredited Bachelor programmes across Education, Business &amp; ICT, Nursing &amp; Health Sciences, and Social Sciences.
-            Research-oriented teaching, practical placements and clear pathways.
-          </p>
-          <div style={{ display: 'flex', gap: 16, marginTop: 28, flexWrap: 'wrap' }}>
-            <div style={{ background: 'rgba(255,255,255,0.15)', padding: '10px 18px', borderRadius: 10, fontSize: 14 }}>
-              <strong style={{ fontSize: 20 }}>{allProgrammes.length}</strong> programmes
-            </div>
-            <div style={{ background: 'rgba(255,255,255,0.15)', padding: '10px 18px', borderRadius: 10, fontSize: 14 }}>
-              <strong style={{ fontSize: 20 }}>{faculties.length}</strong> faculties
-            </div>
-          </div>
+        <div className="hero-chips">
+          <span className="hero-chip"><strong>{allProgrammes.length}</strong> programmes</span>
+          <span className="hero-chip"><strong>{faculties.length}</strong> faculties</span>
         </div>
-      </section>
+      </SubPageHero>
 
       {/* CATALOGUE */}
       <section className="section-pad">
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px' }}>
-          <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', marginBottom: 8, color: '#3d1a6b' }}>
+          <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', marginBottom: 8, color: '#421669' }}>
             Browse our <em>full programme catalogue</em>
           </h2>
           <p style={{ color: '#5a4b6b', marginBottom: 28 }}>
@@ -112,9 +98,9 @@ export function Study() {
                 style={{
                   padding: '8px 16px',
                   borderRadius: 999,
-                  border: levelFilter === level ? '1px solid #3d1a6b' : '1px solid #e0d4ee',
-                  background: levelFilter === level ? '#3d1a6b' : '#fff',
-                  color: levelFilter === level ? '#fff' : '#3d1a6b',
+                  border: levelFilter === level ? '1px solid #421669' : '1px solid #e0d4ee',
+                  background: levelFilter === level ? '#421669' : '#fff',
+                  color: levelFilter === level ? '#fff' : '#421669',
                   fontSize: 14,
                   fontWeight: 500,
                   cursor: 'pointer',
@@ -133,7 +119,7 @@ export function Study() {
               <button
                 type="button"
                 onClick={() => { setLevelFilter('All'); setSearchQuery(''); }}
-                style={{ marginTop: 16, padding: '10px 24px', background: '#3d1a6b', color: '#fff', border: 'none', borderRadius: 999, cursor: 'pointer', fontSize: 14 }}
+                style={{ marginTop: 16, padding: '10px 24px', background: '#421669', color: '#fff', border: 'none', borderRadius: 999, cursor: 'pointer', fontSize: 14 }}
               >
                 Clear filters
               </button>
@@ -152,12 +138,12 @@ export function Study() {
                     flexDirection: 'column',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#3d1a6b', fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#421669', fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>
                     <GraduationCap size={16} />
                     <span>{p.level}</span>
                     {p.facultyName && <span style={{ color: '#8a7fa0', fontWeight: 400, textTransform: 'none', letterSpacing: 0 }}>· {p.facultyName}</span>}
                   </div>
-                  <h3 style={{ fontSize: 18, fontWeight: 600, color: '#3d1a6b', margin: '0 0 10px', lineHeight: 1.3 }}>
+                  <h3 style={{ fontSize: 18, fontWeight: 600, color: '#421669', margin: '0 0 10px', lineHeight: 1.3 }}>
                     {p.name}
                   </h3>
                   {p.description && (
@@ -165,7 +151,7 @@ export function Study() {
                       {p.description}
                     </p>
                   )}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 13, color: '#3d1a6b', borderTop: '1px solid #f0e8fa', paddingTop: 14 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 13, color: '#421669', borderTop: '1px solid #f0e8fa', paddingTop: 14 }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                       <Clock size={14} /> {p.duration}
                     </span>
@@ -181,12 +167,12 @@ export function Study() {
       </section>
 
       {/* CTA */}
-      <section style={{ background: '#3d1a6b', color: '#fff', padding: '64px 24px', textAlign: 'center' }}>
+      <section style={{ background: '#421669', color: '#fff', padding: '64px 24px', textAlign: 'center' }}>
         <h2 style={{ fontSize: 'clamp(24px, 3vw, 36px)', margin: 0 }}>Ready to apply?</h2>
         <p style={{ fontSize: 16, marginTop: 12, opacity: 0.9 }}>Applications are open for January, May and August intakes.</p>
         <a
           href="/admissions/how-to-apply"
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 24, padding: '14px 32px', background: '#fff', color: '#3d1a6b', borderRadius: 999, fontWeight: 600, textDecoration: 'none' }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 24, padding: '14px 32px', background: '#fff', color: '#421669', borderRadius: 999, fontWeight: 600, textDecoration: 'none' }}
         >
           How to apply <ArrowRight size={16} />
         </a>

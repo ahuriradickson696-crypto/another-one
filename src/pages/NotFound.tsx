@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useRouter } from '@/router/Router';
+import { SubPageHero } from '@/components/SubPageHero';
 
 export function NotFound() {
-  const { navigate, path } = useRouter();
+  const { path } = useRouter();
 
   // Tell search engines not to list this address
   useEffect(() => {
@@ -24,22 +25,26 @@ export function NotFound() {
 
   return (
     <div className="page-content">
+      {/* Same hero as every other page, so the header sits on a dark background and stays readable */}
+      <SubPageHero
+        eyebrow="Error 404"
+        title={<>Page <em>not found.</em></>}
+        crumbs={[{ label: 'Home', path: '/' }, { label: 'Page not found', path: path }]}
+      />
       <section className="section-pad not-found">
-        <div className="eyebrow"><span className="eyebrow-line" /> Error 404</div>
-        <h1>Page <em>not found.</em></h1>
         <p>
           We couldn’t find <code>{path}</code>. It may have moved, or the address may have a typo.
           Try one of these instead, or use the search icon at the top of the page.
         </p>
         <div className="not-found-actions">
-          <button type="button" className="button button-primary" onClick={() => navigate('/')}>
+          <a className="button button-primary" href="/">
             Back to home <ArrowRight size={16} />
-          </button>
+          </a>
         </div>
         <ul className="not-found-links">
           {links.map((l) => (
             <li key={l.path}>
-              <a href={l.path} onClick={(e) => { e.preventDefault(); navigate(l.path); }}>{l.label}</a>
+              <a href={l.path}>{l.label}</a>
             </li>
           ))}
         </ul>

@@ -31,6 +31,12 @@ npm run preview     # serves dist/ at http://localhost:4173
 
 The chat bubble posts to `/api/chat` (`api/chat.js`), which calls Google Gemini with `GEMINI_API_KEY`.
 The key stays on the server and is never sent to visitors. Optionally set `GEMINI_MODEL` to choose a model.
+
+The assistant's instructions are written in `src/lib/siteKnowledge.ts`. `npm run build` copies them into
+`api/_knowledge.js` (generated, committed) so they live on the server: the browser sends only the conversation.
+After editing programmes or the instructions, run `npm run build` (or `npm run build:chat`) and commit `api/_knowledge.js`.
+`/api/chat` allows 20 messages per 10 minutes and 200 per day per visitor; `/api/forms` 8 and `/api/apply` 5 per 10 minutes.
+These limits are shared across servers when Upstash Redis is connected, otherwise they count per server instance.
 Without a key the assistant still answers common questions (admissions, fees, campus, nursing, research)
 from built-in replies.
 

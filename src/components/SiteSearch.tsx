@@ -32,6 +32,7 @@ export function SiteSearch({ onClose }: { onClose: () => void }) {
       e.preventDefault();
       go(list[active].path);
     } else if (e.key === 'Escape') {
+      e.preventDefault();
       onClose();
     }
   };
@@ -59,6 +60,9 @@ export function SiteSearch({ onClose }: { onClose: () => void }) {
       <ul id="site-search-results" className="search-results" role="listbox" aria-label={q.trim() ? 'Search results' : 'Popular searches'}>
         {!q.trim() && <li className="search-results-label" role="presentation">Popular searches</li>}
         {list.map((r, i) => (
+          // Keyboard users choose results from the input (arrow keys + Enter, aria-activedescendant),
+          // which is the WAI-ARIA combobox pattern; the click handler is the mouse equivalent.
+          // eslint-disable-next-line jsx-a11y/click-events-have-key-events
           <li
             key={`${r.path}-${r.title}`}
             id={`search-opt-${i}`}
@@ -76,7 +80,7 @@ export function SiteSearch({ onClose }: { onClose: () => void }) {
         {q.trim() && results.length === 0 && (
           <li className="search-empty" role="presentation">
             No results for “{q.trim()}”. Try “apply”, “fees”, “nursing” or{' '}
-            <a href="/contact" onClick={(e) => { e.preventDefault(); go('/contact'); }}>contact us</a>.
+            <a href="/contact" onClick={onClose}>contact us</a>.
           </li>
         )}
       </ul>

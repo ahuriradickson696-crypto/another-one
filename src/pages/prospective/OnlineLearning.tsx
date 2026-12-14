@@ -1,6 +1,5 @@
 import { ArrowRight, Monitor, BriefcaseBusiness, GraduationCap } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
@@ -25,7 +24,6 @@ const platformFeatures = [
 ];
 
 export function ProspectiveOnline() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -62,7 +60,7 @@ export function ProspectiveOnline() {
             <h2>Our virtual <em>classroom.</em></h2>
             <p>AIU's technology-enhanced learning platform brings the classroom to you. With over 3 million video lessons and 2,500+ daily live classes, our e-learning system is designed for engagement, accessibility, and academic rigour.</p>
             <p>Students need a reliable internet connection, a computer or tablet, and a quiet study space. Our IT helpdesk provides onboarding support for all new online learners.</p>
-            <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/library'); }}>
+            <a className="text-link" href="/library">
               Explore library resources <ArrowRight size={16} />
             </a>
           </div>
@@ -113,7 +111,7 @@ export function ProspectiveOnline() {
           <h2>Find your flexible pathway.</h2>
           <p>Browse our online programmes or contact us to discuss your options.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Get in touch <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Get in touch <ArrowRight size={17} /></a>
       </section>
     </div>
   );

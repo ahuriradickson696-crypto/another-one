@@ -1,9 +1,7 @@
 import { PageHero } from '@/components/PageHero';
 import { pageImages } from '@/data/pageImages';
-import { useRouter } from '@/router/Router';
 
 export function Terms() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -77,9 +75,9 @@ export function Terms() {
             Address: 1 km off Nansana–Hoima Road, Nabweru, Wakiso District, Uganda
           </p>
           <p style={{ marginTop: 24 }}>
-            <button type="button" className="btn btn-outline" onClick={() => navigate('/privacy')}>
+            <a className="btn btn-outline" href="/privacy">
               View Privacy Policy
-            </button>
+            </a>
           </p>
           <p style={{ fontSize: 14, color: 'var(--ink-soft)', marginTop: 32 }}>
             Last updated: September 2026 · Avance International University

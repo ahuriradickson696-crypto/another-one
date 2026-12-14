@@ -1,6 +1,5 @@
 import { ArrowRight, Globe2, FileText, Plane, MapPin } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 import { useApply } from '@/components/ApplyContext';
@@ -21,7 +20,6 @@ const englishTests = [
 ];
 
 export function InternationalAdmissions() {
-  const { navigate } = useRouter();
   const { openApply } = useApply();
 
   return (
@@ -103,7 +101,7 @@ export function InternationalAdmissions() {
             <h2>What to <em>expect.</em></h2>
             <p>Kampala is a vibrant, affordable city with a warm climate and welcoming culture. International students can expect a cost of living of approximately USD 400-600 per month including accommodation, food, and transport.</p>
             <p>Our international office provides a pre-departure guide, arrival pickup service, and ongoing support throughout your studies.</p>
-            <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/student-life/accommodation'); }}>
+            <a className="text-link" href="/student-life/accommodation">
               Explore accommodation <ArrowRight size={16} />
             </a>
           </div>

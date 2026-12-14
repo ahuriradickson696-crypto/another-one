@@ -1,11 +1,9 @@
 import { Heart, Scale, Users, Shield, BookOpen, Ear } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { universityInfo } from '@/data/university';
 
 export function EqualityPolicy() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -45,9 +43,9 @@ export function EqualityPolicy() {
         </div>
         <img src="/images/poetry-presentation.jpg" alt="Student presentation" className="media-img" style={{ marginBottom: 24 }} width={680} height={509} decoding="async" loading="lazy" />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/about/policies')}>Policy framework</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/access-guide')}>Access guide</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/freedom-of-speech')}>Freedom of speech</button>
+          <a className="btn btn-outline" href="/about/policies">Policy framework</a>
+          <a className="btn btn-outline" href="/access-guide">Access guide</a>
+          <a className="btn btn-outline" href="/freedom-of-speech">Freedom of speech</a>
         </div>
       </section>
     </div>

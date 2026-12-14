@@ -1,6 +1,5 @@
 import { Calendar, MapPin, Users, Clock, BookOpen, Phone } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { useApply } from '@/components/ApplyContext';
 
@@ -20,7 +19,6 @@ const tips = [
 ];
 
 export function OpenDays() {
-  const { navigate } = useRouter();
   const { openApply } = useApply();
   return (
     <div className="page-content">
@@ -95,10 +93,10 @@ export function OpenDays() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/admissions/campus-visits')}>Campus visits</button>
+          <a className="btn btn-primary" href="/admissions/campus-visits">Campus visits</a>
           <button type="button" className="btn btn-outline" onClick={() => openApply()}>Apply online</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/prospective/undergraduates')}>Undergraduate guide</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/contact')}>Contact Admissions</button>
+          <a className="btn btn-outline" href="/prospective/undergraduates">Undergraduate guide</a>
+          <a className="btn btn-outline" href="/contact">Contact Admissions</a>
         </div>
       </section>
     </div>

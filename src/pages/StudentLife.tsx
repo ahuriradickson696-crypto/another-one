@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { studentLifeItems, testimonials, campusFacilities } from '@/data/university';
 import { PageHero } from '@/components/PageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 import { useApply } from '@/components/ApplyContext';
@@ -11,7 +10,6 @@ import { CatalogImage } from '@/components/CatalogImage';
 const sportsImage = '/images/graduates-laughing.jpg';
 
 export function StudentLife() {
-  const { navigate } = useRouter();
   const { openApply } = useApply();
 
   return (
@@ -93,11 +91,7 @@ export function StudentLife() {
               countless ways to get involved.
             </p>
             <a
-              className="text-link"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/admissions');
-              }}
+              className="text-link" href="/admissions"
             >
               Join our community <ArrowRight size={16} />
             </a>
@@ -154,11 +148,7 @@ export function StudentLife() {
               difference in the communities around our campus.
             </p>
             <a
-              className="text-link"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/events');
-              }}
+              className="text-link" href="/events"
             >
               See upcoming engagement events <ArrowRight size={16} />
             </a>

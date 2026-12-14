@@ -18,7 +18,10 @@ const csvCell = (v) => {
 };
 
 export default async function handler(req, res) {
-  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
   const token = process.env.ADMIN_TOKEN;
   if (!token || !redisConfigured) return res.status(503).json({ error: 'Not configured' });
   const given = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');

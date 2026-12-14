@@ -42,7 +42,7 @@ export function LanguageSwitcher({
             cursor: 'pointer',
             fontWeight: current === lang.code ? 700 : 500,
             background: current === lang.code ? '#fff' : 'transparent',
-            color: current === lang.code ? '#2d1454' : '#fff',
+            color: current === lang.code ? '#2b0e46' : '#fff',
           }}
         >
           {lang.code.toUpperCase()}

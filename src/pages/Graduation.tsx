@@ -1,5 +1,6 @@
 ﻿import { useState } from 'react';
 import { Search } from 'lucide-react';
+import { SubPageHero } from '@/components/SubPageHero';
 
 type Graduate = {
   name: string;
@@ -207,34 +208,26 @@ export function Graduation() {
 
   return (
     <div style={{ background: '#f9f6fd', minHeight: '100vh', paddingBottom: '60px' }}>
-      {/* HERO */}
-      <div style={{ background: '#2d1454', padding: '80px 20px', textAlign: 'center', color: '#fff' }}>
-        <div style={{ maxWidth: '700px', margin: '0 auto' }}>
-          <p style={{ color: '#c4b5fd', fontWeight: 700, fontSize: '13px', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '12px' }}>
-            5th Graduation Ceremony · 2026
-          </p>
-          <h1 style={{ fontSize: '42px', margin: '0 0 16px', fontFamily: "'Playfair Display', serif" }}>
-            Class of <em>2026</em>
-          </h1>
-          <p style={{ fontSize: '17px', color: '#c4b5fd', lineHeight: 1.6 }}>
-            Celebrating {graduatesData.length} graduates across 4 faculties and multiple programme levels.
-          </p>
-        </div>
-      </div>
+      <SubPageHero
+        eyebrow="5th Graduation Ceremony · 2026"
+        title={<>Class of <em>2026</em></>}
+        subtitle={`Celebrating ${graduatesData.length} graduates across 4 faculties and multiple programme levels.`}
+        crumbs={[{ label: 'About', path: '/about' }, { label: 'Graduation 2026', path: '/graduation' }]}
+      />
 
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '40px 20px' }}>
         {/* STATS */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '16px', marginBottom: '40px' }}>
           <div style={{ background: '#fff', borderRadius: '12px', padding: '20px', textAlign: 'center', border: '1px solid #e0d4ee' }}>
-            <div style={{ fontSize: '28px', fontWeight: 800, color: '#3d1a6b' }}>{graduatesData.length}</div>
+            <div style={{ fontSize: '28px', fontWeight: 800, color: '#421669' }}>{graduatesData.length}</div>
             <div style={{ fontSize: '12px', color: '#8a7fa0', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Total Graduates</div>
           </div>
           <div style={{ background: '#fff', borderRadius: '12px', padding: '20px', textAlign: 'center', border: '1px solid #e0d4ee' }}>
-            <div style={{ fontSize: '28px', fontWeight: 800, color: '#3d1a6b' }}>4</div>
+            <div style={{ fontSize: '28px', fontWeight: 800, color: '#421669' }}>4</div>
             <div style={{ fontSize: '12px', color: '#8a7fa0', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Faculties</div>
           </div>
           <div style={{ background: '#fff', borderRadius: '12px', padding: '20px', textAlign: 'center', border: '1px solid #e0d4ee' }}>
-            <div style={{ fontSize: '28px', fontWeight: 800, color: '#3d1a6b' }}>18</div>
+            <div style={{ fontSize: '28px', fontWeight: 800, color: '#421669' }}>18</div>
             <div style={{ fontSize: '12px', color: '#8a7fa0', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Programmes</div>
           </div>
           <div style={{ background: '#fff', borderRadius: '12px', padding: '20px', textAlign: 'center', border: '1px solid #e0d4ee' }}>
@@ -267,8 +260,8 @@ export function Graduation() {
                   cursor: 'pointer',
                   fontSize: '13px',
                   fontWeight: 600,
-                  background: facultyFilter === f ? '#3d1a6b' : '#f0e8fa',
-                  color: facultyFilter === f ? '#fff' : '#3d1a6b',
+                  background: facultyFilter === f ? '#421669' : '#f0e8fa',
+                  color: facultyFilter === f ? '#fff' : '#421669',
                 }}
               >
                 {f}
@@ -278,14 +271,14 @@ export function Graduation() {
         </div>
 
         <p style={{ color: '#8a7fa0', marginBottom: '16px', fontSize: '14px' }}>
-          Showing <strong style={{ color: '#3d1a6b' }}>{filteredGrads.length}</strong> of {graduatesData.length} graduates
+          Showing <strong style={{ color: '#421669' }}>{filteredGrads.length}</strong> of {graduatesData.length} graduates
           {facultyFilter !== 'All' && ' in ' + facultyFilter}
         </p>
 
         {/* TABLE */}
         <div style={{ background: '#fff', borderRadius: '16px', overflow: 'hidden', border: '1px solid #e0d4ee' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
-            <thead style={{ background: '#3d1a6b', color: '#fff' }}>
+            <thead style={{ background: '#421669', color: '#fff' }}>
               <tr>
                 <th style={{ padding: '16px', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Name</th>
                 <th style={{ padding: '16px', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Programme</th>
@@ -295,7 +288,7 @@ export function Graduation() {
             <tbody>
               {filteredGrads.map((g, i) => (
                 <tr key={i} style={{ borderBottom: '1px solid #f0e8fa', background: i % 2 === 0 ? '#fff' : '#f9f6fd' }}>
-                  <td style={{ padding: '16px', fontWeight: 600, color: '#2d1454' }}>
+                  <td style={{ padding: '16px', fontWeight: 600, color: '#2b0e46' }}>
                     {g.name}
                     {g.award && <span style={{ marginLeft: 8, fontSize: 11, background: '#fef08a', color: '#854d0e', padding: '2px 8px', borderRadius: 99 }}>🏆 Best</span>}
                   </td>

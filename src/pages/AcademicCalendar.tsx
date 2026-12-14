@@ -1,7 +1,6 @@
 import { Calendar, GraduationCap, Church, BookOpen } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
 import { pageImages } from '@/data/pageImages';
-import { useRouter } from '@/router/Router';
 
 function buildIntakeYears(start = 2026, end = 2040) {
   const rows: { year: number; jan: string; may: string; aug: string }[] = [];
@@ -24,7 +23,6 @@ const annualFixed = [
 ];
 
 export function AcademicCalendar() {
-  const { navigate } = useRouter();
   const intakes = buildIntakeYears(2026, 2040);
 
   return (
@@ -94,10 +92,10 @@ export function AcademicCalendar() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/student-life/timetables')}>Timetables</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/student-life/graduation-lists')}>Graduation lists</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/admissions')}>Admissions</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/term-dates')}>Term dates</button>
+          <a className="btn btn-primary" href="/student-life/timetables">Timetables</a>
+          <a className="btn btn-outline" href="/student-life/graduation-lists">Graduation lists</a>
+          <a className="btn btn-outline" href="/admissions">Admissions</a>
+          <a className="btn btn-outline" href="/term-dates">Term dates</a>
         </div>
       </section>
     </div>

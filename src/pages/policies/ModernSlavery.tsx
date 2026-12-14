@@ -1,9 +1,7 @@
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 
 export function ModernSlavery() {
-  const { navigate } = useRouter();
   return (
     <div className="page-content">
       <SubPageHero
@@ -31,8 +29,8 @@ export function ModernSlavery() {
           <p>
             Staff, students or suppliers who suspect exploitation connected to university activity should contact the University Secretary, Directorate of Internal Audit and Risk, or HR. Reports are handled confidentially to the extent permitted by law and procedure.
           </p>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/about/policies')}>Related policies</button>
-          <button type="button" className="btn btn-outline" style={{ marginLeft: 8 }} onClick={() => navigate('/offices')}>Offices &amp; contacts</button>
+          <a className="btn btn-outline" href="/about/policies">Related policies</a>
+          <a className="btn btn-outline" style={{ marginLeft: 8 }} href="/offices">Offices &amp; contacts</a>
         </div>
       </section>
     </div>

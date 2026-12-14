@@ -1,12 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import { researchCentres, researchProjects } from '@/data/university';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
 export function ResearchCentres() {
-  const { navigate } = useRouter();
 
   return (
     <div className="page-content">
@@ -31,7 +29,7 @@ export function ResearchCentres() {
               <span className="library-icon"><centre.icon size={24} strokeWidth={1.5} /></span>
               <strong>{centre.name}</strong>
               <p>{centre.description}</p>
-              <a className="text-link" onClick={(e) => { e.preventDefault(); navigate('/contact'); }}>
+              <a className="text-link" href="/contact">
                 Contact the centre <ArrowRight size={15} />
               </a>
             </article>
@@ -70,7 +68,7 @@ export function ResearchCentres() {
           <h2>Collaborate on research.</h2>
           <p>Industry partners, NGOs, and academic institutions can collaborate with our research centres.</p>
         </div>
-        <button className="button button-light" onClick={() => navigate('/contact')}>Contact us <ArrowRight size={17} /></button>
+        <a className="button button-light" href="/contact">Contact us <ArrowRight size={17} /></a>
       </section>
     </div>
   );

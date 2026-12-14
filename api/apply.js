@@ -8,13 +8,17 @@
 //   application:<n>               JSON of one application
 //   applications:index            sorted set (score = time) of application numbers, newest = highest
 //   apply:dup:<email>|<intake>    stops the same person submitting twice within 3 days
-//   apply:rl:<ip>                 rate limit counter (works across all serverless instances)
-import { redisConfigured, pipeline, cmd } from './_redis.js';
+//   rl:apply:<ip>                 rate limit counter (works across all serverless instances)
+import { redisConfigured, pipeline, cmd, clientIp, rateLimit } from './_redis.js';
+
+const DUP_WINDOW_SECONDS = 3 * 24 * 3600;
+const PENDING = 'pending';
 
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max);
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
     res.status(405).json({ error: 'Method not allowed' });
     return;
   }
@@ -29,7 +33,7 @@ export default async function handler(req, res) {
     return;
   }
 
-  const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
+  const ip = clientIp(req);
   const app = {
     full_name: clean(body.full_name, 120),
     email: clean(body.email, 200).toLowerCase(),
@@ -44,19 +48,21 @@ export default async function handler(req, res) {
   if (app.phone.replace(/\D/g, '').length < 7) return res.status(400).json({ error: 'Please enter a valid phone / WhatsApp number.' });
   if (!app.faculty || !app.intake) return res.status(400).json({ error: 'Please choose a faculty and an intake.' });
 
-  try {
-    // 1. rate limit: 5 applications per 10 minutes per IP
-    const [hitCount] = await pipeline([['INCR', `apply:rl:${ip}`], ['EXPIRE', `apply:rl:${ip}`, 600]]);
-    if (hitCount > 5) {
-      res.status(429).json({ error: 'Too many submissions. Please try again in a few minutes.' });
-      return;
-    }
+  // 1. rate limit: 5 applications per 10 minutes per IP
+  if (!(await rateLimit('apply', ip, 5, 600))) {
+    res.status(429).json({ error: 'Too many submissions. Please try again in a few minutes.' });
+    return;
+  }
 
-    // 2. duplicate check
-    const dupKey = `apply:dup:${app.email}|${app.intake}`;
-    const existing = await cmd('GET', dupKey);
-    if (existing) {
-      res.status(200).json({ ok: true, reference: existing, duplicate: true });
+  const dupKey = `apply:dup:${app.email}|${app.intake}`;
+  let claimed = false;
+  try {
+    // 2. duplicate check. SET ... NX claims the slot in one step, so two quick submissions
+    //    (a double click, two tabs) cannot both create an application.
+    claimed = (await cmd('SET', dupKey, PENDING, 'EX', DUP_WINDOW_SECONDS, 'NX')) === 'OK';
+    if (!claimed) {
+      const existing = await cmd('GET', dupKey);
+      res.status(200).json({ ok: true, duplicate: true, ...(existing && existing !== PENDING ? { reference: existing } : {}) });
       return;
     }
 
@@ -67,8 +73,9 @@ export default async function handler(req, res) {
     await pipeline([
       ['SET', `application:${n}`, JSON.stringify(record)],
       ['ZADD', 'applications:index', Date.now(), String(n)],
-      ['SET', dupKey, reference, 'EX', 3 * 24 * 3600],
+      ['SET', dupKey, reference, 'EX', DUP_WINDOW_SECONDS],
     ]);
+    claimed = false; // saved: keep the duplicate marker
 
     // 4. optional email notification (never blocks or fails the application)
     if (process.env.RESEND_API_KEY && process.env.FORMS_TO_EMAIL) {
@@ -88,6 +95,8 @@ export default async function handler(req, res) {
     res.status(200).json({ ok: true, reference });
   } catch (err) {
     console.error('apply error', err);
+    // Saving failed: release the duplicate marker so the applicant can try again.
+    if (claimed) await cmd('DEL', dupKey).catch(() => {});
     res.status(502).json({ error: 'Could not save your application. Please email info@aviu.ac.ug.' });
   }
 }

@@ -8,7 +8,7 @@ import { useApply } from '@/components/ApplyContext';
 import { NotFound } from '@/pages/NotFound';
 
 export function NewsArticle({ id }: { id: string }) {
-  const { navigate, path } = useRouter();
+  const { path } = useRouter();
   const { openApply } = useApply();
   const item = newsItems.find((n) => n.id === id);
   const [copied, setCopied] = useState(false);
@@ -88,7 +88,7 @@ export function NewsArticle({ id }: { id: string }) {
             <button type="button" className="button button-primary" onClick={() => openApply()}>
               Apply to AVIU <ArrowRight size={16} />
             </button>
-            <a className="text-link" href="/news" onClick={(e) => { e.preventDefault(); navigate('/news'); }}>
+            <a className="text-link" href="/news">
               <ArrowLeft size={15} /> All news
             </a>
           </div>
@@ -105,16 +105,16 @@ export function NewsArticle({ id }: { id: string }) {
           </div>
           <div className="news-grid">
             {related.map((r) => (
-              <article className="news-card news-card-clickable" key={r.id} onClick={() => navigate(`/news/${r.id}`)}>
+              <article className="news-card news-card-clickable" key={r.id}>
                 <div className="news-meta">
                   <span className="news-category">{r.category}</span>
                   <span className="news-date"><Calendar size={12} /> {r.date}</span>
                 </div>
-                <h3>{r.title}</h3>
+                <h3><a className="card-link" href={`/news/${r.id}`}>{r.title}</a></h3>
                 <p>{r.excerpt}</p>
-                <a className="text-link" href={`/news/${r.id}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigate(`/news/${r.id}`); }}>
+                <span className="text-link" aria-hidden="true">
                   Read more <ArrowRight size={15} />
-                </a>
+                </span>
               </article>
             ))}
           </div>

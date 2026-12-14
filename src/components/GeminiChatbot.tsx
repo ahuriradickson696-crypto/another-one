@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { MessageCircle, X, Send, Loader2, ExternalLink } from 'lucide-react';
 import { useRouter } from '@/router/Router';
-import { faculties, universityInfo } from '@/data/university';
+import { universityInfo } from '@/data/university';
 
 /** Answers used when the chat service is not configured or cannot be reached. */
 function offlineReply(q: string): string {
@@ -13,76 +13,6 @@ function offlineReply(q: string): string {
   if (lower.includes('phd') || lower.includes('research')) return 'Research covers technology, health, education and entrepreneurship. PhD programmes are coming soon. LINK:/research · LINK:/research/phd-opportunities.';
   return 'Programmes are on LINK:/study · admissions LINK:/admissions · contact LINK:/contact · fees LINK:/fees.';
 }
-
-const SITE_KNOWLEDGE = `
-You are the official AVIU website assistant for Avance International University (AVIU), Nabweru, Wakiso District, Uganda.
-Be accurate, helpful, concise, and institutional in tone. Never invent tuition prices — say fees are "coming soon" and contact Admissions/Bursar.
-Never invent NCHE licence numbers. PhD programmes are coming soon.
-
-INSTITUTION:
-- Name: Avance International University (AVIU)
-- Campus: Nabweru, 1 km off Nansana–Hoima Road, Wakiso District, Uganda
-- Email: info@aviu.ac.ug
-- Phone: +256 700 670 691 / +256 766 751 763
-- Website: aviu.ac.ug
-- E-learning: https://elearning.aviu.ac.ug/
-- Regulator: National Council for Higher Education (NCHE) — verify at https://unche.or.ug/
-- Intakes: January, May, August each year
-- Values: Diversity, Excellence, Integrity, Innovation, Sustainability, Affordability
-
-PROGRAMMES (Bachelor, NCHE-aligned, Nabweru campus):
-${faculties.map((f) => `Faculty: ${f.name}\n` + f.programs.map((p) => `- ${p.name} (${p.duration})${p.lastAccreditation ? ` · NCHE accred. ${p.lastAccreditation}, review ${p.reviewYear}` : ''}: ${p.description}`).join('\n')).join('\n\n')}
-
-KEY PAGES (tell users the in-site path; our UI uses hash routes like #/study):
-- Home: /
-- Study / programmes: /study
-- Course finder: /study/course-finder
-- Admissions: /admissions
-- How to apply: /admissions/how-to-apply
-- Entry requirements: /admissions/entry-requirements
-- Open days: /open-days
-- Fees (coming soon): /fees
-- Downloads / forms: /downloads
-- Research: /research
-- PhD (coming soon): /research/phd-opportunities
-- Student life: /student-life
-- Timetables: /student-life/timetables
-- Graduation lists: /student-life/graduation-lists
-- Community engagement: /student-life/community-engagement
-- Library: /library
-- About: /about
-- Policies: /about/policies
-- Staff: /staff
-- Offices: /offices
-- Contact: /contact
-- Map: /map
-- Gallery: /gallery
-- Current students hub: /current/students
-- Current staff hub: /current/staff
-- Prospective undergraduates: /prospective/undergraduates
-- Visitors: /visitors
-- Alumni: /about/alumni
-- Teachers/counsellors: /teachers
-- Business partners: /business
-- Media: /media
-- Jobs: /jobs
-- Equality: /equality-policy
-- Freedom of speech: /freedom-of-speech
-- Modern slavery: /modern-slavery-statement
-- GDPR/data: /gdpr
-- Glossary: /glossary
-- Giving: /giving
-- Access guide: /access-guide
-- Strategic plan: /strategic-plan
-
-ADMISSIONS SNAPSHOT:
-- Typical Bachelor entry: UACE with two principal passes (or equivalent); UCE with passes including English.
-- Diploma upgrade and mature-age (21+) routes exist; Nursing Completion for diploma nurses.
-- Documents: certified transcripts, ID/passport, photos, application form.
-- Graduation 2026 cycle: 5th Graduation Ceremony referenced for 25 September 2026 on site.
-
-When useful, end with a suggested page path in the form: LINK:/study
-`.trim();
 
 type Msg = { role: 'user' | 'model'; text: string };
 
@@ -116,8 +46,8 @@ export function GeminiChatbot() {
     setBusy(true);
 
     try {
-      // The Gemini key stays on the server: /api/chat (api/chat.js) calls Gemini for us.
-      // Keep the history inside the limits api/chat.js accepts (30 turns, ~12 kB), starting with a user turn.
+      // The Gemini key and the assistant's instructions stay on the server: /api/chat (api/chat.js)
+      // calls Gemini for us. Keep the history inside the limits api/chat.js accepts (30 turns, ~12 kB), starting with a user turn.
       const history = [...messages.slice(1), { role: 'user' as const, text: q }].slice(-20);
       const contents = history
         .map((msg) => ({ role: msg.role === 'user' ? 'user' : 'model', parts: [{ text: msg.text.slice(0, 1500) }] }))
@@ -129,7 +59,7 @@ export function GeminiChatbot() {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ system: SITE_KNOWLEDGE.slice(0, 20000), contents }),
+          body: JSON.stringify({ contents }),
         });
         if (res.ok) {
           const data = (await res.json()) as { text?: string };

@@ -1,6 +1,5 @@
 import { ArrowRight } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
-import { useRouter } from '@/router/Router';
 import { pageImages } from '@/data/pageImages';
 import { useApply } from '@/components/ApplyContext';
 
@@ -14,7 +13,6 @@ const steps = [
 ];
 
 export function JoiningInstructions() {
-  const { navigate } = useRouter();
   const { openApply } = useApply();
 
   return (
@@ -66,9 +64,9 @@ export function JoiningInstructions() {
         </p>
         <div className="cta-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <button type="button" className="btn btn-primary" onClick={() => openApply()}>Apply online <ArrowRight size={16} /></button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/admissions/entry-requirements')}>Admission requirements</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/fees')}>Fees (coming soon)</button>
-          <button type="button" className="btn btn-outline" onClick={() => navigate('/downloads')}>Download forms &amp; brochures</button>
+          <a className="btn btn-outline" href="/admissions/entry-requirements">Admission requirements</a>
+          <a className="btn btn-outline" href="/fees">Fees (coming soon)</a>
+          <a className="btn btn-outline" href="/downloads">Download forms &amp; brochures</a>
         </div>
       </section>
 
