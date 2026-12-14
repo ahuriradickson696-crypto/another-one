@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Search, ArrowRight, Mail, Phone } from 'lucide-react';
-import { staffMembers, universityInfo } from '@/data/university';
+import { staffMembers } from '@/data/university';
 import { SubPageHero } from '@/components/SubPageHero';
 import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';

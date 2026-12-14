@@ -1,10 +1,10 @@
-import { useEffect, useState, useMemo } from 'react';
-import { Search, ArrowRight, GraduationCap, Award, BookOpen } from 'lucide-react';
+import { useState, useMemo } from 'react';
+import { Search, ArrowRight } from 'lucide-react';
 import { useApply } from '@/components/ApplyContext';
-import { programmesData } from '@/data/programmes';
+import { programmesData, type Programme } from '@/data/programmes';
 
 const LEVEL_ORDER = ['PhD', 'Masters', 'Postgraduate Diploma', 'Bachelor', 'Diploma', 'Certificate', 'HEC'];
-const LEVEL_META = {
+const LEVEL_META: Record<string, { label: string; emoji: string }> = {
   'PhD': { label: 'PhD', emoji: '🏆' },
   'Masters': { label: 'Masters', emoji: '🎓' },
   'Postgraduate Diploma': { label: 'Postgraduate Diploma', emoji: '📘' },
@@ -20,7 +20,7 @@ export function Programmes() {
   const { openApply } = useApply();
 
   const counts = useMemo(() => {
-    const c = { All: programmesData.length };
+    const c: Record<string, number> = { All: programmesData.length };
     LEVEL_ORDER.forEach((l) => { c[l] = programmesData.filter((p) => p.level === l).length; });
     return c;
   }, []);
@@ -35,7 +35,7 @@ export function Programmes() {
   }, [search, activeLevel]);
 
   const grouped = useMemo(() => {
-    const g = {};
+    const g: Record<string, Programme[]> = {};
     LEVEL_ORDER.forEach((l) => { g[l] = filtered.filter((p) => p.level === l); });
     return g;
   }, [filtered]);

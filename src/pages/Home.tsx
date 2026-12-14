@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ArrowRight, Check, Calendar, Clock, MapPin } from 'lucide-react';
-import { faculties, testimonials, universityInfo, newsItems, events, partners } from '@/data/university';
+import { testimonials, newsItems, events, partners } from '@/data/university';
 import { programmesData } from '@/data/programmes';
 import { staffDirectory } from '@/data/staffDirectory';
 import { useRouter } from '@/router/Router';
@@ -17,7 +17,7 @@ import { LeadershipPreview } from '@/components/LeadershipPreview';
 
 const WHITE = '#ffffff';
 
-function AnimatedStatCard({ target, label, sub, delay }: { target: number; label: string; sub: string; delay: number }) {
+function AnimatedStatCard({ target, label, sub }: { target: number; label: string; sub: string }) {
   const { value, ref } = useCountUp(target, 2000);
   const { navigate } = useRouter();
   return (
@@ -161,10 +161,10 @@ export function Home() {
             <p style={{ color: '#5a4b6b', fontSize: '16px', maxWidth: '680px', margin: '0 auto', lineHeight: 1.7 }}>From the Chancellor's office to every faculty and department, AVIU is powered by {staffDirectory.length} dedicated professionals working together for our students.</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
-            <AnimatedStatCard target={staffDirectory.length} label="Total staff" sub="Academic · Admin · Support" delay={0} />
-            <AnimatedStatCard target={7} label="Departments" sub="Across every faculty" delay={150} />
-            <AnimatedStatCard target={staffDirectory.filter(s => s.role.includes('Dean') && s.role !== 'Dean of Students').length} label="Deans & Directors" sub="Leading each faculty" delay={300} />
-            <AnimatedStatCard target={staffDirectory.filter(s => s.role.startsWith('HOD') || s.role.includes('Head of')).length} label="Heads of Department" sub="Programme leadership" delay={450} />
+            <AnimatedStatCard target={staffDirectory.length} label="Total staff" sub="Academic · Admin · Support" />
+            <AnimatedStatCard target={7} label="Departments" sub="Across every faculty" />
+            <AnimatedStatCard target={staffDirectory.filter(s => s.role.includes('Dean') && s.role !== 'Dean of Students').length} label="Deans & Directors" sub="Leading each faculty" />
+            <AnimatedStatCard target={staffDirectory.filter(s => s.role.startsWith('HOD') || s.role.includes('Head of')).length} label="Heads of Department" sub="Programme leadership" />
           </div>
         </div>
       </section>
@@ -235,7 +235,7 @@ export function Home() {
                   <article className="event-card" key={event.id} style={{ margin: 0 }}>
                     <div className="event-date"><strong>{event.day}</strong><span>{event.month}</span></div>
                     <div className="event-body">
-                      <span className="event-type">{event.type}</span>
+                      <span className="event-type">{event.category}</span>
                       <h3>{event.title}</h3>
                       <p>{event.description}</p>
                       <div className="event-meta"><span><Clock size={13} /> {event.time}</span><span><MapPin size={13} /> {event.location}</span></div>

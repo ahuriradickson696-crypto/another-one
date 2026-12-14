@@ -3,6 +3,17 @@ import { MessageCircle, X, Send, Loader2, ExternalLink } from 'lucide-react';
 import { useRouter } from '@/router/Router';
 import { faculties, universityInfo } from '@/data/university';
 
+/** Answers used when the chat service is not configured or cannot be reached. */
+function offlineReply(q: string): string {
+  const lower = q.toLowerCase();
+  if (lower.includes('nursing')) return 'AVIU offers Bachelor of Nursing Science and Nursing Sciences – Completion under the Faculty of Nursing & Health Sciences (NCHE-aligned). See LINK:/study and LINK:/admissions/entry-requirements.';
+  if (lower.includes('apply') || lower.includes('admission')) return 'Apply for January, May or August intake. Steps: choose a programme, check entry requirements, submit documents. Start at LINK:/admissions/how-to-apply or use Apply on the site.';
+  if (lower.includes('fee') || lower.includes('tuition')) return 'Published fee schedules are coming soon. Contact Admissions or the Bursar via LINK:/contact for current guidance. Do not rely on unofficial figures.';
+  if (lower.includes('campus') || lower.includes('map') || lower.includes('nabweru')) return `Campus is at ${universityInfo.address}. Map: LINK:/map · Visitors: LINK:/visitors · Open days: LINK:/open-days.`;
+  if (lower.includes('phd') || lower.includes('research')) return 'Research covers technology, health, education and entrepreneurship. PhD programmes are coming soon. LINK:/research · LINK:/research/phd-opportunities.';
+  return 'Programmes are on LINK:/study · admissions LINK:/admissions · contact LINK:/contact · fees LINK:/fees.';
+}
+
 const SITE_KNOWLEDGE = `
 You are the official AVIU website assistant for Avance International University (AVIU), Nabweru, Wakiso District, Uganda.
 Be accurate, helpful, concise, and institutional in tone. Never invent tuition prices — say fees are "coming soon" and contact Admissions/Bursar.
@@ -104,50 +115,30 @@ export function GeminiChatbot() {
     setMessages((m) => [...m, { role: 'user', text: q }]);
     setBusy(true);
 
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY as string | undefined;
-
     try {
-      if (!apiKey) {
-        // Offline knowledge fallback without API
-        const lower = q.toLowerCase();
-        let reply =
-          'I can help once a Gemini API key is set (VITE_GEMINI_API_KEY). Meanwhile: programmes are on LINK:/study · admissions LINK:/admissions · contact LINK:/contact · fees coming soon LINK:/fees.';
-        if (lower.includes('nursing')) reply = 'AVIU offers Bachelor of Nursing Science and Nursing Sciences – Completion under the Faculty of Nursing & Health Sciences (NCHE-aligned). See LINK:/study and LINK:/admissions/entry-requirements.';
-        else if (lower.includes('apply') || lower.includes('admission')) reply = 'Apply for January, May or August intake. Steps: choose a programme, check entry requirements, submit documents. Start at LINK:/admissions/how-to-apply or use Apply on the site.';
-        else if (lower.includes('fee') || lower.includes('tuition')) reply = 'Published fee schedules are coming soon. Contact Admissions or the Bursar via LINK:/contact for current guidance. Do not rely on unofficial figures.';
-        else if (lower.includes('campus') || lower.includes('map') || lower.includes('nabweru')) reply = `Campus is at ${universityInfo.address}. Map: LINK:/map · Visitors: LINK:/visitors · Open days: LINK:/open-days.`;
-        else if (lower.includes('phd') || lower.includes('research')) reply = 'Research covers technology, health, education and entrepreneurship. PhD programmes are coming soon. LINK:/research · LINK:/research/phd-opportunities.';
-        setMessages((m) => [...m, { role: 'model', text: reply }]);
-      } else {
-        const contents = [
-          ...messages.map((msg) => ({
-            role: msg.role === 'user' ? 'user' : 'model',
-            parts: [{ text: msg.text }],
-          })),
-          { role: 'user', parts: [{ text: q }] },
-        ];
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: SITE_KNOWLEDGE }] },
-              contents,
-              generationConfig: { temperature: 0.4, maxOutputTokens: 1024 },
-            }),
-          }
-        );
-        if (!res.ok) {
-          const err = await res.text();
-          throw new Error(err.slice(0, 200) || `HTTP ${res.status}`);
+      // The Gemini key stays on the server: /api/chat (api/chat.js) calls Gemini for us.
+      // Keep the history inside the limits api/chat.js accepts (30 turns, ~12 kB), starting with a user turn.
+      const history = [...messages.slice(1), { role: 'user' as const, text: q }].slice(-20);
+      const contents = history
+        .map((msg) => ({ role: msg.role === 'user' ? 'user' : 'model', parts: [{ text: msg.text.slice(0, 1500) }] }))
+        .filter((c, i, all) => all.findIndex((x) => x.role === 'user') <= i);
+      while (JSON.stringify(contents).length > 11000 && contents.length > 1) contents.shift();
+
+      let text = '';
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ system: SITE_KNOWLEDGE.slice(0, 20000), contents }),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { text?: string };
+          text = data.text || '';
         }
-        const data = await res.json();
-        const text =
-          data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || '').join('') ||
-          'I could not generate a reply. Try again or open LINK:/contact.';
-        setMessages((m) => [...m, { role: 'model', text }]);
+      } catch {
+        // network error: fall through to the offline answers below
       }
+      setMessages((m) => [...m, { role: 'model', text: text || offlineReply(q) }]);
     } catch (e) {
       setMessages((m) => [
         ...m,

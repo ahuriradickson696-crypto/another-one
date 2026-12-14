@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useRouter } from '@/router/Router';
 
 const PURPLE = '#3D1A6B';
 const PURPLE_LIGHT = '#5B2A9C';
@@ -453,17 +452,6 @@ const people: Person[] = [
 const executives = people.filter((p) => p.tier === 'executive');
 const deans = people.filter((p) => p.tier === 'dean');
 
-function initialsOf(name: string): string {
-  // strip titles like "Dr.", "Ms.", "Mr.", "Prof.", "Rt. Rev.", "CSL.", "Rev."
-  const clean = name
-    .replace(/\b(Dr|Ms|Mr|Mrs|Prof|Rev|Rt\. Rev|CSL|Canon)\.?\s+/gi, '')
-    .trim();
-  const parts = clean.split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return '?';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
-
 function ProfileDetail({ person, onBack }: { person: Person; onBack: () => void }) {
   return (
     <div className="profile-enter">
@@ -650,7 +638,6 @@ function PersonCard({ person, onClick, index }: { person: Person; onClick: () =>
 }
 
 export function Leadership() {
-  const { navigate } = useRouter();
   const [openId, setOpenId] = useState<string | null>(null);
   const selected = people.find((p) => p.id === openId) || null;
 

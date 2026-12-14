@@ -1,4 +1,3 @@
-import { lazy, Suspense } from 'react';
 import { RouterProvider, useRouter } from '@/router/Router';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -6,105 +5,105 @@ import { ApplyProvider } from '@/components/ApplyContext';
 import { FloatingApplyButton } from '@/components/FloatingApplyButton';
 import { FloatingVideoBox } from '@/components/FloatingVideoBox';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
-import { WelcomeSplash } from '@/components/WelcomeSplash'
-import { NewsletterStrip } from '@/components/NewsletterStrip'
+import { NewsletterStrip } from '@/components/NewsletterStrip';
 import { ApplyFab } from '@/components/ApplyFab';
 import { MotionEffects } from '@/components/MotionEffects';
 import { MobileTabBar } from '@/components/MobileTabBar';
 import { InstallPrompt } from '@/components/InstallPrompt';
-const Home = lazy(() => import('@/pages/Home').then((m) => ({ default: m.Home })));
-const Study = lazy(() => import('@/pages/Study').then((m) => ({ default: m.Study })));
-const Admissions = lazy(() => import('@/pages/Admissions').then((m) => ({ default: m.Admissions })));
-const Research = lazy(() => import('@/pages/Research').then((m) => ({ default: m.Research })));
-const StudentLife = lazy(() => import('@/pages/StudentLife').then((m) => ({ default: m.StudentLife })));
-const Staff = lazy(() => import('@/pages/Staff').then((m) => ({ default: m.Staff })));
-const Programmes = lazy(() => import('@/pages/Programmes').then((m) => ({ default: m.Programmes })));
-const SchoolProgrammes = lazy(() => import('@/pages/SchoolProgrammes').then((m) => ({ default: m.SchoolProgrammes })));
-const Anthem = lazy(() => import('@/pages/Anthem').then((m) => ({ default: m.Anthem })));
-const Graduation = lazy(() => import('@/pages/Graduation').then((m) => ({ default: m.Graduation })));
-const Library = lazy(() => import('@/pages/Library').then((m) => ({ default: m.Library })));
-const Fees = lazy(() => import('@/pages/Fees').then((m) => ({ default: m.Fees })));
-const About = lazy(() => import('@/pages/About').then((m) => ({ default: m.About })));
-const News = lazy(() => import('@/pages/News').then((m) => ({ default: m.News })));
-const Events = lazy(() => import('@/pages/Events').then((m) => ({ default: m.Events })));
-const Contact = lazy(() => import('@/pages/Contact').then((m) => ({ default: m.Contact })));
+import { Home } from '@/pages/Home';
+import { Admissions } from '@/pages/Admissions';
+import { Research } from '@/pages/Research';
+import { StudentLife } from '@/pages/StudentLife';
+import { Staff } from '@/pages/Staff';
+import { Programmes } from '@/pages/Programmes';
+import { SchoolProgrammes } from '@/pages/SchoolProgrammes';
+import { Anthem } from '@/pages/Anthem';
+import { Graduation } from '@/pages/Graduation';
+import { Library } from '@/pages/Library';
+import { Fees } from '@/pages/Fees';
+import { About } from '@/pages/About';
+import { News } from '@/pages/News';
+import { Events } from '@/pages/Events';
+import { Contact } from '@/pages/Contact';
 
-const UndergraduateStudy = lazy(() => import('@/pages/study/UndergraduateStudy').then((m) => ({ default: m.UndergraduateStudy })));
-const PostgraduateStudy = lazy(() => import('@/pages/study/PostgraduateStudy').then((m) => ({ default: m.PostgraduateStudy })));
-const OnlineLearning = lazy(() => import('@/pages/study/OnlineLearning').then((m) => ({ default: m.OnlineLearning })));
-const InternationalStudy = lazy(() => import('@/pages/study/InternationalStudy').then((m) => ({ default: m.InternationalStudy })));
-const CourseFinder = lazy(() => import('@/pages/study/CourseFinder').then((m) => ({ default: m.CourseFinder })));
+import { UndergraduateStudy } from '@/pages/study/UndergraduateStudy';
+import { PostgraduateStudy } from '@/pages/study/PostgraduateStudy';
+import { OnlineLearning } from '@/pages/study/OnlineLearning';
+import { InternationalStudy } from '@/pages/study/InternationalStudy';
+import { CourseFinder } from '@/pages/study/CourseFinder';
 
-const HowToApply = lazy(() => import('@/pages/admissions/HowToApply').then((m) => ({ default: m.HowToApply })));
-const EntryRequirements = lazy(() => import('@/pages/admissions/EntryRequirements').then((m) => ({ default: m.EntryRequirements })));
-const InternationalAdmissions = lazy(() => import('@/pages/admissions/InternationalAdmissions').then((m) => ({ default: m.InternationalAdmissions })));
-const CreditTransfer = lazy(() => import('@/pages/admissions/CreditTransfer').then((m) => ({ default: m.CreditTransfer })));
-const Scholarships = lazy(() => import('@/pages/admissions/Scholarships').then((m) => ({ default: m.Scholarships })));
-const CampusVisits = lazy(() => import('@/pages/admissions/CampusVisits').then((m) => ({ default: m.CampusVisits })));
+import { HowToApply } from '@/pages/admissions/HowToApply';
+import { EntryRequirements } from '@/pages/admissions/EntryRequirements';
+import { InternationalAdmissions } from '@/pages/admissions/InternationalAdmissions';
+import { CreditTransfer } from '@/pages/admissions/CreditTransfer';
+import { Scholarships } from '@/pages/admissions/Scholarships';
+import { CampusVisits } from '@/pages/admissions/CampusVisits';
 
-const ResearchCentres = lazy(() => import('@/pages/research/ResearchCentres').then((m) => ({ default: m.ResearchCentres })));
-const PhdOpportunities = lazy(() => import('@/pages/research/PhdOpportunities').then((m) => ({ default: m.PhdOpportunities })));
-const Publications = lazy(() => import('@/pages/research/Publications').then((m) => ({ default: m.Publications })));
+import { ResearchCentres } from '@/pages/research/ResearchCentres';
+import { PhdOpportunities } from '@/pages/research/PhdOpportunities';
+import { Publications } from '@/pages/research/Publications';
 
-const Accommodation = lazy(() => import('@/pages/studentlife/Accommodation').then((m) => ({ default: m.Accommodation })));
-const HealthWellbeing = lazy(() => import('@/pages/studentlife/HealthWellbeing').then((m) => ({ default: m.HealthWellbeing })));
-const SportsRecreation = lazy(() => import('@/pages/studentlife/SportsRecreation').then((m) => ({ default: m.SportsRecreation })));
-const CareerServices = lazy(() => import('@/pages/studentlife/CareerServices').then((m) => ({ default: m.CareerServices })));
+import { Accommodation } from '@/pages/studentlife/Accommodation';
+import { HealthWellbeing } from '@/pages/studentlife/HealthWellbeing';
+import { SportsRecreation } from '@/pages/studentlife/SportsRecreation';
+import { CareerServices } from '@/pages/studentlife/CareerServices';
 
-const Leadership = lazy(() => import('@/pages/about/Leadership').then((m) => ({ default: m.Leadership })));
-const BoardOfDirectors = lazy(() => import('@/pages/about/BoardOfDirectors').then((m) => ({ default: m.BoardOfDirectors })));
-const UniversityCouncil = lazy(() => import('@/pages/about/UniversityCouncil').then((m) => ({ default: m.UniversityCouncil })));
-const OfficeOfTheViceChancellor = lazy(() => import('@/pages/about/OfficeOfTheViceChancellor').then((m) => ({ default: m.OfficeOfTheViceChancellor })));
-const Campus = lazy(() => import('@/pages/about/Campus').then((m) => ({ default: m.Campus })));
-const Alumni = lazy(() => import('@/pages/about/Alumni').then((m) => ({ default: m.Alumni })));
-const Careers = lazy(() => import('@/pages/about/Careers').then((m) => ({ default: m.Careers })));
-const OrgChart = lazy(() => import('@/pages/about/OrgChart').then((m) => ({ default: m.OrgChart })));
+import { Leadership } from '@/pages/about/Leadership';
+import { Campus } from '@/pages/about/Campus';
+import { Alumni } from '@/pages/about/Alumni';
+import { Careers } from '@/pages/about/Careers';
+import { OrgChart } from '@/pages/about/OrgChart';
 
-const Directory = lazy(() => import('@/pages/contact/Directory').then((m) => ({ default: m.Directory })));
-const CampusSafety = lazy(() => import('@/pages/contact/CampusSafety').then((m) => ({ default: m.CampusSafety })));
-const Gallery = lazy(() => import('@/pages/Gallery').then((m) => ({ default: m.Gallery })));
-const AcademicCalendar = lazy(() => import('@/pages/AcademicCalendar').then((m) => ({ default: m.AcademicCalendar })));
-const Privacy = lazy(() => import('@/pages/Privacy').then((m) => ({ default: m.Privacy })));
-const Terms = lazy(() => import('@/pages/Terms').then((m) => ({ default: m.Terms })));
-const Policies = lazy(() => import('@/pages/about/Policies').then((m) => ({ default: m.Policies })));
-const AnnualReports = lazy(() => import('@/pages/about/AnnualReports').then((m) => ({ default: m.AnnualReports })));
-const JoiningInstructions = lazy(() => import('@/pages/admissions/JoiningInstructions').then((m) => ({ default: m.JoiningInstructions })));
-const StudentGuild = lazy(() => import('@/pages/studentlife/StudentGuild').then((m) => ({ default: m.StudentGuild })));
-const InnovationHub = lazy(() => import('@/pages/studentlife/InnovationHub').then((m) => ({ default: m.InnovationHub })));
-const Conferences = lazy(() => import('@/pages/research/Conferences').then((m) => ({ default: m.Conferences })));
-const Journals = lazy(() => import('@/pages/research/Journals').then((m) => ({ default: m.Journals })));
-const Offices = lazy(() => import('@/pages/offices/Offices').then((m) => ({ default: m.Offices })));
-const CommunityEngagement = lazy(() => import('@/pages/studentlife/CommunityEngagement').then((m) => ({ default: m.CommunityEngagement })));
-const Timetables = lazy(() => import('@/pages/studentlife/Timetables').then((m) => ({ default: m.Timetables })));
-const GraduationLists = lazy(() => import('@/pages/studentlife/GraduationLists').then((m) => ({ default: m.GraduationLists })));
+import { Directory } from '@/pages/contact/Directory';
+import { CampusSafety } from '@/pages/contact/CampusSafety';
+import { Gallery } from '@/pages/Gallery';
+import { AcademicCalendar } from '@/pages/AcademicCalendar';
+import { Privacy } from '@/pages/Privacy';
+import { Terms } from '@/pages/Terms';
+import { Policies } from '@/pages/about/Policies';
+import { AnnualReports } from '@/pages/about/AnnualReports';
+import { JoiningInstructions } from '@/pages/admissions/JoiningInstructions';
+import { StudentGuild } from '@/pages/studentlife/StudentGuild';
+import { InnovationHub } from '@/pages/studentlife/InnovationHub';
+import { Conferences } from '@/pages/research/Conferences';
+import { Journals } from '@/pages/research/Journals';
+import { Offices } from '@/pages/offices/Offices';
+import { CommunityEngagement } from '@/pages/studentlife/CommunityEngagement';
+import { Timetables } from '@/pages/studentlife/Timetables';
+import { GraduationLists } from '@/pages/studentlife/GraduationLists';
 
+import { Downloads } from '@/pages/Downloads';
 
-const Downloads = lazy(() => import('@/pages/Downloads').then((m) => ({ default: m.Downloads })));
-
-
-const StrategicPlan = lazy(() => import('@/pages/strategic/StrategicPlan').then((m) => ({ default: m.StrategicPlan })));
-const Museums = lazy(() => import('@/pages/Museums').then((m) => ({ default: m.Museums })));
-const OpenDays = lazy(() => import('@/pages/OpenDays').then((m) => ({ default: m.OpenDays })));
-const Glossary = lazy(() => import('@/pages/Glossary').then((m) => ({ default: m.Glossary })));
-const EqualityPolicy = lazy(() => import('@/pages/policies/EqualityPolicy').then((m) => ({ default: m.EqualityPolicy })));
-const FreedomOfSpeech = lazy(() => import('@/pages/policies/FreedomOfSpeech').then((m) => ({ default: m.FreedomOfSpeech })));
-const ModernSlavery = lazy(() => import('@/pages/policies/ModernSlavery').then((m) => ({ default: m.ModernSlavery })));
-const Gdpr = lazy(() => import('@/pages/policies/Gdpr').then((m) => ({ default: m.Gdpr })));
-const ProspectiveUndergraduates = lazy(() => import('@/pages/prospective/Undergraduates').then((m) => ({ default: m.ProspectiveUndergraduates })));
-const ProspectiveGraduates = lazy(() => import('@/pages/prospective/Graduates').then((m) => ({ default: m.ProspectiveGraduates })));
-const LifelongLearning = lazy(() => import('@/pages/prospective/LifelongLearning').then((m) => ({ default: m.LifelongLearning })));
-const ProspectiveOnline = lazy(() => import('@/pages/prospective/OnlineLearning').then((m) => ({ default: m.ProspectiveOnline })));
-const CurrentStudents = lazy(() => import('@/pages/current/Students').then((m) => ({ default: m.CurrentStudents })));
-const CurrentStaff = lazy(() => import('@/pages/current/StaffPortal').then((m) => ({ default: m.CurrentStaff })));
-const Visitors = lazy(() => import('@/pages/Visitors').then((m) => ({ default: m.Visitors })));
-const Media = lazy(() => import('@/pages/Media').then((m) => ({ default: m.Media })));
-const Teachers = lazy(() => import('@/pages/Teachers').then((m) => ({ default: m.Teachers })));
-const Business = lazy(() => import('@/pages/Business').then((m) => ({ default: m.Business })));
-const CampusMap = lazy(() => import('@/pages/utilities/Map').then((m) => ({ default: m.CampusMap })));
-const AccessGuide = lazy(() => import('@/pages/utilities/AccessGuide').then((m) => ({ default: m.AccessGuide })));
-const Giving = lazy(() => import('@/pages/utilities/Giving').then((m) => ({ default: m.Giving })));
-const LegalAccessibility = lazy(() => import('@/pages/legal/Accessibility').then((m) => ({ default: m.LegalAccessibility })));
-const LegalCookies = lazy(() => import('@/pages/legal/Cookies').then((m) => ({ default: m.LegalCookies })));
+import { StrategicPlan } from '@/pages/strategic/StrategicPlan';
+import { Museums } from '@/pages/Museums';
+import { OpenDays } from '@/pages/OpenDays';
+import { Glossary } from '@/pages/Glossary';
+import { EqualityPolicy } from '@/pages/policies/EqualityPolicy';
+import { FreedomOfSpeech } from '@/pages/policies/FreedomOfSpeech';
+import { ModernSlavery } from '@/pages/policies/ModernSlavery';
+import { Gdpr } from '@/pages/policies/Gdpr';
+import { ProspectiveUndergraduates } from '@/pages/prospective/Undergraduates';
+import { ProspectiveGraduates } from '@/pages/prospective/Graduates';
+import { LifelongLearning } from '@/pages/prospective/LifelongLearning';
+import { ProspectiveOnline } from '@/pages/prospective/OnlineLearning';
+import { CurrentStudents } from '@/pages/current/Students';
+import { CurrentStaff } from '@/pages/current/StaffPortal';
+import { Visitors } from '@/pages/Visitors';
+import { Media } from '@/pages/Media';
+import { Teachers } from '@/pages/Teachers';
+import { Business } from '@/pages/Business';
+import { CampusMap } from '@/pages/utilities/Map';
+import { AccessGuide } from '@/pages/utilities/AccessGuide';
+import { Giving } from '@/pages/utilities/Giving';
+import { LegalAccessibility } from '@/pages/legal/Accessibility';
+import { LegalCookies } from '@/pages/legal/Cookies';
+import { Study } from '@/pages/Study';
+import { BoardOfDirectors } from '@/pages/about/BoardOfDirectors';
+import { UniversityCouncil } from '@/pages/about/UniversityCouncil';
+import { OfficeOfTheViceChancellor } from '@/pages/about/OfficeOfTheViceChancellor';
+import { LeadershipStats } from '@/pages/about/LeadershipStats';
+import { GuildCabinet } from '@/pages/GuildCabinet';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { CookieConsent } from '@/components/CookieConsent';
 import { BackToTop } from '@/components/BackToTop';
 import { NotFound } from '@/pages/NotFound';
@@ -182,6 +181,18 @@ function Routes() {
         return <About />;
       case '/about/leadership':
         return <Leadership />;
+      case '/about/board-of-directors':
+        return <BoardOfDirectors />;
+      case '/about/university-council':
+        return <UniversityCouncil />;
+      case '/about/vice-chancellor':
+        return <OfficeOfTheViceChancellor />;
+      case '/about/leadership-stats':
+        return <LeadershipStats />;
+      case '/student-life/guild-cabinet':
+        return <GuildCabinet />;
+      case '/study/catalogue':
+        return <Study />;
       case '/about/campus':
         return <Campus />;
       case '/about/alumni':
@@ -213,7 +224,6 @@ function Routes() {
         return <Journals />;
       case '/offices':
         return <Offices />;
-
 
       case '/news':
         return <News />;
@@ -332,9 +342,7 @@ function Routes() {
       <MotionEffects />
       <Header />
       <main id="main-content" tabIndex={-1}>
-        <Suspense fallback={<div className="page-loading" role="status">Loading…</div>}>
-          {renderPage()}
-        </Suspense>
+        <ErrorBoundary resetKey={path}>{renderPage()}</ErrorBoundary>
       </main>
       <NewsletterStrip />
       <Footer />
@@ -356,17 +364,9 @@ function App() {
         <FloatingVideoBox />
         
         <Routes />
-</ApplyProvider>
+      </ApplyProvider>
     </RouterProvider>
   );
 }
 
 export default App;
-
-
-
-
-
-
-
-

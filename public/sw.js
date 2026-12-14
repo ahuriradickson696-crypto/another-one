@@ -1,5 +1,5 @@
 /* Avance International University — free static asset cache for faster loads & offline shell */
-const CACHE = 'aviu-v2';
+const CACHE = 'aviu-v3';
 const PRECACHE = [
   '/',
   '/index.html',

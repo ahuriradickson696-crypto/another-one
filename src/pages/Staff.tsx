@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Search, Users } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
 import { pageImages } from '@/data/pageImages';
@@ -17,7 +17,8 @@ export function Staff() {
     return matchesSearch && matchesDept;
   });
 
-  const grouped = filtered.reduce((acc: any, member: any) => {
+  type Member = (typeof staffDirectory)[number];
+  const grouped = filtered.reduce<Record<string, Member[]>>((acc, member) => {
     if (!acc[member.dept]) acc[member.dept] = [];
     acc[member.dept].push(member);
     return acc;
@@ -100,7 +101,7 @@ export function Staff() {
               </span>
             </h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
-              {grouped[dept].map((member: any) => (
+              {grouped[dept].map((member) => (
                 <div key={member.name} style={{ background: '#fff', borderRadius: '12px', padding: '20px', border: '1px solid #e0d4ee' }}>
                   <h3 style={{ fontSize: '15px', color: '#2d1454', margin: '0 0 6px', fontWeight: 700 }}>{member.name}</h3>
                   <p style={{ fontSize: '13px', color: '#3d1a6b', margin: 0, fontWeight: 600 }}>{member.role}</p>

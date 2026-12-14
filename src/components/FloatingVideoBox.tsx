@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { X, Play, Video, ChevronLeft } from 'lucide-react';
+import { X, Video, ChevronLeft } from 'lucide-react';
 
 // All your videos from the Gallery
 const videoPlaylist = [

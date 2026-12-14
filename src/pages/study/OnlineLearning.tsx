@@ -1,4 +1,4 @@
-import { ArrowRight, Monitor, BriefcaseBusiness, GraduationCap, Clock } from 'lucide-react';
+import { ArrowRight, Monitor, BriefcaseBusiness, GraduationCap } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
 import { useRouter } from '@/router/Router';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';

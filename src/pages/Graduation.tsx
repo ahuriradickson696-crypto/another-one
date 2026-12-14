@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { Search, GraduationCap } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 type Graduate = {
   name: string;

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useRouter } from '@/router/Router';
-import { Mail, Phone, MapPin, BookOpen, GraduationCap, Shield, Briefcase } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 export function BoardOfDirectors() {
   const { navigate } = useRouter();

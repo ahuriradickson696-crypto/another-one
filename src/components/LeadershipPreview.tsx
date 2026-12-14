@@ -1,7 +1,6 @@
 import React from 'react';
 
 const PURPLE = '#3D1A6B';
-const PURPLE_LIGHT = '#5B2A9C';
 const PURPLE_SOFT = '#f3eefb';
 const TEXT = '#1d1d1f';
 const TEXT_MUTED = '#6e6e73';

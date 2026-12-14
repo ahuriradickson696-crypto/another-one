@@ -231,7 +231,7 @@ export function About() {
             className="btn btn-outline"
             style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
           >
-            Visit NCHE website â€” unche.or.ug
+            Visit NCHE website — unche.or.ug
           </a>
         </p>
         <div className="accreditation-grid">

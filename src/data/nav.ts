@@ -13,6 +13,10 @@ export const navGroups: NavGroup[] = [
       { label: 'Staff', path: '/staff' },
       { label: 'Graduation 2026', path: '/graduation' },
       { label: 'Leadership & Governance', path: '/about/leadership' },
+      { label: 'Office of the Vice-Chancellor', path: '/about/vice-chancellor' },
+      { label: 'University Council', path: '/about/university-council' },
+      { label: 'Board of Directors', path: '/about/board-of-directors' },
+      { label: 'Leadership & Institutional Stats', path: '/about/leadership-stats' },
       { label: 'University Organisation', path: '/about/organisation' },
       { label: 'Policy & Legal Framework', path: '/about/policies' },
       { label: 'Annual Reports', path: '/about/annual-reports' },
@@ -20,7 +24,6 @@ export const navGroups: NavGroup[] = [
       { label: 'Alumni & Donors', path: '/about/alumni' },
       { label: 'Careers / Jobs', path: '/about/careers' },
       { label: 'Offices & Directorates', path: '/offices' },
-      { label: 'Staff Directory', path: '/staff' },
     ],
   },
   {
@@ -41,6 +44,7 @@ export const navGroups: NavGroup[] = [
     label: 'Programs',
     items: [
       { label: 'All Programs', path: '/programmes' },
+      { label: 'Programmes by Faculty', path: '/study/catalogue' },
       { label: 'Undergraduate', path: '/study/undergraduate' },
       { label: 'Postgraduate & Doctoral', path: '/study/postgraduate' },
       { label: 'Online & Flexible', path: '/study/online' },
@@ -66,6 +70,7 @@ export const navGroups: NavGroup[] = [
       { label: 'Student Life Overview', path: '/student-life' },
       { label: 'Accommodation & Housing', path: '/student-life/accommodation' },
       { label: 'Student Guild', path: '/student-life/guild' },
+      { label: 'Guild Cabinet', path: '/student-life/guild-cabinet' },
       { label: 'Innovation Hub', path: '/student-life/innovation-hub' },
       { label: 'Community Engagement', path: '/student-life/community-engagement' },
       { label: 'Timetables', path: '/student-life/timetables' },
@@ -88,4 +93,3 @@ export const navGroups: NavGroup[] = [
     ],
   },
 ];
-

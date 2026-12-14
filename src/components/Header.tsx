@@ -1,55 +1,13 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { Menu, X, Search, ChevronDown, Compass } from 'lucide-react';
 import { universityInfo } from '@/data/university';
 import { navGroups, type NavGroup } from '@/data/nav';
 import { SiteSearch } from '@/components/SiteSearch';
 import { useRouter } from '@/router/Router';
-import { ThemeToggle } from '@/components/ThemeToggle';
 import { useApply } from '@/components/ApplyContext';
 import { LiveClock } from '@/components/LiveClock';
 
-const announcements = [
-  'AVIU â€” NCHE-accredited university at Nabweru, Wakiso Â· January, May & August intakes open',
-  'Apply now for the August intake Â· Admissions: +256 700 670 691 / +256 766 751 763',
-  'Bachelor programmes in Education, Business & ICT, Nursing, and Social Sciences',
-  '5th Graduation Ceremony â€” Class of 2026 Â· 25 September 2026 Â· see Graduation Lists',
-  'Campus Open Days & visits Â· Book via Admissions Â· Nabweru campus tours welcome',
-  'E-learning portal for enrolled students Â· elearning.aviu.ac.ug',
-  'Nursing Science Â· simulation labs & clinical pathways Â· Faculty of Nursing & Health Sciences',
-  'Teacher education degrees Â· Primary, Early Childhood, Arts & Science with Education',
-  'Business, Accounting, IT & Computer Science degrees Â· Faculty of Business Administration & ICT',
-  'Social Work, Public Administration & Arts and Social Science Â· community-focused study',
-  'Credit transfer & Recognition of Prior Learning (RPL) Â· upgrade diploma pathways available',
-  'PhD programmes coming soon Â· register interest with the Research Office',
-  'Annual Research Conference & Innovation Fair Â· student projects on display',
-  'Student Guild, clubs, accommodation guidance & community engagement at Nabweru',
-  'Downloads: prospectus, handbook, application checklist Â· see Downloads page',
-  'International applicants welcome Â· English proficiency & certified transcripts required',
-  'Mature-age entry (21+) and diploma-to-degree upgrade routes Â· contact Admissions',
-  'Verify AVIU on the National Council for Higher Education Â· unche.or.ug',
-  'Fees schedules coming soon Â· contact Bursar / Admissions for current guidance',
-  'Library, ICT Services, Academic Registrar & Quality Assurance Â· full campus support',
-  'Partnerships & consultancy Â· industry internships and MoUs via AVIU offices',
-  'info@aviu.ac.ug Â· Nabweru, 1 km off Nansanaâ€“Hoima Road, Wakiso District',
-];
-
-
-
-const adMessages = [
-  'August intake open â€” Apply now Â· Admissions: +256 700 670 691',
-  'January intake now accepting applications â€” apply today',
-  'May intake open â€” speak to an advisor on WhatsApp',
-  'NCHE-accredited Â· Nabweru campus, Wakiso District',
-  'Bachelor degrees in Education, Business & ICT, Nursing and Social Sciences',
-  'Open Days: book a campus visit through Admissions',
-  'E-learning portal live for enrolled students â€” elearning.aviu.ac.ug',
-];
 export function Header() {
-  const [adIndex, setAdIndex] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setAdIndex((i) => (i + 1) % adMessages.length), 4000);
-    return () => clearInterval(t);
-  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -75,7 +33,7 @@ export function Header() {
         <div className="notice-bar-inner">
           <span className="notice-dot" aria-hidden="true" />
           <span className="notice-text">
-            <strong>August intake open</strong> â€” Apply now Â· Admissions: +256 700 670 691
+            <strong>August intake open</strong> — Apply now · Admissions: +256 700 670 691
           </span>
           <div className="notice-links">
             <a href="/admissions/how-to-apply" onClick={(e) => { e.preventDefault(); go('/admissions/how-to-apply'); }}>How to apply</a>
@@ -172,10 +130,10 @@ export function Header() {
             <Search size={19} />
           </button>
           
-          <button type="button" className="nav-apply" onClick={() => openApply()}
-            href="https://elearning.aviu.ac.ug/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            className="nav-apply"
+            onClick={() => openApply()}
             style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
           >Apply</button>
 

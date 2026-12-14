@@ -152,7 +152,7 @@ export type Stat = {
 export const stats: Stat[] = [
   { value: '4', label: 'Academic Faculties', icon: BookOpen },
   { value: '25+', label: 'NCHE-Aligned Programmes', icon: GraduationCap },
-  { value: '3', label: 'Intakes (Jan Ã‚Â· May Ã‚Â· Aug)', icon: Calendar },
+  { value: '3', label: 'Intakes (Jan · May · Aug)', icon: Calendar },
   { value: 'NCHE', label: 'Accredited by Council', icon: Award },
 ];
 
@@ -298,7 +298,7 @@ export const newsItems: NewsItem[] = [
     excerpt:
       'The doors of Avance International University are open for all eligible applicants. Apply now for Certificate, Diploma, Bachelor and Postgraduate programmes. Contact Admissions for current support options.',
     fullContent:
-      'Admission for the August 2026 Intake is now open. Avance International University invites all eligible applicants to begin their academic journey with an institution committed to excellence, innovation, and practical skills. Programmes are offered across faculties and schools including Education, Business and Computer Science, Nursing & Midwifery, Allied Health Sciences, Law, and Vocational Studies. Nabweru Campus Ã¢â‚¬â€œ Wakiso District. Call +256 700 670 691 / +256 766 751 763 or apply online at aviu.ac.ug.',
+      'Admission for the August 2026 Intake is now open. Avance International University invites all eligible applicants to begin their academic journey with an institution committed to excellence, innovation, and practical skills. Programmes are offered across faculties and schools including Education, Business and Computer Science, Nursing & Midwifery, Allied Health Sciences, Law, and Vocational Studies. Nabweru Campus – Wakiso District. Call +256 700 670 691 / +256 766 751 763 or apply online at aviu.ac.ug.',
   },
   {
     id: 'august-intake-2026',
@@ -448,7 +448,7 @@ export const testimonials: Testimonial[] = [
 export const universityInfo = {
   name: 'Avance International University',
   tagline: 'Enhancing Innovations',
-  established: 'Private Institution Ã‚Â· Founded 2016 Ã‚Â· Uganda',
+  established: 'Private Institution · Founded 2016 · Uganda',
   email: 'info@aviu.ac.ug',
   phone: '+256 700 670 691',
   phoneAlt: '+256 766 751 763',
@@ -474,15 +474,15 @@ export const universityInfo = {
   vision:
     'To be a premier innovative higher education institution for social, economic and technological transformation in Africa.',
   coreValues: [
-    'Diversity Ã¢â‚¬â€ We embrace different backgrounds, perspectives, and ideas.',
-    'Excellence Ã¢â‚¬â€ We strive for the highest standards in education, research, and service.',
-    'Sustainability Ã¢â‚¬â€ We promote responsible practices that support future generations.',
-    'Integrity Ã¢â‚¬â€ We uphold honesty, transparency, and ethical conduct.',
-    'Innovation Ã¢â‚¬â€ We encourage creativity and forward-thinking solutions.',
-    'Affordability Ã¢â‚¬â€ We believe quality education should be accessible to all.',
+    'Diversity — We embrace different backgrounds, perspectives, and ideas.',
+    'Excellence — We strive for the highest standards in education, research, and service.',
+    'Sustainability — We promote responsible practices that support future generations.',
+    'Integrity — We uphold honesty, transparency, and ethical conduct.',
+    'Innovation — We encourage creativity and forward-thinking solutions.',
+    'Affordability — We believe quality education should be accessible to all.',
   ],
   features: [
-    'Accredited by the National Council for Higher Education (NCHE) Ã¢â‚¬â€ unche.or.ug',
+    'Accredited by the National Council for Higher Education (NCHE) — unche.or.ug',
     'Hands-on, competence-based teaching with field attachments',
     'Bachelor programmes across Education, Business & ICT, Nursing and Social Sciences',
     'Technology-enhanced learning and e-learning platform',
@@ -490,10 +490,10 @@ export const universityInfo = {
     'Student engagement in start-ups, community and industry projects',
     'Three main intakes per year: January, May and August',
     'Merit scholarships and support options (details from Admissions)',
-    'Nabweru campus, Wakiso District Ã¢â‚¬â€ accessible from Kampala',
+    'Nabweru campus, Wakiso District — accessible from Kampala',
   ],
   accreditations: [
-    { name: 'NCHE', detail: 'National Council for Higher Education Ã¢â‚¬â€ https://unche.or.ug/' },
+    { name: 'NCHE', detail: 'National Council for Higher Education — https://unche.or.ug/' },
     { name: 'ASIC', detail: 'Institutional accreditation' },
     { name: 'ISO', detail: '9001:2015 Quality Management' },
   ],
@@ -827,7 +827,7 @@ export type FeeItem = {
 };
 
 export const feeStructure: FeeItem[] = [
-  // Fee amounts temporarily withheld Ã¢â‚¬â€ detailed structure coming soon. Contact Admissions.
+  // Fee amounts temporarily withheld — detailed structure coming soon. Contact Admissions.
 ];
 
 export const feePaymentInfo = [

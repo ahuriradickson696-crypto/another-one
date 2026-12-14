@@ -18,7 +18,9 @@ export function CookieConsent() {
   const accept = (all: boolean) => {
     try {
       localStorage.setItem(KEY, all ? 'all' : 'essential');
-    } catch {}
+    } catch {
+      // storage blocked (private mode): the banner simply shows again next visit
+    }
     setVisible(false);
   };
 

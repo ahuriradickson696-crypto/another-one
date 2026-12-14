@@ -5,10 +5,10 @@ import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 
 const vacancies = [
-  { title: 'Lecturer â€” Computer Science / ICT', type: 'Academic', department: 'Faculty of Business Administration & ICT', deadline: 'Rolling / see HR' },
-  { title: 'Lecturer â€” Nursing Sciences', type: 'Academic', department: 'Faculty of Nursing & Health Sciences', deadline: 'Rolling / see HR' },
-  { title: 'Lecturer â€” Education / Primary or ECD', type: 'Academic', department: 'Faculty of Education & Humanities', deadline: 'Rolling / see HR' },
-  { title: 'Lecturer â€” Social Work / Public Administration', type: 'Academic', department: 'Faculty of Social & Behavioural Sciences', deadline: 'Rolling / see HR' },
+  { title: 'Lecturer — Computer Science / ICT', type: 'Academic', department: 'Faculty of Business Administration & ICT', deadline: 'Rolling / see HR' },
+  { title: 'Lecturer — Nursing Sciences', type: 'Academic', department: 'Faculty of Nursing & Health Sciences', deadline: 'Rolling / see HR' },
+  { title: 'Lecturer — Education / Primary or ECD', type: 'Academic', department: 'Faculty of Education & Humanities', deadline: 'Rolling / see HR' },
+  { title: 'Lecturer — Social Work / Public Administration', type: 'Academic', department: 'Faculty of Social & Behavioural Sciences', deadline: 'Rolling / see HR' },
   { title: 'Admissions Officer', type: 'Administrative', department: 'Office of the Academic Registrar', deadline: 'Open applications welcomed' },
   { title: 'ICT Support Officer', type: 'Administrative', department: 'Department of ICT Services', deadline: 'Open applications welcomed' },
 ];

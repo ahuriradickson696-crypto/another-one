@@ -23,10 +23,18 @@ fix-all.ps1
 fix-interstitial-dupe.ps1
 
 # Backup files
+*.bak
 *.bak_*
 *.bak-*
+*.bak-*/
 _backups/
 _backup_*
+*_BACKUP_*
+images_OLD_backup/
+
+# Local env and Vercel CLI state
+.env.*.local
+.vercel/
 
 # Build
 dist/

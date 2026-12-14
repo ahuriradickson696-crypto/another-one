@@ -11,7 +11,7 @@ const tabs = [
 ];
 
 export function MobileTabBar() {
-  const { navigate, pathname } = useRouter();
+  const { navigate, path: pathname } = useRouter();
   const [hidden, setHidden] = useState(false);
   const [lastY, setLastY] = useState(0);
 
