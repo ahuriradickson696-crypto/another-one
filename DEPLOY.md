@@ -90,6 +90,24 @@ Both post to `/api/forms` (`api/forms.js`). In Vercel → Settings → Environme
 
 Until one is set, the forms open the visitor's email app with the message filled in, and tell them to press Send.
 
+The same function also receives campus visit / open day bookings (`/admissions/campus-visits`), access to
+information requests (`/access-to-information`), complaints and appeals (`/students/appeals-complaints`) and gift
+pledges (`/giving`). Each arrives with its own email subject so the right office can pick it up.
+
+## Application tracking (`/admissions/track`)
+
+Applicants enter their reference number and the email they applied with to see their status. Admissions sets the
+status with the `ADMIN_TOKEN` (the same one used to download applications):
+
+```
+curl -X POST https://<your-site>/api/applications \
+  -H "Authorization: Bearer <ADMIN_TOKEN>" -H "Content-Type: application/json" \
+  -d '{"reference":"AVIU-2026-00001","status":"offer","note":"Your letter has been emailed."}'
+```
+
+Statuses: `new`, `reviewing`, `incomplete`, `offer`, `waitlist`, `unsuccessful`, `withdrawn`. The CSV download now also
+has `status`, `updated_at` and `note` columns.
+
 ## Visitor statistics
 
 Set `VITE_GA_MEASUREMENT_ID` (a Google Analytics 4 ID like `G-XXXXXXXXXX`). It only runs after a visitor accepts all cookies.

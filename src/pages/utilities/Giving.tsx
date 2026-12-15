@@ -1,6 +1,7 @@
 import { Heart, GraduationCap, Building2, Users, FlaskConical, BookOpen } from 'lucide-react';
 import { SubPageHero } from '@/components/SubPageHero';
 import { pageImages } from '@/data/pageImages';
+import { OfficeForm } from '@/components/OfficeForm';
 
 export function Giving() {
   return (
@@ -41,11 +42,26 @@ export function Giving() {
           ))}
         </div>
         <img src="/images/graduand-portrait.jpg" alt="Graduand" className="media-img" style={{ marginBottom: 24 }} width={678} height={452} decoding="async" loading="lazy" />
-        <div className="info-card" style={{ padding: 24, marginBottom: 20 }}>
-          <h3 style={{ margin: '0 0 8px', fontSize: 18}}>Talk to us</h3>
-          <p className="body-small">
-            Email info@aviu.ac.ug with subject line “Giving / Partnership”. Include your name or organisation, interest area and preferred contact method. The University Secretary or Alumni office will respond.
-          </p>
+        <div className="grid-2" style={{ gap: 28, alignItems: 'start', marginBottom: 28 }}>
+          <div>
+            <h2 style={{ marginTop: 0 }}>Make a <em>pledge.</em></h2>
+            <p className="body-text">Tell us what you would like to support and how much you plan to give. The University Secretary or Alumni office will contact you with the official payment details (bank or mobile money) and send a formal receipt once your gift arrives.</p>
+            <p className="body-small">For your safety, AVIU never asks for card numbers or PINs on this website, by phone or by WhatsApp. Only pay into accounts confirmed in writing by the University Bursar.</p>
+          </div>
+          <OfficeForm
+            kind="pledge"
+            submitLabel="Send my pledge"
+            sentTitle="Thank you for your pledge."
+            sentText="The Alumni & Development office will contact you within two business days with payment details and a receipt."
+            fields={[
+              { name: 'name', label: 'Your name or organisation', required: true, autoComplete: 'name' },
+              { name: 'email', label: 'Email address', type: 'email', required: true, autoComplete: 'email' },
+              { name: 'phone', label: 'Phone / WhatsApp', type: 'tel', autoComplete: 'tel' },
+              { name: 'topic', label: 'What would you like to support?', type: 'select', required: true, options: ['Scholarships & bursaries', 'Learning spaces', 'Library & digital resources', 'Research & innovation', 'Community engagement', 'Unrestricted support'] },
+              { name: 'amount', label: 'Amount you plan to give (e.g. UGX 500,000)', placeholder: 'UGX' },
+              { name: 'message', label: 'Anything else we should know', type: 'textarea' },
+            ]}
+          />
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <a className="btn btn-primary" href="/about/alumni">Alumni &amp; donors</a>

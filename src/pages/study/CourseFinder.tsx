@@ -5,6 +5,10 @@ import { SubPageHero } from '@/components/SubPageHero';
 import { BackgroundCarousel } from '@/components/BackgroundCarousel';
 import { pageImages } from '@/data/pageImages';
 import { useApply } from '@/components/ApplyContext';
+import { programmesData } from '@/data/programmes';
+
+/** Course page address for a programme name, when the programme catalogue has it. */
+const detailPath = new Map(programmesData.map((p) => [p.name.toLowerCase(), `/programmes/${p.school}/${p.id}`]));
 
 type ProgrammeWithFaculty = Programme & { faculty: string };
 
@@ -78,7 +82,7 @@ export function CourseFinder() {
                 <div className="programme-row" key={i}>
                   <div className="programme-row-main">
                     <span className="programme-faculty-tag">{p.faculty}</span>
-                    <strong>{p.name}</strong>
+                    <strong>{detailPath.has(p.name.toLowerCase()) ? <a href={detailPath.get(p.name.toLowerCase())} style={{ color: 'inherit' }}>{p.name}</a> : p.name}</strong>
                   </div>
                   <p className="programme-desc">{p.description}</p>
                   <div className="programme-row-meta">

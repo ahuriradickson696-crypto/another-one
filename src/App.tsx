@@ -110,6 +110,15 @@ import { BackToTop } from '@/components/BackToTop';
 import { NotFound } from '@/pages/NotFound';
 import { NewsArticle } from '@/pages/NewsArticle';
 import { Learn } from '@/learn/Learn';
+import { ProgrammeDetail } from '@/pages/ProgrammeDetail';
+import { TrackApplication } from '@/pages/admissions/TrackApplication';
+import { ExamsResults } from '@/pages/current/ExamsResults';
+import { AppealsComplaints } from '@/pages/current/AppealsComplaints';
+import { StudentHandbook } from '@/pages/current/StudentHandbook';
+import { AccessToInformation } from '@/pages/legal/AccessToInformation';
+import { ResearchImpact } from '@/pages/research/ResearchImpact';
+import { Lectures } from '@/pages/Lectures';
+import '@/extra.css';
 
 function Routes() {
   const { path } = useRouter();
@@ -117,6 +126,8 @@ function Routes() {
   const renderPage = () => {
     const article = path.match(/^\/news\/([a-z0-9-]+)$/);
     if (article) return <NewsArticle id={article[1]} />;
+    const degree = path.match(/^\/programmes\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
+    if (degree) return <ProgrammeDetail schoolId={degree[1]} programmeId={degree[2]} />;
   // AVIU Learn (e-learning) handles every /learn address itself
   if (path === '/learn' || path.startsWith('/learn/')) return <Learn />;
     switch (path) {
@@ -297,6 +308,20 @@ function Routes() {
         return <AccessGuide />;
       case '/giving':
         return <Giving />;
+      case '/admissions/track':
+        return <TrackApplication />;
+      case '/students/exams-results':
+        return <ExamsResults />;
+      case '/students/appeals-complaints':
+        return <AppealsComplaints />;
+      case '/students/handbook':
+        return <StudentHandbook />;
+      case '/access-to-information':
+        return <AccessToInformation />;
+      case '/research/impact':
+        return <ResearchImpact />;
+      case '/lectures':
+        return <Lectures />;
       case '/legal/privacy':
         return <Privacy />;
       case '/legal/accessibility':

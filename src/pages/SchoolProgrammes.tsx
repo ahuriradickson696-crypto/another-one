@@ -64,12 +64,13 @@ export function SchoolProgrammes({ schoolId }: { schoolId: string }) {
               <span style={{ background: '#421669', color: '#fff', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase' }}>{p.level}</span>
               {p.isNew && (<span style={{ background: '#fef3c7', color: '#92400e', padding: '4px 10px', borderRadius: '6px', fontSize: '11px', fontWeight: 700 }}>NEW</span>)}
             </div>
-            <h3 style={{ fontSize: '17px', color: '#2b0e46', margin: 0, lineHeight: 1.35, fontWeight: 700 }}>{p.name}</h3>
+            <h3 style={{ fontSize: '17px', color: '#2b0e46', margin: 0, lineHeight: 1.35, fontWeight: 700 }}><a href={`/programmes/${p.school}/${p.id}`} style={{ color: 'inherit' }}>{p.name}</a></h3>
             <p style={{ fontSize: '14px', color: '#5a4b6b', margin: 0, lineHeight: 1.6, flexGrow: 1 }}>{p.description || 'Programme details available on request.'}</p>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '12px', borderTop: '1px solid #f0e8fa' }}>
               <span style={{ color: '#421669', fontSize: '13px', fontWeight: 700 }}>{p.duration}</span>
               <span style={{ color: '#8a7fa0', fontSize: '11px' }}>NCHE Accredited</span>
             </div>
+            <a href={`/programmes/${p.school}/${p.id}`} style={{ textAlign: 'center', color: '#421669', fontWeight: 700, fontSize: '14px', padding: '10px 0' }}>Course details, entry &amp; fees</a>
             <button type='button' onClick={() => openApply(p.name)} style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', background: '#421669', color: '#fff', border: 'none', borderRadius: '8px', padding: '10px 16px', fontSize: '14px', fontWeight: 600, cursor: 'pointer', width: '100%' }}>Apply for this programme <ArrowRight size={16} /></button>
           </article>))}
         </div>

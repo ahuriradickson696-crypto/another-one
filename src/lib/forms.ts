@@ -1,4 +1,13 @@
-export type FormKind = 'contact' | 'newsletter';
+export type FormKind = 'contact' | 'newsletter' | 'visit' | 'info-request' | 'complaint' | 'pledge';
+
+const SUBJECTS: Record<FormKind, string> = {
+  contact: 'AVIU website enquiry',
+  newsletter: 'AVIU newsletter sign-up',
+  visit: 'AVIU campus visit / open day booking',
+  'info-request': 'AVIU access to information request',
+  complaint: 'AVIU complaint or appeal enquiry',
+  pledge: 'AVIU gift / pledge',
+};
 
 /**
  * Sends a form to /api/forms (see api/forms.js).
@@ -21,7 +30,7 @@ export async function submitForm(kind: FormKind, fields: Record<string, string>)
     if (err instanceof Error && err.message && !/fetch|network|load failed/i.test(err.message)) throw err;
   }
   // Server not set up (or unreachable): fall back to the visitor's email app
-  const subject = kind === 'newsletter' ? 'AVIU newsletter sign-up' : `AVIU website enquiry${fields.topic ? ` — ${fields.topic}` : ''}`;
+  const subject = `${SUBJECTS[kind]}${fields.topic ? ` — ${fields.topic}` : ''}`;
   const body = Object.entries(fields)
     .filter(([k, v]) => v && k !== 'website')
     .map(([k, v]) => `${k}: ${v}`)
