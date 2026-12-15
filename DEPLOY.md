@@ -42,8 +42,21 @@ as applications, through one function, `api/learn.js`.
 Without Redis, `/learn` shows a "not set up yet" message instead of losing data.
 Locally, `npm run dev` serves the API with temporary in-memory data (set `LMS_ADMIN_EMAILS` in the shell first).
 Security: scrypt-hashed passwords, HttpOnly session cookies (14 days), same-site request checks, rate-limited
-sign-in, role and enrolment checks on every action. Assignment files are shared as Google Drive / OneDrive links
-(Vercel functions cannot store large uploads); connect Vercel Blob later if direct uploads are needed.
+sign-in, role and enrolment checks on every action.
+
+Optional extras (each works on its own; without it, everything else still works):
+- **File uploads**: connect a **Vercel Blob** store (Vercel → Storage → Blob → connect to this project). Vercel adds
+  `BLOB_READ_WRITE_TOKEN`. Students can then upload their work, and lecturers can attach briefs and readings
+  (PDF, Office, text, images, zip; up to 3 MB each). Without it, students paste a Google Drive / OneDrive link.
+  Uploaded files sit at long random addresses that only course members are shown.
+- **Email notifications**: set `RESEND_API_KEY` and `LMS_FROM_EMAIL` (for example `AVIU Learn <learn@aviu.ac.ug>`,
+  on a domain verified in Resend). Students get an email for new announcements, new assignments and marked work,
+  and can switch this off under *My account*. Set `SITE_URL` (for example `https://aviu.ac.ug`) so links in emails
+  point at the right address.
+- **Live classes**: lecturers paste a Zoom, Google Meet or Teams link in course *Settings*; students get a *Join* button.
+
+Each course also has a **Calendar** tab with every deadline and an *Add to my calendar* (.ics) download, and
+assignments can have a **marking guide (rubric)** that lecturers mark criterion by criterion.
 
 ## Website chat assistant
 

@@ -57,6 +57,26 @@ export function AdminPage() {
   );
 }
 
+function EmailPreference({ optOut }: { optOut: boolean }) {
+  const [on, setOn] = useState(!optOut);
+  const { busy, error, run } = useAction();
+  const [saved, setSaved] = useState(false);
+  const change = async (next: boolean) => {
+    setSaved(false);
+    if (await run(() => call('setPreferences', { emailOptOut: !next }))) { setOn(next); setSaved(true); }
+  };
+  return (
+    <section className="lx-card" aria-labelledby="lx-notify">
+      <h2 id="lx-notify">Email notifications</h2>
+      <label className="lx-check">
+        <input type="checkbox" checked={on} disabled={busy} onChange={(e) => change(e.target.checked)} /> Email me about new announcements, new assignments and marked work
+      </label>
+      <Notice kind="error">{error}</Notice>
+      {saved && <Notice kind="success">Saved.</Notice>}
+    </section>
+  );
+}
+
 export function AccountPage() {
   const { user } = useSession();
   const { busy, error, run } = useAction();
@@ -81,6 +101,7 @@ export function AccountPage() {
             <dt>Role</dt><dd>{user && ROLE_LABEL[user.role]}</dd>
           </dl>
         </section>
+        <EmailPreference optOut={Boolean(user?.emailOptOut)} />
         <form className="lx-card lx-form" onSubmit={submit} aria-labelledby="lx-pw">
           <h2 id="lx-pw">Change password</h2>
           <Field label="Current password" name="current" type="password" autoComplete="current-password" required />

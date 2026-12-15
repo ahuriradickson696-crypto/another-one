@@ -100,7 +100,50 @@ const safeUrl = (v) => {
 };
 const num = (v, min, max, fallback = min) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback; };
 const isoDate = (v) => { const s = str(v, 40); if (!s) return ''; const d = new Date(s); if (Number.isNaN(d.getTime())) fail(400, 'Please enter a valid date.'); return d.toISOString(); };
-const publicUser = (u) => u && { id: u.id, name: u.name, email: u.email, role: u.role, created: u.created };
+const publicUser = (u) => u && { id: u.id, name: u.name, email: u.email, role: u.role, created: u.created, emailOptOut: Boolean(u.emailOptOut) };
+
+/* Email notifications (optional): set RESEND_API_KEY, and LMS_FROM_EMAIL to a sender on a domain verified in Resend.
+   Without them nothing is sent and everything else works the same. */
+const siteUrl = (req) => process.env.SITE_URL || `https://${String(req.headers['x-forwarded-host'] || req.headers.host || 'aviu.ac.ug')}`;
+async function sendMail(emails, subject, text) {
+  const key = process.env.RESEND_API_KEY;
+  const list = [...new Set(emails.filter(Boolean))];
+  if (!key || !list.length) return;
+  const from = process.env.LMS_FROM_EMAIL || process.env.FORMS_FROM_EMAIL || 'AVIU Learn <onboarding@resend.dev>';
+  const self = (from.match(/<([^>]+)>/) || [null, from])[1];
+  // students are blind-copied so they never see each other's addresses; Resend takes up to 50 recipients per email
+  for (let i = 0; i < list.length; i += 45) {
+    try {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, to: [self], bcc: list.slice(i, i + 45), subject, text: `${text}\n\n--\nAVIU Learn. To stop these emails, untick email notifications in My account.` }),
+      });
+      if (!r.ok) console.error('learn mail failed', r.status);
+    } catch (err) { console.error('learn mail error', err); }
+  }
+}
+async function studentEmails(course) {
+  const ids = await one('SMEMBERS', K.enrol(course.id));
+  if (!ids.length) return [];
+  const docs = await run(ids.map((u) => ['GET', K.user(u)]));
+  return docs.map(parse).filter((u) => u && !u.emailOptOut).map((u) => u.email);
+}
+
+/* File uploads (optional): connect a Vercel Blob store (Vercel → Storage → Blob), which adds BLOB_READ_WRITE_TOKEN. */
+const MAX_UPLOAD = 3 * 1024 * 1024; // Vercel functions accept bodies up to 4.5 MB; base64 adds a third
+const UPLOAD_TYPES = {
+  pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  odt: 'application/vnd.oasis.opendocument.text', txt: 'text/plain', csv: 'text/csv',
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', zip: 'application/zip',
+};
+const isBlobUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && x.hostname.endsWith('.blob.vercel-storage.com'); } catch { return false; } };
+const cleanFile = (f) => (f && typeof f === 'object' && isBlobUrl(f.url) ? { url: String(f.url).slice(0, 500), name: str(f.name, 160) || 'file', size: num(f.size, 0, MAX_UPLOAD, 0) } : null);
+const cleanRubric = (input) => (Array.isArray(input) ? input : []).slice(0, 12)
+  .map((r) => ({ criterion: str(r?.criterion, 300), points: num(r?.points, 1, 1000, 10) }))
+  .filter((r) => r.criterion);
 const adminEmails = () => String(process.env.LMS_ADMIN_EMAILS || '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
 
 async function hashPassword(password, salt = randomBytes(16).toString('hex')) {
@@ -251,6 +294,28 @@ const actions = {
     return { ok: true };
   },
 
+  async setPreferences({ user, body }) {
+    need(user);
+    const next = { ...user, emailOptOut: Boolean(body.emailOptOut) };
+    await one('SET', K.user(user.id), JSON.stringify(next));
+    return { user: publicUser(next) };
+  },
+
+  async upload({ user, body }) {
+    const { course } = await requireMember(body.courseId, user);
+    if (!process.env.BLOB_READ_WRITE_TOKEN) fail(503, 'File uploads are not set up yet. Please share a Google Drive or OneDrive link instead.');
+    const name = str(body.name, 160, true, 'File name').replace(/[^\w.\- ]+/g, '_');
+    const ext = (name.split('.').pop() || '').toLowerCase();
+    if (!Object.hasOwn(UPLOAD_TYPES, ext)) fail(400, `This file type is not allowed. Use one of: ${Object.keys(UPLOAD_TYPES).join(', ')}.`);
+    const data = Buffer.from(String(body.data || ''), 'base64');
+    if (!data.length) fail(400, 'The file is empty.');
+    if (data.length > MAX_UPLOAD) fail(413, 'Files can be up to 3 MB. For bigger files, share a Google Drive or OneDrive link.');
+    if (!(await rateLimit('lms-upload', user.id, 30, 3600))) fail(429, 'Too many uploads. Please try again later.');
+    const { put } = await import('@vercel/blob');
+    const blob = await put(`learn/${course.id}/${user.id}/${name}`, data, { access: 'public', addRandomSuffix: true, contentType: UPLOAD_TYPES[ext] });
+    return { file: { url: blob.url, name, size: data.length } };
+  },
+
   /* ----- administration ----- */
   async adminUsers({ user }) {
     if (need(user).role !== 'admin') fail(403, 'Administrators only.');
@@ -329,6 +394,8 @@ const actions = {
       description: str(body.description ?? course.description, 20000),
       published: typeof body.published === 'boolean' ? body.published : course.published,
       enrolKey: str(body.enrolKey ?? course.enrolKey, 60),
+      liveUrl: body.liveUrl === undefined ? course.liveUrl || '' : safeUrl(body.liveUrl),
+      liveNote: str(body.liveNote ?? course.liveNote, 300),
     };
     await one('SET', K.course(course.id), JSON.stringify(next));
     return { ok: true };
@@ -442,10 +509,11 @@ const actions = {
     return { ok: true };
   },
 
-  async announcementPost({ user, body }) {
+  async announcementPost({ req, user, body }) {
     const course = await requireTeacher(body.courseId, user);
     const a = { id: id(), title: str(body.title, 200, true, 'Title'), body: str(body.body, 10000, true, 'Message'), author: user.name, at: now() };
     await run([['LPUSH', K.ann(course.id), JSON.stringify(a)], ['LTRIM', K.ann(course.id), 0, 199]]);
+    await sendMail(await studentEmails(course), `[${course.code}] ${a.title}`, `${a.author} posted an announcement in ${course.code} ${course.title}:\n\n${a.body}\n\nOpen the course: ${siteUrl(req)}/learn/course/${course.id}/announcements`);
     return { announcement: a };
   },
 
@@ -458,14 +526,21 @@ const actions = {
   },
 
   /* ----- assignments ----- */
-  async assignmentSave({ user, body }) {
+  async assignmentSave({ req, user, body }) {
     const course = await requireTeacher(body.courseId, user);
     const existing = body.id ? parse(await one('HGET', K.asg(course.id), str(body.id, 20))) : null;
+    const rubric = cleanRubric(body.rubric);
     const a = {
       id: existing?.id || id(), title: str(body.title, 200, true, 'Title'), instructions: str(body.instructions, 20000),
-      due: isoDate(body.due), points: num(body.points, 1, 1000, 100), created: existing?.created || now(),
+      due: isoDate(body.due), created: existing?.created || now(),
+      // with a marking guide (rubric) the total is the sum of its criteria
+      rubric, points: rubric.length ? rubric.reduce((t, r) => t + r.points, 0) : num(body.points, 1, 1000, 100),
+      files: (Array.isArray(body.files) ? body.files : []).slice(0, 5).map(cleanFile).filter(Boolean),
     };
     await one('HSET', K.asg(course.id), a.id, JSON.stringify(a));
+    if (!existing && course.published) {
+      await sendMail(await studentEmails(course), `[${course.code}] New assignment: ${a.title}`, `A new assignment was set in ${course.code} ${course.title}: ${a.title}${a.due ? `\nDue: ${new Date(a.due).toUTCString()}` : ''}\n\nOpen it: ${siteUrl(req)}/learn/course/${course.id}/assignments/${a.id}`);
+    }
     return { assignment: a };
   },
 
@@ -482,9 +557,9 @@ const actions = {
     const a = parse(await one('HGET', K.asg(course.id), str(body.assignmentId, 20))) || fail(404, 'Assignment not found.');
     const prev = parse(await one('HGET', K.sub(a.id), user.id));
     if (prev?.grade != null) fail(400, 'This work has already been graded, so it cannot be changed.');
-    const text = str(body.text, 50000); const link = safeUrl(body.link);
-    if (!text && !link) fail(400, 'Write your answer or add a link to your file.');
-    const s = { userId: user.id, name: user.name, text, link, at: now(), late: Boolean(a.due && new Date() > new Date(a.due)), grade: null, feedback: '' };
+    const text = str(body.text, 50000); const link = safeUrl(body.link); const file = cleanFile(body.file);
+    if (!text && !link && !file) fail(400, 'Write your answer, upload a file or add a link to your file.');
+    const s = { userId: user.id, name: user.name, text, link, file, at: now(), late: Boolean(a.due && new Date() > new Date(a.due)), grade: null, feedback: '' };
     await one('HSET', K.sub(a.id), user.id, JSON.stringify(s));
     return { submission: s };
   },
@@ -496,13 +571,20 @@ const actions = {
     return { assignment: a, submissions: hashToObjects(await one('HGETALL', K.sub(aid))).sort((x, y) => x.name.localeCompare(y.name)) };
   },
 
-  async grade({ user, body }) {
+  async grade({ req, user, body }) {
     const course = await requireTeacher(body.courseId, user);
     const a = parse(await one('HGET', K.asg(course.id), str(body.assignmentId, 20))) || fail(404, 'Assignment not found.');
     const uid = str(body.userId, 40, true);
     const s = parse(await one('HGET', K.sub(a.id), uid)) || fail(404, 'Submission not found.');
-    const next = { ...s, grade: num(body.grade, 0, a.points, 0), feedback: str(body.feedback, 10000), gradedAt: now(), gradedBy: user.name };
+    const rubric = a.rubric || [];
+    const scores = rubric.length && Array.isArray(body.scores) ? rubric.map((r, i) => num(body.scores[i], 0, r.points, 0)) : null;
+    const grade = scores ? scores.reduce((t, x) => t + x, 0) : num(body.grade, 0, a.points, 0);
+    const next = { ...s, grade, scores, feedback: str(body.feedback, 10000), gradedAt: now(), gradedBy: user.name };
     await one('HSET', K.sub(a.id), uid, JSON.stringify(next));
+    const student = parse(await one('GET', K.user(uid)));
+    if (student && !student.emailOptOut && s.grade == null) {
+      await sendMail([student.email], `[${course.code}] Your work has been marked: ${a.title}`, `Your submission for "${a.title}" in ${course.code} has been marked: ${grade} / ${a.points}.\n\nSee your feedback: ${siteUrl(req)}/learn/course/${course.id}/assignments/${a.id}`);
+    }
     return { submission: next };
   },
 
@@ -512,7 +594,7 @@ const actions = {
     const existing = body.id ? parse(await one('HGET', K.quiz(course.id), str(body.id, 20))) : null;
     const q = {
       id: existing?.id || id(), title: str(body.title, 200, true, 'Title'), instructions: str(body.instructions, 5000),
-      maxAttempts: num(body.maxAttempts, 1, 20, 1), points: num(body.points, 1, 1000, 10),
+      maxAttempts: num(body.maxAttempts, 1, 20, 1), points: num(body.points, 1, 1000, 10), due: isoDate(body.due),
       questions: cleanQuestions(body.questions), created: existing?.created || now(),
     };
     await one('HSET', K.quiz(course.id), q.id, JSON.stringify(q));

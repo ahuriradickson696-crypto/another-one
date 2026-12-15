@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowDown, ArrowUp, CheckCircle2, Circle, ExternalLink, FileText, Link2, PlayCircle, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, CalendarDays, CheckCircle2, Download, Circle, ExternalLink, FileText, Link2, PlayCircle, Plus, Trash2 } from 'lucide-react';
 import { useRouter } from '@/router/Router';
-import { call, embedUrl, fmtDate, type Assignment, type GradeColumn, type GradeRow, type Item, type ItemType, type Module, type Quiz, type QuizAttempt, type QuizQuestion, type Submission, type Topic } from './api';
-import { Empty, Field, Loading, Notice, Prose, useAction, useApi, ScrollRegion } from './ui';
+import { call, deadlinesIcs, embedUrl, fmtDate, type Assignment, type Criterion, type FileRef, type GradeColumn, type GradeRow, type Item, type ItemType, type Module, type Quiz, type QuizAttempt, type QuizQuestion, type Submission, type Topic } from './api';
+import { Empty, Field, FileLink, FileUpload, Loading, Notice, Prose, useAction, useApi, ScrollRegion } from './ui';
 import { useSession } from './session';
 import type { TabProps } from './Course';
 
@@ -188,11 +188,16 @@ export function Announcements({ view, reload }: TabProps) {
 
 function AssignmentForm({ view, existing, onDone }: { view: TabProps['view']; existing?: Assignment; onDone: () => void }) {
   const { busy, error, run } = useAction();
+  const [rubric, setRubric] = useState<Criterion[]>(() => structuredClone(existing?.rubric || []));
+  const [files, setFiles] = useState<FileRef[]>(() => existing?.files || []);
+  const rubricTotal = rubric.reduce((t, r) => t + (Number(r.points) || 0), 0);
+  const updR = (fn: (r: Criterion[]) => void) => { const n = structuredClone(rubric); fn(n); setRubric(n); };
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget).entries());
     const due = f.due ? new Date(String(f.due)).toISOString() : '';
-    if (await run(() => call('assignmentSave', { courseId: view.course.id, id: existing?.id, ...f, due }))) onDone();
+    const clean = rubric.filter((r) => r.criterion.trim());
+    if (await run(() => call('assignmentSave', { courseId: view.course.id, id: existing?.id, title: f.title, instructions: f.instructions, points: f.points, due, rubric: clean, files }))) onDone();
   };
   return (
     <form className="lx-card lx-form" onSubmit={submit}>
@@ -201,8 +206,29 @@ function AssignmentForm({ view, existing, onDone }: { view: TabProps['view']; ex
       <Field as="textarea" label="Instructions" name="instructions" defaultValue={existing?.instructions} rows={6} maxLength={20000} />
       <div className="lx-row">
         <Field label="Due date and time" name="due" type="datetime-local" defaultValue={toLocalInput(existing?.due || '')} />
-        <Field label="Points" name="points" type="number" min={1} max={1000} defaultValue={existing?.points ?? 100} required />
+        {rubric.length === 0
+          ? <Field label="Points" name="points" type="number" min={1} max={1000} defaultValue={existing?.points ?? 100} required />
+          : <p className="lx-meta">Total points: <strong>{rubricTotal}</strong> (from the marking guide)</p>}
       </div>
+      <fieldset className="lx-edit-item">
+        <legend>Marking guide (rubric, optional)</legend>
+        <p className="lx-small">List what you will mark and the points for each. Students see the guide, and you mark each criterion.</p>
+        {rubric.map((r, i) => (
+          <div key={i} className="lx-row lx-row--tight">
+            <Field label={`Criterion ${i + 1}`} value={r.criterion} maxLength={300} onChange={(e: { target: HTMLInputElement }) => updR((a) => { a[i].criterion = e.target.value; })} />
+            <Field label="Points" type="number" min={1} max={1000} value={r.points} onChange={(e: { target: HTMLInputElement }) => updR((a) => { a[i].points = Number(e.target.value); })} />
+            <button type="button" className="lx-linkbtn" aria-label={`Remove criterion ${i + 1}`} onClick={() => updR((a) => { a.splice(i, 1); })}><Trash2 size={14} /></button>
+          </div>
+        ))}
+        {rubric.length < 12 && <button type="button" className="lx-btn lx-btn--small" onClick={() => updR((a) => { a.push({ criterion: '', points: 10 }); })}><Plus size={14} aria-hidden="true" /> Add criterion</button>}
+      </fieldset>
+      <fieldset className="lx-edit-item">
+        <legend>Files for students (optional)</legend>
+        {files.map((f, i) => (
+          <p key={f.url} className="lx-meta"><a href={f.url} target="_blank" rel="noopener noreferrer">{f.name}</a> <button type="button" className="lx-btn lx-btn--small" onClick={() => setFiles(files.filter((_, n) => n !== i))}>Remove</button></p>
+        ))}
+        {files.length < 5 && <FileUpload courseId={view.course.id} label="Add a file (brief, template, reading)" value={null} onChange={(f) => { if (f) setFiles([...files, f]); }} />}
+      </fieldset>
       <Notice kind="error">{error}</Notice>
       <button type="submit" className="lx-btn lx-btn--primary" disabled={busy}>{busy ? 'Saving…' : 'Save assignment'}</button>
     </form>
@@ -213,13 +239,24 @@ function GradeForm({ courseId, a, s, onDone }: { courseId: string; a: Assignment
   const { busy, error, run } = useAction();
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = Object.fromEntries(new FormData(e.currentTarget).entries());
-    if (await run(() => call('grade', { courseId, assignmentId: a.id, userId: s.userId, ...f }))) onDone();
+    const fd = new FormData(e.currentTarget);
+    const f = Object.fromEntries(fd.entries());
+    const scores = rubric.length ? rubric.map((_, i) => Number(fd.get(`score-${i}`) || 0)) : undefined;
+    if (await run(() => call('grade', { courseId, assignmentId: a.id, userId: s.userId, grade: f.grade, feedback: f.feedback, scores }))) onDone();
   };
+  const rubric = a.rubric || [];
   return (
     <form className="lx-form lx-grade-form" onSubmit={submit} aria-label={`Grade ${s.name}`}>
+      {rubric.length > 0 && (
+        <fieldset className="lx-edit-item">
+          <legend>Marking guide</legend>
+          {rubric.map((r, i) => (
+            <Field key={i} label={`${r.criterion} (out of ${r.points})`} name={`score-${i}`} type="number" min={0} max={r.points} step="0.5" defaultValue={s.scores?.[i] ?? ''} required />
+          ))}
+        </fieldset>
+      )}
       <div className="lx-row lx-row--tight">
-        <Field label={`Grade (out of ${a.points})`} name="grade" type="number" min={0} max={a.points} step="0.5" defaultValue={s.grade ?? ''} required />
+        {rubric.length === 0 && <Field label={`Grade (out of ${a.points})`} name="grade" type="number" min={0} max={a.points} step="0.5" defaultValue={s.grade ?? ''} required />}
         <Field as="textarea" label="Feedback" name="feedback" rows={2} defaultValue={s.feedback} maxLength={10000} />
       </div>
       <Notice kind="error">{error}</Notice>
@@ -241,7 +278,8 @@ function SubmissionsList({ courseId, a }: { courseId: string; a: Assignment }) {
           <h4>{s.name} {s.late && <span className="lx-tag lx-tag--warn">Late</span>} {s.grade != null && <span className="lx-tag lx-tag--ok">{s.grade}/{a.points}</span>}</h4>
           <p className="lx-meta">Submitted {fmtDate(s.at)}</p>
           <Prose text={s.text} />
-          {s.link && <p><a href={s.link} target="_blank" rel="noopener noreferrer">Open attached file<span className="sr-only"> (opens in a new tab)</span></a></p>}
+          <FileLink file={s.file} />
+          {s.link && <p><a href={s.link} target="_blank" rel="noopener noreferrer">Open attached link<span className="sr-only"> (opens in a new tab)</span></a></p>}
           <GradeForm courseId={courseId} a={a} s={s} onDone={reload} />
         </article>
       ))}
@@ -249,15 +287,29 @@ function SubmissionsList({ courseId, a }: { courseId: string; a: Assignment }) {
   );
 }
 
+function RubricTable({ a, scores }: { a: Assignment; scores?: number[] | null }) {
+  if (!a.rubric?.length) return null;
+  return (
+    <ScrollRegion label="Marking guide">
+      <table className="lx-table">
+        <caption>Marking guide</caption>
+        <thead><tr><th scope="col">Criterion</th>{scores && <th scope="col">Your mark</th>}<th scope="col">Points</th></tr></thead>
+        <tbody>{a.rubric.map((r, i) => <tr key={i}><td>{r.criterion}</td>{scores && <td>{scores[i] ?? '-'}</td>}<td>{r.points}</td></tr>)}</tbody>
+      </table>
+    </ScrollRegion>
+  );
+}
+
 function AssignmentDetail({ a, view, reload }: { a: Assignment } & TabProps) {
   const [editing, setEditing] = useState(false);
+  const [file, setFile] = useState<FileRef | null>(a.mine?.file || null);
   const { busy, error, run } = useAction();
   const { navigate } = useRouter();
   const mine = a.mine;
   const overdue = a.due && new Date(a.due) < new Date();
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (await run(() => call('submit', { courseId: view.course.id, assignmentId: a.id, ...Object.fromEntries(new FormData(e.currentTarget).entries()) }))) reload();
+    if (await run(() => call('submit', { courseId: view.course.id, assignmentId: a.id, ...Object.fromEntries(new FormData(e.currentTarget).entries()), file }))) reload();
   };
   const remove = async () => {
     if (!window.confirm(`Delete "${a.title}" and all its submissions?`)) return;
@@ -270,6 +322,8 @@ function AssignmentDetail({ a, view, reload }: { a: Assignment } & TabProps) {
         <h2 id="lx-asg-title">{a.title}</h2>
         <p className="lx-meta">{a.points} points{a.due ? ` · due ${fmtDate(a.due)}` : ' · no deadline'}{overdue ? ' · deadline passed' : ''}</p>
         <Prose text={a.instructions} />
+        {a.files?.map((f) => <FileLink key={f.url} file={f} />)}
+        <RubricTable a={a} scores={view.role === 'student' && a.mine?.grade != null ? a.mine.scores : undefined} />
         {view.role === 'teacher' && (
           <p className="lx-actions">
             <button type="button" className="lx-btn lx-btn--small" onClick={() => setEditing(!editing)} aria-expanded={editing}>Edit</button>
@@ -286,7 +340,8 @@ function AssignmentDetail({ a, view, reload }: { a: Assignment } & TabProps) {
             <div className="lx-submitted">
               <p><strong>Submitted {fmtDate(mine.at)}</strong>{mine.late && <span className="lx-tag lx-tag--warn">Late</span>}</p>
               <Prose text={mine.text} />
-              {mine.link && <p><a href={mine.link} target="_blank" rel="noopener noreferrer">Your attached file<span className="sr-only"> (opens in a new tab)</span></a></p>}
+              <FileLink file={mine.file} />
+              {mine.link && <p><a href={mine.link} target="_blank" rel="noopener noreferrer">Your attached link<span className="sr-only"> (opens in a new tab)</span></a></p>}
               {mine.grade != null ? (
                 <div className="lx-feedback">
                   <p className="lx-score">Grade: <strong>{mine.grade} / {a.points}</strong></p>
@@ -298,7 +353,8 @@ function AssignmentDetail({ a, view, reload }: { a: Assignment } & TabProps) {
           {(!mine || mine.grade == null) && (
             <form className="lx-form" onSubmit={submit}>
               <Field as="textarea" label="Your answer" name="text" rows={8} defaultValue={mine?.text} maxLength={50000} />
-              <Field label="Link to your file (optional)" name="link" type="url" defaultValue={mine?.link} hint="Upload your document to Google Drive or OneDrive, set sharing to 'anyone with the link', and paste the link." />
+              <FileUpload courseId={view.course.id} label="Upload your file (optional)" value={file} onChange={setFile} />
+              <Field label="Or a link to your file (optional)" name="link" type="url" defaultValue={mine?.link} hint="For files over 3 MB: upload to Google Drive or OneDrive, set sharing to 'anyone with the link', and paste the link." />
               <button type="submit" className="lx-btn lx-btn--primary" disabled={busy}>{busy ? 'Submitting…' : mine ? 'Resubmit' : 'Submit'}</button>
             </form>
           )}
@@ -345,7 +401,8 @@ function QuizEditor({ view, existing, onDone }: { view: TabProps['view']; existi
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget).entries());
-    if (await run(() => call('quizSave', { courseId: view.course.id, id: existing?.id, title: f.title, instructions: f.instructions, points: f.points, maxAttempts: f.maxAttempts, questions: qs }))) onDone();
+    const due = f.due ? new Date(String(f.due)).toISOString() : '';
+    if (await run(() => call('quizSave', { courseId: view.course.id, id: existing?.id, title: f.title, instructions: f.instructions, points: f.points, maxAttempts: f.maxAttempts, due, questions: qs }))) onDone();
   };
   return (
     <form className="lx-card lx-form" onSubmit={submit}>
@@ -355,6 +412,7 @@ function QuizEditor({ view, existing, onDone }: { view: TabProps['view']; existi
       <div className="lx-row">
         <Field label="Total points" name="points" type="number" min={1} max={1000} defaultValue={existing?.points ?? 10} required />
         <Field label="Attempts allowed" name="maxAttempts" type="number" min={1} max={20} defaultValue={existing?.maxAttempts ?? 1} required />
+        <Field label="Close date (optional)" name="due" type="datetime-local" defaultValue={toLocalInput(existing?.due || '')} />
       </div>
       {qs.map((q, qi) => (
         <fieldset key={qi} className="lx-edit-item">
@@ -653,6 +711,57 @@ export function Grades({ view }: TabProps) {
           </table>
         </ScrollRegion>
       )}
+    </section>
+  );
+}
+
+/* ============================================================== CALENDAR */
+
+export function Calendar({ view, base }: TabProps) {
+  const c = view.course;
+  const events = [
+    ...view.assignments.filter((a) => a.due).map((a) => ({ id: a.id, kind: 'Assignment', title: a.title, due: a.due, href: `${base}/assignments/${a.id}` })),
+    ...view.quizzes.filter((q) => q.due).map((q) => ({ id: q.id, kind: 'Quiz', title: q.title, due: q.due as string, href: `${base}/quizzes/${q.id}` })),
+  ].sort((x, y) => x.due.localeCompare(y.due));
+  const months = new Map<string, typeof events>();
+  for (const e of events) {
+    const m = new Date(e.due).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    months.set(m, [...(months.get(m) || []), e]);
+  }
+  const download = () => {
+    const ics = deadlinesIcs(`${c.code} deadlines`, events.map((e) => ({ id: e.id, title: `${c.code}: ${e.title} (${e.kind.toLowerCase()} due)`, due: e.due, url: `${window.location.origin}${e.href}` })));
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url; link.download = `${c.code}-deadlines.ics`; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const today = new Date();
+  return (
+    <section aria-labelledby="lx-cal">
+      <div className="lx-section-head">
+        <h2 id="lx-cal"><CalendarDays size={22} aria-hidden="true" /> Calendar</h2>
+        {events.length > 0 && <button type="button" className="lx-btn" onClick={download}><Download size={16} aria-hidden="true" /> Add to my calendar (.ics)</button>}
+      </div>
+      {c.liveUrl && (
+        <div className="lx-card">
+          <h3>Live classes</h3>
+          {c.liveNote && <p>{c.liveNote}</p>}
+          <a className="lx-btn lx-btn--primary" href={c.liveUrl} target="_blank" rel="noopener noreferrer">Join live class<span className="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      )}
+      {events.length === 0 ? <Empty>No dated assignments or quizzes yet.</Empty> : [...months.entries()].map(([m, list]) => (
+        <div key={m} className="lx-card">
+          <h3>{m}</h3>
+          <ul className="lx-list">
+            {list.map((e) => (
+              <li key={e.id}>
+                <a href={e.href}>{e.title}</a>
+                <span className="lx-meta">{e.kind} due {fmtDate(e.due)}{new Date(e.due) < today ? ' · passed' : ''}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }

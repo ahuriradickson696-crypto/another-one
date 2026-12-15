@@ -5,7 +5,7 @@ import { useSession } from './session';
 import { LearnShell } from './shell';
 import { SignIn } from './Home';
 import { Empty, Field, Loading, Notice, Prose, useAction, useApi, ScrollRegion } from './ui';
-import { Announcements, Assignments, Discussions, Grades, Modules, Quizzes } from './CourseTabs';
+import { Announcements, Assignments, Calendar, Discussions, Grades, Modules, Quizzes } from './CourseTabs';
 
 export type MemberView = Extract<CourseView, { role: 'student' | 'teacher' }>;
 export type TabProps = { view: MemberView; reload: () => void; sub?: string; base: string };
@@ -16,6 +16,7 @@ const TABS = [
   { id: 'announcements', label: 'Announcements' },
   { id: 'assignments', label: 'Assignments' },
   { id: 'quizzes', label: 'Quizzes' },
+  { id: 'calendar', label: 'Calendar' },
   { id: 'discussions', label: 'Discussions' },
   { id: 'grades', label: 'Grades' },
   { id: 'people', label: 'People', teacher: true },
@@ -92,6 +93,13 @@ function Overview({ view, base }: TabProps) {
             {view.role === 'teacher' && <><dt>Status</dt><dd>{c.published ? 'Published' : 'Draft (students cannot see it)'}</dd></>}
           </dl>
         </div>
+        {c.liveUrl && (
+          <div className="lx-card">
+            <h2>Live classes</h2>
+            {c.liveNote && <p>{c.liveNote}</p>}
+            <a className="lx-btn lx-btn--primary" href={c.liveUrl} target="_blank" rel="noopener noreferrer">Join live class<span className="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        )}
         <div className="lx-card">
           <h2>Coming up</h2>
           {upcoming.length ? (
@@ -116,6 +124,7 @@ function Settings({ view, reload }: TabProps) {
     const r = await save.run(() => call('courseUpdate', {
       courseId: c.id, code: f.get('code'), title: f.get('title'), summary: f.get('summary'),
       description: f.get('description'), enrolKey: f.get('enrolKey'), published: f.get('published') === 'on',
+      liveUrl: f.get('liveUrl'), liveNote: f.get('liveNote'),
     }));
     if (r) { setMsg('Settings saved.'); reload(); }
   };
@@ -134,6 +143,10 @@ function Settings({ view, reload }: TabProps) {
         <Field label="Short summary" name="summary" defaultValue={c.summary} maxLength={400} hint="Shown in the course catalogue." />
         <Field as="textarea" label="Course description" name="description" defaultValue={c.description} rows={8} maxLength={20000} hint="Aims, learning outcomes, assessment and reading list." />
         <Field label="Enrolment key (optional)" name="enrolKey" defaultValue={view.enrolKey || ''} maxLength={60} autoComplete="off" hint="If set, students need this key to enrol. Leave empty for open enrolment." />
+        <div className="lx-row">
+          <Field label="Live class link (optional)" name="liveUrl" type="url" defaultValue={c.liveUrl || ''} maxLength={500} hint="A Zoom, Google Meet or Microsoft Teams meeting link. Students see a Join button." />
+          <Field label="When live classes happen" name="liveNote" defaultValue={c.liveNote || ''} maxLength={300} hint="For example: Tuesdays and Thursdays, 6:00 to 8:00 PM" />
+        </div>
         <label className="lx-check"><input type="checkbox" name="published" defaultChecked={c.published} /> Published (students can find and enrol)</label>
         <Notice kind="error">{save.error}</Notice>
         <Notice kind="success">{msg}</Notice>
@@ -222,7 +235,7 @@ export function CoursePage({ courseId, tab = '', sub }: { courseId: string; tab?
   const props: TabProps = { view: data, reload, sub, base };
   const panels: Record<string, (p: TabProps) => JSX.Element> = {
     '': Overview, modules: Modules, announcements: Announcements, assignments: Assignments,
-    quizzes: Quizzes, discussions: Discussions, grades: Grades, people: People, settings: Settings,
+    quizzes: Quizzes, calendar: Calendar, discussions: Discussions, grades: Grades, people: People, settings: Settings,
   };
   const Panel = panels[current.id];
   return (
