@@ -229,3 +229,21 @@ main :is(p, li, td, dd) a:not([class]):hover { text-decoration-thickness: 2px; }
   .campus3d-stage { height: 56vh; }
   .campus3d-label { font-size: 11px; padding: 4px 8px; }
 }
+.campus3d-road {
+  font: 600 11px/1 Inter, system-ui, sans-serif; color: #2b2b2b; background: rgba(255, 255, 255, .85);
+  border-radius: 4px; padding: 3px 6px; pointer-events: none; white-space: nowrap;
+}
+.campus3d-clock {
+  position: absolute; top: 12px; left: 12px; z-index: 2; pointer-events: none;
+  font: 600 13px/1 Inter, system-ui, sans-serif; color: #fff; background: rgba(43, 14, 70, .78); padding: 7px 10px; border-radius: 999px;
+}
+.campus3d-time { margin-top: 14px; display: grid; gap: 8px; }
+.campus3d-time-label { font-weight: 600; color: #2b0e46; }
+.campus3d-time input[type="range"] { width: 100%; accent-color: #421669; }
+.campus3d-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.campus3d-chip {
+  border: 1px solid rgba(66, 22, 105, .3); background: #fff; color: #421669; border-radius: 999px;
+  padding: 6px 12px; font-weight: 600; font-size: .85rem; cursor: pointer;
+}
+.campus3d-chip:hover { background: #f3edf9; }
+.campus3d-chip:disabled { opacity: .5; cursor: default; }
